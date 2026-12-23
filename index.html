@@ -6,6 +6,7 @@
   <title>NYE 2027 — Platinum Hotel & Convention Hall Balikpapan</title>
   <link rel="icon" href="./favicon.png" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
       --navy: #092c54;
@@ -40,11 +41,11 @@
     }
     .logo-box img { width: 100%; height: 100%; object-fit: contain; }
     .login-badge { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; display: inline-block; }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
     .input-wrap { position: relative; display: flex; align-items: center; }
     .input-wrap input {
-      width: 100%; padding: 11px 58px 11px 12px; border: 1px solid var(--border);
+      width: 100%; padding: 10px 58px 10px 12px; border: 1px solid var(--border);
       border-radius: 9px; font-size: 14px; outline: none;
     }
     .input-wrap input:focus { border-color: var(--navy-2); }
@@ -53,7 +54,7 @@
       border-radius: 6px; cursor: pointer; color: var(--text); font-size: 11px; font-weight: 700; padding: 4px 8px;
     }
     .btn-primary {
-      width: 100%; padding: 12px 14px; border: none; border-radius: 9px;
+      width: 100%; padding: 11px 14px; border: none; border-radius: 9px;
       background: var(--navy); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
     }
     .btn-primary:hover { background: var(--navy-2); }
@@ -122,6 +123,8 @@
     .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
     .tab-btn.menu-btn { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
     .tab-btn.menu-btn.active { background: #047857; color: #fff; border-color: #047857; }
+    .tab-btn.exec-btn { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+    .tab-btn.exec-btn.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
     .toolbar-right { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .search-input { padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; min-width: 220px; }
 
@@ -171,7 +174,7 @@
     .t-node.dragging { cursor: grabbing; z-index: 10; transform: translate(-50%, -50%) scale(1.18); }
     .disclaimer { padding: 8px 14px; font-size: 11.5px; color: var(--muted); background: #f8fafc; border-top: 1px solid var(--border); text-align: center; }
 
-    /* TABLES */
+    /* TABLES & EXEC SUMMARY */
     .view-box { padding: 16px; display: none; overflow-x: auto; }
     .view-box.active { display: block; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -181,24 +184,48 @@
       margin-bottom: 12px; padding: 10px 14px; border-radius: 9px;
       background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 13px; display: none;
     }
+    .exec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 900px) { .exec-grid { grid-template-columns: 1fr; } }
+    .exec-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .exec-card .lbl { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .exec-card .val { font-size: 20px; font-weight: 800; color: var(--navy); margin-top: 4px; }
+    .charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+    @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+    .chart-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .chart-box h4 { margin: 0 0 10px; font-size: 13px; color: var(--navy); }
 
     /* MODAL */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15,23,42,.55); display: none;
-      place-items: center; z-index: 50; padding: 16px;
+      place-items: center; z-index: 50; padding: 16px; overflow-y: auto;
     }
     .modal-backdrop.open { display: grid; }
     .modal-card {
-      width: 100%; max-width: 480px; background: #fff; border-radius: 14px;
-      padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.3);
+      width: 100%; max-width: 560px; background: #fff; border-radius: 14px;
+      padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.3); margin: 16px 0;
     }
     .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .modal-grid .full { grid-column: 1 / -1; }
-    .modal-card input {
-      width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px;
+    .modal-card input, .modal-card select {
+      width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff;
     }
-    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
-    .btn-sec { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 600; cursor: pointer; }
+    .menu-picker {
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #f8fafc; margin-top: 6px;
+      max-height: 210px; overflow-y: auto;
+    }
+    .menu-row {
+      display: grid; grid-template-columns: 1fr 105px 86px 26px; gap: 8px; align-items: center;
+      padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 12.5px;
+    }
+    .menu-row:last-child { border-bottom: none; }
+    .summary-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: 9px; background: #eff6ff; border: 1px solid #bfdbfe;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 12px;
+    }
+    .summary-box strong { display: block; font-size: 14px; color: var(--navy); }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
+    .btn-sec { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 600; cursor: pointer; font-size: 12px; }
+    .btn-mini { padding: 5px 9px; border-radius: 6px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; font-size: 11.5px; }
 
     @media print {
       .topbar, .toolbar, .panel-head-actions, #btn-export-csv { display: none !important; }
@@ -295,9 +322,10 @@
           <button class="tab-btn" data-tab="manifest">Guest Manifest (<span id="cnt-manifest">0</span>)</button>
           <button class="tab-btn" data-tab="fdc">FDC Tickets (<span id="cnt-fdc">0</span>)</button>
           <button class="tab-btn menu-btn" data-tab="menu">Master Menu (<span id="cnt-menu">0</span>)</button>
+          <button class="tab-btn exec-btn" data-tab="exec">Executive Summary</button>
         </div>
         <div class="toolbar-right">
-          <input class="search-input" id="search-box" type="search" placeholder="Cari tamu / meja (C13, L25)..." />
+          <input class="search-input" id="search-box" type="search" placeholder="Cari tamu / meja / menu..." />
           <button class="tab-btn" id="btn-export-csv">Export CSV</button>
         </div>
       </section>
@@ -346,7 +374,7 @@
         <div class="view-box" id="view-manifest">
           <table>
             <thead>
-              <tr><th>Table</th><th>Guest</th><th>Phone</th><th>Category</th><th>Pax</th><th>DP</th><th>Balance</th><th>Arrival</th><th>Aksi</th></tr>
+              <tr><th>Table</th><th>Guest</th><th>Phone</th><th>Category</th><th>Pax</th><th>Total Menu</th><th>DP</th><th>Balance</th><th>Arrival</th><th>Aksi</th></tr>
             </thead>
             <tbody id="manifest-tbody"></tbody>
           </table>
@@ -362,23 +390,61 @@
 
         <!-- TAB 4: MENU -->
         <div class="view-box" id="view-menu">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+            <strong>Master Menu (rt_master_menu)</strong>
+            <button class="btn-primary" id="btn-add-menu" type="button" style="width:auto;padding:7px 14px;font-size:12px;">+ Tambah Menu</button>
+          </div>
           <table>
-            <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th></tr></thead>
+            <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Aksi</th></tr></thead>
             <tbody id="menu-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- TAB 5: EXECUTIVE SUMMARY -->
+        <div class="view-box" id="view-exec">
+          <div class="exec-grid">
+            <div class="exec-card">
+              <div class="lbl">Gross Menu / Consumption</div>
+              <div class="val" id="exec-gross">Rp 0</div>
+            </div>
+            <div class="exec-card">
+              <div class="lbl">Total Collected DP + FDC</div>
+              <div class="val" id="exec-dp">Rp 0</div>
+            </div>
+            <div class="exec-card">
+              <div class="lbl">Outstanding Balance</div>
+              <div class="val" id="exec-bal">Rp 0</div>
+            </div>
+          </div>
+          <div class="charts-grid">
+            <div class="chart-box">
+              <h4>Revenue &amp; DP Breakdown (Table vs FDC vs Balance)</h4>
+              <canvas id="chart-rev" height="190"></canvas>
+            </div>
+            <div class="chart-box">
+              <h4>Occupancy &amp; Pax by Zone (Cockpit C vs Lounge L vs FDC)</h4>
+              <canvas id="chart-zone" height="190"></canvas>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Metric / Source</th><th>Count / Pax</th><th>Consumption / Amount</th><th>DP Collected</th><th>Balance</th></tr>
+            </thead>
+            <tbody id="exec-tbody"></tbody>
           </table>
         </div>
       </section>
     </main>
   </section>
 
-  <!-- MODAL BOOKING -->
+  <!-- MODAL BOOKING (REGISTER / UPDATE + AUTO MENU) -->
   <div class="modal-backdrop" id="booking-modal">
     <form class="modal-card" id="booking-form">
       <h3 style="margin:0 0 12px;font-size:17px;">Register / Update Table Booking</h3>
       <div class="modal-grid">
         <div>
           <label class="field" style="margin:0;">Table ID</label>
-          <input id="m-table" required placeholder="C13 / L25" />
+          <select id="m-table" required></select>
         </div>
         <div>
           <label class="field" style="margin:0;">Pax</label>
@@ -396,22 +462,56 @@
           <label class="field" style="margin:0;">Category</label>
           <input id="m-cat" placeholder="Cockpit / Lounge" />
         </div>
+        <div class="full">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <label class="field" style="margin:0;">Pilih Menu / Package (Auto Hitung Total &amp; Balance)</label>
+            <button type="button" class="btn-mini" id="btn-add-order-row">+ Item Menu</button>
+          </div>
+          <div class="menu-picker" id="order-items-box"></div>
+        </div>
         <div>
           <label class="field" style="margin:0;">DP (Rp)</label>
           <input id="m-dp" type="number" min="0" value="0" />
         </div>
         <div>
-          <label class="field" style="margin:0;">Balance (Rp)</label>
-          <input id="m-bal" type="number" min="0" value="0" />
-        </div>
-        <div class="full">
           <label class="field" style="margin:0;">Arrival Time</label>
           <input id="m-arrival" placeholder="20:00 WITA" />
         </div>
       </div>
+
+      <div class="summary-box">
+        <div><span>Total Menu</span><strong id="calc-total">Rp 0</strong></div>
+        <div><span>DP Masuk</span><strong id="calc-dp">Rp 0</strong></div>
+        <div><span>Balance (Auto)</span><strong id="calc-bal">Rp 0</strong></div>
+      </div>
+
       <div class="modal-actions">
         <button type="button" class="btn-sec" id="m-cancel">Batal</button>
         <button type="submit" class="btn-primary" style="width:auto;padding:8px 16px;">Simpan ke Supabase</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL MASTER MENU -->
+  <div class="modal-backdrop" id="menu-modal">
+    <form class="modal-card" id="menu-form" style="max-width:420px;">
+      <h3 style="margin:0 0 12px;font-size:17px;">Tambah / Edit Master Menu</h3>
+      <input type="hidden" id="menu-id" />
+      <div class="field">
+        <label>Nama Menu / Package</label>
+        <input id="menu-name" required placeholder="Platinum Package" />
+      </div>
+      <div class="field">
+        <label>Category</label>
+        <input id="menu-cat" required placeholder="Package Promo" />
+      </div>
+      <div class="field">
+        <label>Price (Rp)</label>
+        <input id="menu-price" type="number" min="0" required placeholder="3000000" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-sec" id="menu-cancel">Batal</button>
+        <button type="submit" class="btn-primary" style="width:auto;padding:8px 16px;">Simpan Menu</button>
       </div>
     </form>
   </div>
@@ -425,35 +525,14 @@
     const FLOOR_CANDIDATES = ["./denah.jpg", "/denah.jpg"];
     const POS_STORAGE_KEY = "rt_nye27_pos_v2";
 
-    // Koordinat dikalibrasi ulang terhadap tata letak denah.jpg
     const DEFAULT_POS = {
-      C1:  { x: 7.4,  y: 18.5 },
-      C2:  { x: 14.3, y: 18.5 },
-      C3:  { x: 21.1, y: 18.5 },
-      C4:  { x: 5.5,  y: 53.0 },
-      C5:  { x: 10.9, y: 53.0 },
-      C6:  { x: 16.3, y: 53.0 },
-      C7:  { x: 21.8, y: 53.0 },
-      C8:  { x: 27.3, y: 53.0 },
-      C9:  { x: 5.5,  y: 83.5 },
-      C10: { x: 10.9, y: 83.5 },
-      C11: { x: 16.3, y: 83.5 },
-      C12: { x: 21.8, y: 83.5 },
-      C13: { x: 27.3, y: 83.5 },
+      C1:  { x: 7.4,  y: 18.5 }, C2:  { x: 14.3, y: 18.5 }, C3:  { x: 21.1, y: 18.5 },
+      C4:  { x: 5.5,  y: 53.0 }, C5:  { x: 10.9, y: 53.0 }, C6:  { x: 16.3, y: 53.0 }, C7:  { x: 21.8, y: 53.0 }, C8:  { x: 27.3, y: 53.0 },
+      C9:  { x: 5.5,  y: 83.5 }, C10: { x: 10.9, y: 83.5 }, C11: { x: 16.3, y: 83.5 }, C12: { x: 21.8, y: 83.5 }, C13: { x: 27.3, y: 83.5 },
       L15: { x: 78.3, y: 21.5 },
-      L16: { x: 40.9, y: 36.5 },
-      L17: { x: 47.4, y: 36.5 },
-      L18: { x: 54.0, y: 36.5 },
-      L19: { x: 60.5, y: 36.5 },
-      L20: { x: 67.1, y: 36.5 },
-      L21: { x: 40.9, y: 83.5 },
-      L22: { x: 47.4, y: 83.5 },
-      L23: { x: 54.0, y: 83.5 },
-      L24: { x: 60.5, y: 83.5 },
-      L25: { x: 67.1, y: 83.5 },
-      L26: { x: 82.3, y: 80.5 },
-      L28: { x: 96.5, y: 7.5  },
-      L29: { x: 96.5, y: 30.5 }
+      L16: { x: 40.9, y: 36.5 }, L17: { x: 47.4, y: 36.5 }, L18: { x: 54.0, y: 36.5 }, L19: { x: 60.5, y: 36.5 }, L20: { x: 67.1, y: 36.5 },
+      L21: { x: 40.9, y: 83.5 }, L22: { x: 47.4, y: 83.5 }, L23: { x: 54.0, y: 83.5 }, L24: { x: 60.5, y: 83.5 }, L25: { x: 67.1, y: 83.5 },
+      L26: { x: 82.3, y: 80.5 }, L28: { x: 96.5, y: 7.5  }, L29: { x: 96.5, y: 30.5 }
     };
 
     const FALLBACK_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
@@ -467,15 +546,12 @@
       bookings: [], fdc: [], positions: [], menu: [],
       locked: true, query: "", token: null, customPos: loadCustomPos(), draggingId: null
     };
+    let chartRev = null, chartZone = null;
     const fmtRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 
     function loadCustomPos() {
-      try {
-        const raw = localStorage.getItem(POS_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch (_) { return {}; }
+      try { return JSON.parse(localStorage.getItem(POS_STORAGE_KEY) || "{}"); } catch (_) { return {}; }
     }
-
     function saveCustomPos(mapObj) {
       try { localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(mapObj)); } catch (_) {}
     }
@@ -483,10 +559,7 @@
     function loadCandidates(imgEl, list, onFail) {
       let i = 0;
       const tryNext = () => {
-        if (i >= list.length) {
-          if (onFail) onFail();
-          return;
-        }
+        if (i >= list.length) { if (onFail) onFail(); return; }
         imgEl.src = list[i++];
       };
       imgEl.onerror = tryNext;
@@ -499,13 +572,8 @@
 
     const floorImg = document.getElementById("floor-img");
     const floorFallback = document.getElementById("floor-fallback");
-    floorImg.addEventListener("load", () => {
-      floorImg.style.display = "block";
-      floorFallback.style.display = "none";
-    });
-    loadCandidates(floorImg, FLOOR_CANDIDATES, () => {
-      floorFallback.style.display = "block";
-    });
+    floorImg.addEventListener("load", () => { floorImg.style.display = "block"; floorFallback.style.display = "none"; });
+    loadCandidates(floorImg, FLOOR_CANDIDATES, () => { floorFallback.style.display = "block"; });
 
     document.getElementById("floor-upload").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
@@ -556,10 +624,7 @@
     function getSavedSession() {
       try {
         const raw = sessionStorage.getItem("sb_nye27_session");
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed.access_token) return parsed;
-        }
+        if (raw) { const parsed = JSON.parse(raw); if (parsed.access_token) return parsed; }
       } catch (_) {}
       return null;
     }
@@ -568,13 +633,11 @@
       e.preventDefault();
       const errEl = document.getElementById("login-err");
       errEl.textContent = "Memverifikasi sesi...";
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
-      const { error } = await signInWithFallback(email, password);
-      if (error) {
-        errEl.textContent = "Login gagal: " + error.message;
-        return;
-      }
+      const { error } = await signInWithFallback(
+        document.getElementById("email").value.trim(),
+        document.getElementById("password").value
+      );
+      if (error) { errEl.textContent = "Login gagal: " + error.message; return; }
       errEl.textContent = "";
       await bootApp();
     });
@@ -603,10 +666,7 @@
     }
 
     async function fetchTableRest(table, token, orderBy = "") {
-      const headers = {
-        "apikey": SUPABASE_PUBLISHABLE_KEY,
-        "Authorization": `Bearer ${token || SUPABASE_PUBLISHABLE_KEY}`
-      };
+      const headers = { "apikey": SUPABASE_PUBLISHABLE_KEY, "Authorization": `Bearer ${token || SUPABASE_PUBLISHABLE_KEY}` };
       const url = `${SUPABASE_URL}/rest/v1/${table}?select=*${orderBy ? `&order=${orderBy}` : ""}`;
       const r = await fetch(url, { headers });
       const data = await r.json().catch(() => []);
@@ -654,23 +714,41 @@
       return posMap;
     }
 
+    function parseItems(row) {
+      if (Array.isArray(row?.cart_items)) return row.cart_items;
+      if (typeof row?.cart_items === "string") {
+        try { return JSON.parse(row.cart_items) || []; } catch (_) { return []; }
+      }
+      return [];
+    }
+
     function renderAll() {
       const q = state.query.toLowerCase();
-      const filtered = state.bookings.filter(r =>
+      const filteredBookings = state.bookings.filter(r =>
         !q ||
         String(r.table_id || "").toLowerCase().includes(q) ||
         String(r.guest_name || "").toLowerCase().includes(q)
       );
+      const filteredMenu = state.menu.filter(m =>
+        !q ||
+        String(m.name || "").toLowerCase().includes(q) ||
+        String(m.category || "").toLowerCase().includes(q)
+      );
 
-      const totalDp = state.bookings.reduce((s, r) => s + Number(r.dp || 0), 0)
-                    + state.fdc.reduce((s, r) => s + Number(r.amount || r.dp || 0), 0);
-      const totalPax = state.bookings.reduce((s, r) => s + Number(r.pax || 0), 0)
-                     + state.fdc.reduce((s, r) => s + Number(r.pax || 0), 0);
-      const loungeCnt = new Set(state.bookings.filter(r => String(r.table_id || "").toUpperCase().startsWith("L")).map(r => r.table_id)).size;
-      const cockpitCnt = new Set(state.bookings.filter(r => String(r.table_id || "").toUpperCase().startsWith("C")).map(r => r.table_id)).size;
+      const bookingDp = state.bookings.reduce((s, r) => s + Number(r.dp || 0), 0);
+      const fdcAmt = state.fdc.reduce((s, r) => s + Number(r.amount || r.dp || 0), 0);
+      const totalDp = bookingDp + fdcAmt;
+      const totalGross = state.bookings.reduce((s, r) => s + Number(r.total_amount ?? r.dp ?? 0), 0) + fdcAmt;
+      const totalBalance = state.bookings.reduce((s, r) => s + Number(r.balance || 0), 0);
+      const tablePax = state.bookings.reduce((s, r) => s + Number(r.pax || 0), 0);
+      const fdcPax = state.fdc.reduce((s, r) => s + Number(r.pax || 0), 0);
+      const loungeBookings = state.bookings.filter(r => String(r.table_id || "").toUpperCase().startsWith("L"));
+      const cockpitBookings = state.bookings.filter(r => String(r.table_id || "").toUpperCase().startsWith("C"));
+      const loungeCnt = new Set(loungeBookings.map(r => r.table_id)).size;
+      const cockpitCnt = new Set(cockpitBookings.map(r => r.table_id)).size;
 
       document.getElementById("kpi-rev").textContent = fmtRp(totalDp);
-      document.getElementById("kpi-pax").textContent = totalPax + " Pax";
+      document.getElementById("kpi-pax").textContent = (tablePax + fdcPax) + " Pax";
       document.getElementById("kpi-lounge").textContent = loungeCnt + " / 15";
       document.getElementById("kpi-cockpit").textContent = cockpitCnt + " / 13";
 
@@ -678,6 +756,7 @@
       document.getElementById("cnt-fdc").textContent = state.fdc.length;
       document.getElementById("cnt-menu").textContent = state.menu.length;
 
+      // Floor overlay
       const overlay = document.getElementById("table-overlay");
       overlay.innerHTML = "";
       const bookingMap = new Map(state.bookings.map(b => [String(b.table_id || "").trim().toUpperCase(), b]));
@@ -700,7 +779,6 @@
           div.classList.add("dragging");
           div.setPointerCapture(ev.pointerId);
         };
-
         div.onpointermove = (ev) => {
           if (state.locked || state.draggingId !== tableId) return;
           const rect = overlay.getBoundingClientRect();
@@ -709,41 +787,41 @@
           div.style.left = x.toFixed(1) + "%";
           div.style.top = y.toFixed(1) + "%";
           state.customPos[tableId] = { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) };
-          document.getElementById("selected-info").textContent =
-            `Kalibrasi ${tableId}: x=${x.toFixed(1)}%, y=${y.toFixed(1)}%`;
+          document.getElementById("selected-info").textContent = `Kalibrasi ${tableId}: x=${x.toFixed(1)}%, y=${y.toFixed(1)}%`;
         };
-
         div.onpointerup = () => {
           if (state.locked || state.draggingId !== tableId) return;
           state.draggingId = null;
           div.classList.remove("dragging");
           saveCustomPos(state.customPos);
         };
-
         div.onclick = () => {
           if (!state.locked) return;
           document.getElementById("selected-info").textContent = b
             ? `${tableId} — ${b.guest_name} (${b.pax} pax) • DP ${fmtRp(b.dp)} • Bal ${fmtRp(b.balance)} • ${b.arrival_time || "-"}`
             : `${tableId} — Available`;
+          openBookingModal(b || { table_id: tableId });
         };
-
         overlay.appendChild(div);
       });
 
-      document.getElementById("manifest-tbody").innerHTML = filtered.map(r => `
+      // Manifest
+      document.getElementById("manifest-tbody").innerHTML = filteredBookings.map(r => `
         <tr>
           <td><strong>${r.table_id || ""}</strong></td>
           <td>${r.guest_name || ""}</td>
           <td>${r.guest_phone || ""}</td>
           <td>${r.category || ""}</td>
           <td>${r.pax ?? 0}</td>
+          <td>${fmtRp(r.total_amount ?? r.dp)}</td>
           <td>${fmtRp(r.dp)}</td>
           <td>${fmtRp(r.balance)}</td>
           <td>${r.arrival_time || "-"}</td>
-          <td><button class="btn-sec" onclick='openModal(${JSON.stringify(r).replace(/'/g, "&#39;")})'>Edit</button></td>
+          <td><button class="btn-sec" onclick='openBookingModal(${JSON.stringify(r).replace(/'/g, "&#39;")})'>Edit</button></td>
         </tr>
-      `).join("") || `<tr><td colspan="9">Tidak ada data booking.</td></tr>`;
+      `).join("") || `<tr><td colspan="10">Tidak ada data booking.</td></tr>`;
 
+      // FDC
       document.getElementById("fdc-tbody").innerHTML = state.fdc.map(r => `
         <tr>
           <td>${r.ticket_code || r.id || ""}</td>
@@ -754,41 +832,163 @@
         </tr>
       `).join("") || `<tr><td colspan="5">Tidak ada data FDC.</td></tr>`;
 
-      document.getElementById("menu-tbody").innerHTML = state.menu.map(m => `
+      // Master Menu
+      document.getElementById("menu-tbody").innerHTML = filteredMenu.map(m => `
         <tr>
           <td>${m.id ?? ""}</td>
           <td>${m.name || ""}</td>
           <td>${m.category || ""}</td>
           <td>${fmtRp(m.price)}</td>
+          <td><button class="btn-sec" onclick='openMenuModal(${JSON.stringify(m).replace(/'/g, "&#39;")})'>Edit</button></td>
         </tr>
-      `).join("") || `<tr><td colspan="4">Menu kosong.</td></tr>`;
+      `).join("") || `<tr><td colspan="5">Menu kosong.</td></tr>`;
+
+      // Executive Summary + Charts
+      document.getElementById("exec-gross").textContent = fmtRp(totalGross);
+      document.getElementById("exec-dp").textContent = fmtRp(totalDp);
+      document.getElementById("exec-bal").textContent = fmtRp(totalBalance);
+
+      const loungePax = loungeBookings.reduce((s, r) => s + Number(r.pax || 0), 0);
+      const cockpitPax = cockpitBookings.reduce((s, r) => s + Number(r.pax || 0), 0);
+      const loungeGross = loungeBookings.reduce((s, r) => s + Number(r.total_amount ?? r.dp ?? 0), 0);
+      const cockpitGross = cockpitBookings.reduce((s, r) => s + Number(r.total_amount ?? r.dp ?? 0), 0);
+
+      document.getElementById("exec-tbody").innerHTML = `
+        <tr><td>Cockpit Deck (C)</td><td>${cockpitCnt} meja / ${cockpitPax} pax</td><td>${fmtRp(cockpitGross)}</td><td>${fmtRp(cockpitBookings.reduce((s, r) => s + Number(r.dp || 0), 0))}</td><td>${fmtRp(cockpitBookings.reduce((s, r) => s + Number(r.balance || 0), 0))}</td></tr>
+        <tr><td>Lounge Deck (L)</td><td>${loungeCnt} meja / ${loungePax} pax</td><td>${fmtRp(loungeGross)}</td><td>${fmtRp(loungeBookings.reduce((s, r) => s + Number(r.dp || 0), 0))}</td><td>${fmtRp(loungeBookings.reduce((s, r) => s + Number(r.balance || 0), 0))}</td></tr>
+        <tr><td>FDC Tickets</td><td>${state.fdc.length} tiket / ${fdcPax} pax</td><td>${fmtRp(fdcAmt)}</td><td>${fmtRp(fdcAmt)}</td><td>Rp 0</td></tr>
+      `;
+
+      renderCharts({ bookingDp, fdcAmt, totalBalance, cockpitPax, loungePax, fdcPax });
     }
 
-    const modal = document.getElementById("booking-modal");
-    function openModal(row = {}) {
-      document.getElementById("m-table").value = row.table_id || "";
+    function renderCharts({ bookingDp, fdcAmt, totalBalance, cockpitPax, loungePax, fdcPax }) {
+      if (typeof Chart === "undefined") return;
+      const ctxRev = document.getElementById("chart-rev");
+      const ctxZone = document.getElementById("chart-zone");
+      if (chartRev) chartRev.destroy();
+      if (chartZone) chartZone.destroy();
+
+      chartRev = new Chart(ctxRev, {
+        type: "bar",
+        data: {
+          labels: ["Table DP", "FDC Revenue", "Balance"],
+          datasets: [{
+            label: "Rupiah",
+            data: [bookingDp, fdcAmt, totalBalance],
+            backgroundColor: ["#092c54", "#059669", "#d97706"]
+          }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } } }
+      });
+
+      chartZone = new Chart(ctxZone, {
+        type: "doughnut",
+        data: {
+          labels: ["Cockpit (C) Pax", "Lounge (L) Pax", "FDC Pax"],
+          datasets: [{
+            data: [cockpitPax, loungePax, fdcPax],
+            backgroundColor: ["#e11d48", "#1d4ed8", "#f59e0b"]
+          }]
+        },
+        options: { responsive: true }
+      });
+    }
+
+    /* BOOKING MODAL + AUTO MENU INTEGRATION */
+    const bookingModal = document.getElementById("booking-modal");
+    const orderBox = document.getElementById("order-items-box");
+    const tableSelect = document.getElementById("m-table");
+
+    function populateTableOptions(selectedId) {
+      const ids = Object.keys(DEFAULT_POS);
+      tableSelect.innerHTML = ids.map(id => `<option value="${id}">${id}</option>`).join("");
+      if (selectedId && ids.includes(selectedId.toUpperCase())) tableSelect.value = selectedId.toUpperCase();
+    }
+
+    function addOrderRow(item = {}) {
+      const row = document.createElement("div");
+      row.className = "menu-row";
+      const opts = state.menu.map(m =>
+        `<option value="${m.id}" data-price="${Number(m.price || 0)}" data-name="${m.name || ""}">${m.name} (${fmtRp(m.price)})</option>`
+      ).join("");
+      row.innerHTML = `
+        <select class="o-menu">${opts}</select>
+        <input type="number" min="1" class="o-qty" value="${item.qty || 1}" />
+        <span class="o-sub" style="font-weight:700;text-align:right;">Rp 0</span>
+        <button type="button" class="btn-mini o-del">x</button>
+      `;
+      const sel = row.querySelector(".o-menu");
+      const qty = row.querySelector(".o-qty");
+      if (item.menu_id) sel.value = String(item.menu_id);
+      row.querySelector(".o-del").onclick = () => { row.remove(); recalcBooking(); };
+      sel.onchange = recalcBooking;
+      qty.oninput = recalcBooking;
+      orderBox.appendChild(row);
+      recalcBooking();
+    }
+
+    function collectOrderItems() {
+      const items = [];
+      let total = 0;
+      orderBox.querySelectorAll(".menu-row").forEach(row => {
+        const sel = row.querySelector(".o-menu");
+        const opt = sel.options[sel.selectedIndex];
+        const price = Number(opt?.dataset?.price || 0);
+        const qty = Math.max(1, Number(row.querySelector(".o-qty").value || 1));
+        const sub = price * qty;
+        row.querySelector(".o-sub").textContent = fmtRp(sub);
+        total += sub;
+        items.push({ menu_id: sel.value, name: opt?.dataset?.name || "", qty, price, subtotal: sub });
+      });
+      return { items, total };
+    }
+
+    function recalcBooking() {
+      const { total } = collectOrderItems();
+      const dp = Number(document.getElementById("m-dp").value || 0);
+      const bal = Math.max(0, total - dp);
+      document.getElementById("calc-total").textContent = fmtRp(total);
+      document.getElementById("calc-dp").textContent = fmtRp(dp);
+      document.getElementById("calc-bal").textContent = fmtRp(bal);
+      return { total, dp, bal };
+    }
+
+    document.getElementById("btn-add-order-row").addEventListener("click", () => addOrderRow());
+    document.getElementById("m-dp").addEventListener("input", recalcBooking);
+
+    function openBookingModal(row = {}) {
+      populateTableOptions(row.table_id || "C13");
       document.getElementById("m-guest").value = row.guest_name || "";
       document.getElementById("m-phone").value = row.guest_phone || "";
-      document.getElementById("m-cat").value = row.category || "";
+      document.getElementById("m-cat").value = row.category || (String(row.table_id || "").startsWith("L") ? "Lounge" : "Cockpit");
       document.getElementById("m-pax").value = row.pax ?? 4;
       document.getElementById("m-dp").value = row.dp ?? 0;
-      document.getElementById("m-bal").value = row.balance ?? 0;
       document.getElementById("m-arrival").value = row.arrival_time || "";
-      modal.classList.add("open");
+      orderBox.innerHTML = "";
+      const existing = parseItems(row);
+      if (existing.length) existing.forEach(it => addOrderRow(it));
+      else addOrderRow();
+      bookingModal.classList.add("open");
     }
-    document.getElementById("btn-reg").addEventListener("click", () => openModal());
-    document.getElementById("m-cancel").addEventListener("click", () => modal.classList.remove("open"));
+
+    document.getElementById("btn-reg").addEventListener("click", () => openBookingModal());
+    document.getElementById("m-cancel").addEventListener("click", () => bookingModal.classList.remove("open"));
 
     document.getElementById("booking-form").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const { items, total } = collectOrderItems();
+      const { dp, bal } = recalcBooking();
       const payload = {
-        table_id: document.getElementById("m-table").value.trim().toUpperCase(),
+        table_id: tableSelect.value,
         guest_name: document.getElementById("m-guest").value.trim(),
         guest_phone: document.getElementById("m-phone").value.trim(),
         category: document.getElementById("m-cat").value.trim(),
         pax: Number(document.getElementById("m-pax").value || 0),
-        dp: Number(document.getElementById("m-dp").value || 0),
-        balance: Number(document.getElementById("m-bal").value || 0),
+        total_amount: total,
+        dp,
+        balance: bal,
+        cart_items: items,
         arrival_time: document.getElementById("m-arrival").value.trim()
       };
       const r = await fetch(`${SUPABASE_URL}/rest/v1/rt_table_bookings?on_conflict=table_id`, {
@@ -806,13 +1006,57 @@
         alert("Gagal simpan: " + (err.message || r.status));
         return;
       }
-      modal.classList.remove("open");
+      bookingModal.classList.remove("open");
       await loadAllData(state.token);
     });
 
+    /* MENU MODAL */
+    const menuModal = document.getElementById("menu-modal");
+    function openMenuModal(m = {}) {
+      document.getElementById("menu-id").value = m.id ?? "";
+      document.getElementById("menu-name").value = m.name || "";
+      document.getElementById("menu-cat").value = m.category || "Package Promo";
+      document.getElementById("menu-price").value = m.price ?? 0;
+      menuModal.classList.add("open");
+    }
+    document.getElementById("btn-add-menu").addEventListener("click", () => openMenuModal());
+    document.getElementById("menu-cancel").addEventListener("click", () => menuModal.classList.remove("open"));
+
+    document.getElementById("menu-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const idVal = document.getElementById("menu-id").value.trim();
+      const payload = {
+        name: document.getElementById("menu-name").value.trim(),
+        category: document.getElementById("menu-cat").value.trim(),
+        price: Number(document.getElementById("menu-price").value || 0)
+      };
+      const isEdit = Boolean(idVal);
+      const url = isEdit
+        ? `${SUPABASE_URL}/rest/v1/rt_master_menu?id=eq.${encodeURIComponent(idVal)}`
+        : `${SUPABASE_URL}/rest/v1/rt_master_menu`;
+      const r = await fetch(url, {
+        method: isEdit ? "PATCH" : "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": `Bearer ${state.token || SUPABASE_PUBLISHABLE_KEY}`,
+          "Prefer": "return=representation"
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(() => ({}));
+        alert("Gagal simpan menu: " + (err.message || r.status));
+        return;
+      }
+      menuModal.classList.remove("open");
+      await loadAllData(state.token);
+    });
+
+    // Export CSV
     document.getElementById("btn-export-csv").addEventListener("click", () => {
-      const rows = [["table_id", "guest_name", "guest_phone", "category", "pax", "dp", "balance", "arrival_time"]];
-      state.bookings.forEach(r => rows.push([r.table_id, r.guest_name, r.guest_phone, r.category, r.pax, r.dp, r.balance, r.arrival_time]));
+      const rows = [["table_id", "guest_name", "guest_phone", "category", "pax", "total_amount", "dp", "balance", "arrival_time"]];
+      state.bookings.forEach(r => rows.push([r.table_id, r.guest_name, r.guest_phone, r.category, r.pax, r.total_amount ?? r.dp, r.dp, r.balance, r.arrival_time]));
       const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
