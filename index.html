@@ -9,117 +9,61 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --navy: #092c54;
-      --navy-2: #0f4c81;
-      --bg: #eef2f7;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #dce3ec;
-      --blue: #1d4ed8;
-      --green: #059669;
-      --amber: #d97706;
-      --red: #e11d48;
-      --gold: #f59e0b;
+      --navy: #092c54; --navy-2: #0f4c81; --bg: #eef2f7; --card: #ffffff;
+      --text: #0f172a; --muted: #64748b; --border: #dce3ec; --blue: #1d4ed8;
+      --green: #059669; --amber: #d97706; --red: #e11d48; --gold: #f59e0b;
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); }
 
-    /* LOGIN SCREEN */
+    /* LOGIN */
     #login-screen {
       min-height: 100vh; display: grid; place-items: center; padding: 20px;
       background: linear-gradient(135deg, #071e3a 0%, #092c54 55%, #12528c 100%);
     }
-    .login-card {
-      width: 100%; max-width: 420px; background: var(--card); border-radius: 16px;
-      padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,.32);
-    }
+    .login-card { width: 100%; max-width: 420px; background: var(--card); border-radius: 16px; padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,.32); }
     .login-brand { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
-    .logo-box {
-      width: 52px; height: 52px; border-radius: 10px; background: #f8fafc;
-      border: 1px solid var(--border); display: grid; place-items: center; overflow: hidden; flex: 0 0 auto; padding: 4px;
-    }
+    .logo-box { width: 52px; height: 52px; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border); display: grid; place-items: center; overflow: hidden; flex: 0 0 auto; padding: 4px; }
     .logo-box img { width: 100%; height: 100%; object-fit: contain; }
     .login-badge { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; display: inline-block; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
     .input-wrap { position: relative; display: flex; align-items: center; }
-    .input-wrap input {
-      width: 100%; padding: 10px 58px 10px 12px; border: 1px solid var(--border);
-      border-radius: 9px; font-size: 14px; outline: none;
-    }
-    .input-wrap input:focus { border-color: var(--navy-2); }
-    .eye-btn {
-      position: absolute; right: 8px; background: #f1f5f9; border: 1px solid var(--border);
-      border-radius: 6px; cursor: pointer; color: var(--text); font-size: 11px; font-weight: 700; padding: 4px 8px;
-    }
-    .btn-primary {
-      width: 100%; padding: 11px 14px; border: none; border-radius: 9px;
-      background: var(--navy); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
-    }
+    .input-wrap input { width: 100%; padding: 10px 58px 10px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 14px; outline: none; }
+    .eye-btn { position: absolute; right: 8px; background: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 700; padding: 4px 8px; }
+    .btn-primary { width: 100%; padding: 11px 14px; border: none; border-radius: 9px; background: var(--navy); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
     .btn-primary:hover { background: var(--navy-2); }
-    .login-err { margin-top: 10px; font-size: 12.5px; color: var(--red); min-height: 18px; line-height: 1.45; word-break: break-word; }
+    .login-err { margin-top: 10px; font-size: 12.5px; color: var(--red); min-height: 18px; }
 
     /* TOPBAR */
     #app-screen { display: none; }
-    .topbar {
-      background: linear-gradient(90deg, #071f3d, #0c3b6e); color: #fff;
-      padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 12px;
-      align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 30;
-      box-shadow: 0 4px 16px rgba(7,31,61,.2);
-    }
+    .topbar { background: linear-gradient(90deg, #071f3d, #0c3b6e); color: #fff; padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 30; }
     .brand-left { display: flex; align-items: center; gap: 12px; }
-    .header-logo {
-      height: 40px; width: auto; max-width: 140px; background: #fff;
-      padding: 4px 8px; border-radius: 8px; object-fit: contain;
-    }
+    .header-logo { height: 40px; width: auto; max-width: 140px; background: #fff; padding: 4px 8px; border-radius: 8px; object-fit: contain; }
     .brand-title { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .pill-gold { background: var(--gold); color: #111827; font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 5px; letter-spacing: .3px; }
+    .pill-gold { background: var(--gold); color: #111827; font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 5px; }
     .brand-sub { font-size: 12px; opacity: .88; }
     .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .chip {
-      background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.22);
-      color: #fff; padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 600;
-      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-    }
-    .chip:hover { background: rgba(255,255,255,.22); }
+    .chip { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.22); color: #fff; padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
     .chip.live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #34d399; }
     .chip.warn::before { background: #fbbf24; }
     .chip.logout { background: var(--red); border-color: var(--red); }
 
-    /* CONTAINER */
+    /* LAYOUT */
     .container { max-width: 1400px; margin: 0 auto; padding: 16px; }
-
-    /* KPI GRID */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
     @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
-    .kpi {
-      background: var(--card); border: 1px solid var(--border); border-radius: 11px;
-      padding: 14px 16px; border-top: 4px solid var(--blue); box-shadow: 0 2px 8px rgba(15,23,42,.04);
-    }
-    .kpi.green { border-top-color: var(--green); }
-    .kpi.amber { border-top-color: var(--amber); }
-    .kpi.red { border-top-color: var(--red); }
-    .kpi-label { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 14px 16px; border-top: 4px solid var(--blue); }
+    .kpi.green { border-top-color: var(--green); } .kpi.amber { border-top-color: var(--amber); } .kpi.red { border-top-color: var(--red); }
+    .kpi-label { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
     .kpi-val { font-size: 26px; font-weight: 800; margin: 6px 0 4px; }
-    .kpi.blue .kpi-val { color: var(--blue); }
-    .kpi.green .kpi-val { color: var(--green); }
-    .kpi.amber .kpi-val { color: var(--amber); }
-    .kpi.red .kpi-val { color: var(--red); }
+    .kpi.blue .kpi-val { color: var(--blue); } .kpi.green .kpi-val { color: var(--green); } .kpi.amber .kpi-val { color: var(--amber); } .kpi.red .kpi-val { color: var(--red); }
     .kpi-sub { font-size: 12px; color: var(--muted); }
 
-    /* TOOLBAR */
-    .toolbar {
-      background: var(--card); border: 1px solid var(--border); border-radius: 11px;
-      padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 10px;
-      align-items: center; justify-content: space-between; margin-bottom: 14px;
-    }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .tab-btn {
-      border: 1px solid var(--border); background: #fff; color: var(--text);
-      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
+    .toolbar { background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
     .tab-btn.menu-btn { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
     .tab-btn.menu-btn.active { background: #047857; color: #fff; border-color: #047857; }
@@ -128,62 +72,40 @@
     .toolbar-right { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .search-input { padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; min-width: 220px; }
 
-    /* PANEL */
-    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 11px; overflow: hidden; box-shadow: 0 2px 10px rgba(15,23,42,.04); }
-    .panel-head {
-      background: linear-gradient(90deg, var(--navy), var(--navy-2)); color: #fff; padding: 12px 16px;
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-    }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 11px; overflow: hidden; }
+    .panel-head { background: linear-gradient(90deg, var(--navy), var(--navy-2)); color: #fff; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
     .panel-head-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .btn-sm {
-      border: 1px solid rgba(255,255,255,.25); border-radius: 7px; padding: 7px 12px; font-size: 12px;
-      font-weight: 700; cursor: pointer; background: rgba(255,255,255,.14); color: #fff;
-    }
-    .btn-sm:hover { background: rgba(255,255,255,.24); }
+    .btn-sm { border: 1px solid rgba(255,255,255,.25); border-radius: 7px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; background: rgba(255,255,255,.14); color: #fff; }
     .btn-sm.gold { background: var(--gold); color: #111827; border-color: var(--gold); }
-    .subbar {
-      padding: 10px 16px; border-bottom: 1px solid var(--border); background: #f8fafc;
-      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
-      font-size: 12px;
-    }
-    .legend { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .subbar { padding: 10px 16px; border-bottom: 1px solid var(--border); background: #f8fafc; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; font-size: 12px; }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; }
     .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 5px; }
 
     /* FLOOR MAP */
-    .floor-wrap { position: relative; background: #0f172a; min-height: 440px; }
-    .floor-wrap img { width: 100%; height: auto; display: block; opacity: .96; }
-    .floor-fallback {
-      display: none; position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
-      z-index: 4; padding: 8px 14px; border-radius: 8px; font-size: 12px; color: #fef3c7;
-      background: rgba(15, 23, 42, .88); border: 1px solid rgba(251, 191, 36, .45);
-    }
+    .floor-wrap { position: relative; background: #0b1424; width: 100%; overflow: hidden; }
+    .floor-wrap img { width: 100%; height: auto; display: block; user-select: none; -webkit-user-drag: none; }
+    .floor-fallback { display: none; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 4; padding: 8px 14px; border-radius: 8px; font-size: 12px; color: #fef3c7; background: rgba(15,23,42,.9); border: 1px solid rgba(251,191,36,.45); }
     .table-overlay { position: absolute; inset: 0; }
     .t-node {
       position: absolute; transform: translate(-50%, -50%);
-      padding: 3px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 800;
-      color: #fff; background: rgba(15, 23, 42, .78); border: 1px solid rgba(255,255,255,.52);
-      cursor: pointer; user-select: none; transition: transform .12s ease; white-space: nowrap;
+      padding: 2px 5px; border-radius: 5px; font-size: 9.5px; font-weight: 800; line-height: 1.1;
+      color: #fff; background: rgba(15, 23, 42, .72); border: 1px solid rgba(255,255,255,.65);
+      cursor: pointer; user-select: none; white-space: nowrap; z-index: 3;
     }
-    .t-node:hover { transform: translate(-50%, -50%) scale(1.14); z-index: 6; }
-    .t-node.booked {
-      background: rgba(225, 29, 72, .95); border-color: #fecdd3;
-      box-shadow: 0 0 18px rgba(244, 63, 94, .95); z-index: 4;
-    }
-    .t-node.partial { background: rgba(217, 119, 6, .95); border-color: #fde68a; z-index: 4; }
+    .t-node:hover { transform: translate(-50%, -50%) scale(1.18); z-index: 7; }
+    .t-node.booked { background: rgba(225, 29, 72, .96); border-color: #ffe4e6; box-shadow: 0 0 14px rgba(244,63,94,.95); z-index: 5; }
+    .t-node.partial { background: rgba(217, 119, 6, .96); border-color: #fef3c7; z-index: 5; }
     .t-node.editable { outline: 2px dashed #38bdf8; cursor: grab; }
-    .t-node.dragging { cursor: grabbing; z-index: 10; transform: translate(-50%, -50%) scale(1.18); }
+    .t-node.dragging { cursor: grabbing; z-index: 12; }
     .disclaimer { padding: 8px 14px; font-size: 11.5px; color: var(--muted); background: #f8fafc; border-top: 1px solid var(--border); text-align: center; }
 
-    /* TABLES & EXEC SUMMARY */
+    /* VIEWS */
     .view-box { padding: 16px; display: none; overflow-x: auto; }
     .view-box.active { display: block; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
     th { background: #f8fafc; font-size: 12px; color: var(--muted); }
-    .alert-warn {
-      margin-bottom: 12px; padding: 10px 14px; border-radius: 9px;
-      background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 13px; display: none;
-    }
+    .alert-warn { margin-bottom: 12px; padding: 10px 14px; border-radius: 9px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 13px; display: none; }
     .exec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
     @media (max-width: 900px) { .exec-grid { grid-template-columns: 1fr; } }
     .exec-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
@@ -195,66 +117,35 @@
     .chart-box h4 { margin: 0 0 10px; font-size: 13px; color: var(--navy); }
 
     /* MODAL */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,.55); display: none;
-      place-items: center; z-index: 50; padding: 16px; overflow-y: auto;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: none; place-items: center; z-index: 50; padding: 16px; overflow-y: auto; }
     .modal-backdrop.open { display: grid; }
-    .modal-card {
-      width: 100%; max-width: 560px; background: #fff; border-radius: 14px;
-      padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.3); margin: 16px 0;
-    }
+    .modal-card { width: 100%; max-width: 560px; background: #fff; border-radius: 14px; padding: 20px; margin: 16px 0; }
     .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .modal-grid .full { grid-column: 1 / -1; }
-    .modal-card input, .modal-card select {
-      width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff;
-    }
-    .menu-picker {
-      border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #f8fafc; margin-top: 6px;
-      max-height: 210px; overflow-y: auto;
-    }
-    .menu-row {
-      display: grid; grid-template-columns: 1fr 105px 86px 26px; gap: 8px; align-items: center;
-      padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 12.5px;
-    }
-    .menu-row:last-child { border-bottom: none; }
-    .summary-box {
-      margin-top: 10px; padding: 10px 12px; border-radius: 9px; background: #eff6ff; border: 1px solid #bfdbfe;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 12px;
-    }
+    .modal-card input, .modal-card select { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff; }
+    .menu-picker { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #f8fafc; margin-top: 6px; max-height: 210px; overflow-y: auto; }
+    .menu-row { display: grid; grid-template-columns: 1fr 90px 92px 26px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 12.5px; }
+    .summary-box { margin-top: 10px; padding: 10px 12px; border-radius: 9px; background: #eff6ff; border: 1px solid #bfdbfe; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 12px; }
     .summary-box strong { display: block; font-size: 14px; color: var(--navy); }
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
     .btn-sec { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 600; cursor: pointer; font-size: 12px; }
-    .btn-mini { padding: 5px 9px; border-radius: 6px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; font-size: 11.5px; }
-
-    @media print {
-      .topbar, .toolbar, .panel-head-actions, #btn-export-csv { display: none !important; }
-      body { background: #fff; }
-      .container { padding: 0; max-width: none; }
-    }
+    .btn-mini { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; font-size: 11.5px; }
+    @media print { .topbar, .toolbar, .panel-head-actions, #btn-export-csv { display: none !important; } body { background: #fff; } }
   </style>
 </head>
 <body>
 
-  <!-- LOGIN VIEW -->
   <section id="login-screen">
     <form class="login-card" id="login-form">
       <div class="login-brand">
-        <div class="logo-box">
-          <img class="js-logo" alt="Platinum Hotel Logo" />
-        </div>
+        <div class="logo-box"><img class="js-logo" alt="Platinum Hotel Logo" /></div>
         <div>
           <span class="login-badge">STAFF ONLY • NYE 2027</span>
           <h2 style="margin:6px 0 2px;font-size:19px;">Platinum Hotel Balikpapan</h2>
           <div style="font-size:12px;color:var(--muted);">Rooftop Bar &amp; Lounge — Login Staf</div>
         </div>
       </div>
-      <div class="field">
-        <label for="email">Email Staf</label>
-        <div class="input-wrap">
-          <input id="email" type="email" autocomplete="username" placeholder="nyert27@gmail.com" required />
-        </div>
-      </div>
+      <div class="field"><label for="email">Email Staf</label><input id="email" type="email" autocomplete="username" placeholder="nyert27@gmail.com" required /></div>
       <div class="field">
         <label for="password">Password</label>
         <div class="input-wrap">
@@ -267,16 +158,12 @@
     </form>
   </section>
 
-  <!-- DASHBOARD VIEW -->
   <section id="app-screen">
     <header class="topbar">
       <div class="brand-left">
         <img class="header-logo js-logo" alt="Platinum Hotel & Convention Hall" />
         <div>
-          <div class="brand-title">
-            PLATINUM HOTEL &amp; CONVENTION HALL
-            <span class="pill-gold">ROOFTOP NYE 2027</span>
-          </div>
+          <div class="brand-title">PLATINUM HOTEL &amp; CONVENTION HALL <span class="pill-gold">ROOFTOP NYE 2027</span></div>
           <div class="brand-sub">Rooftop Bar &amp; Lounge • 31 December 2026 • <span id="staff-email">-</span></div>
         </div>
       </div>
@@ -291,31 +178,13 @@
     <main class="container">
       <div class="alert-warn" id="rls-banner"></div>
 
-      <!-- 4 KPI CARDS -->
       <section class="kpi-grid">
-        <div class="kpi blue">
-          <div class="kpi-label">Total Rev / DP</div>
-          <div class="kpi-val" id="kpi-rev">Rp 0</div>
-          <div class="kpi-sub">Bookings + FDC DP</div>
-        </div>
-        <div class="kpi green">
-          <div class="kpi-label">Confirmed Attendance</div>
-          <div class="kpi-val" id="kpi-pax">0 Pax</div>
-          <div class="kpi-sub">Table + FDC Guests</div>
-        </div>
-        <div class="kpi amber">
-          <div class="kpi-label">Lounge (L) Booked</div>
-          <div class="kpi-val" id="kpi-lounge">0 / 15</div>
-          <div class="kpi-sub">Active Lounge Tables</div>
-        </div>
-        <div class="kpi red">
-          <div class="kpi-label">Cockpit (C) Booked</div>
-          <div class="kpi-val" id="kpi-cockpit">0 / 13</div>
-          <div class="kpi-sub">Active Cockpit Tables</div>
-        </div>
+        <div class="kpi blue"><div class="kpi-label">Total Rev / DP</div><div class="kpi-val" id="kpi-rev">Rp 0</div><div class="kpi-sub">Bookings + FDC DP</div></div>
+        <div class="kpi green"><div class="kpi-label">Confirmed Attendance</div><div class="kpi-val" id="kpi-pax">0 Pax</div><div class="kpi-sub">Table + FDC Guests</div></div>
+        <div class="kpi amber"><div class="kpi-label">Lounge (L) Booked</div><div class="kpi-val" id="kpi-lounge">0 / 23</div><div class="kpi-sub">Active Lounge Tables</div></div>
+        <div class="kpi red"><div class="kpi-label">Cockpit (C) Booked</div><div class="kpi-val" id="kpi-cockpit">0 / 13</div><div class="kpi-sub">Active Cockpit Tables</div></div>
       </section>
 
-      <!-- NAV TABS & SEARCH -->
       <section class="toolbar">
         <div class="tabs">
           <button class="tab-btn active" data-tab="floor">Rooftop Floor Map</button>
@@ -330,18 +199,14 @@
         </div>
       </section>
 
-      <!-- MAIN PANEL -->
       <section class="panel">
         <div class="panel-head">
           <div>
             <div style="font-weight:800;font-size:14px;">Interactive Rooftop Seating Layout (rt_table_bookings)</div>
-            <div style="font-size:12px;opacity:.88;">Klik meja untuk lihat/edit booking • Unlock untuk drag &amp; kalibrasi posisi</div>
+            <div style="font-size:12px;opacity:.88;">Klik meja untuk booking + auto menu • Unlock untuk drag &amp; copy JSON</div>
           </div>
           <div class="panel-head-actions">
-            <label class="btn-sm" style="cursor:pointer;">
-              Ganti Denah
-              <input type="file" id="floor-upload" accept="image/*" style="display:none;" />
-            </label>
+            <label class="btn-sm" style="cursor:pointer;">Ganti Denah<input type="file" id="floor-upload" accept="image/*" style="display:none;" /></label>
             <button class="btn-sm" id="btn-lock">Precision Locked Layout</button>
             <button class="btn-sm" id="btn-reset-pos">Reset Posisi</button>
             <button class="btn-sm" id="btn-print">Print / PDF</button>
@@ -358,133 +223,72 @@
           <div id="selected-info" style="font-weight:700;color:var(--navy);">Pilih meja (misal C13 atau L25)</div>
         </div>
 
-        <!-- TAB 1: FLOOR MAP -->
         <div class="view-box active" id="view-floor">
           <div class="floor-wrap" id="floor-wrap">
             <img id="floor-img" src="./denah.jpg" alt="Rooftop NYE 2027 Floor Plan" />
-            <div class="floor-fallback" id="floor-fallback">
-              denah.jpg belum termuat otomatis — klik <b>Ganti Denah</b> atau cek deploy Vercel.
-            </div>
+            <div class="floor-fallback" id="floor-fallback">denah.jpg belum termuat otomatis — klik <b>Ganti Denah</b>.</div>
             <div class="table-overlay" id="table-overlay"></div>
           </div>
-          <div class="disclaimer">*The images shown are for illustration purposes only. Layout coordinates calibrated to denah.jpg.</div>
+          <div class="disclaimer">*Koordinat presisi terkalibrasi ke denah.jpg (1024×756).</div>
         </div>
 
-        <!-- TAB 2: MANIFEST -->
         <div class="view-box" id="view-manifest">
-          <table>
-            <thead>
-              <tr><th>Table</th><th>Guest</th><th>Phone</th><th>Category</th><th>Pax</th><th>Total Menu</th><th>DP</th><th>Balance</th><th>Arrival</th><th>Aksi</th></tr>
-            </thead>
-            <tbody id="manifest-tbody"></tbody>
-          </table>
+          <table><thead><tr><th>Table</th><th>Guest</th><th>Phone</th><th>Category</th><th>Pax</th><th>Total Menu</th><th>DP</th><th>Balance</th><th>Arrival</th><th>Aksi</th></tr></thead><tbody id="manifest-tbody"></tbody></table>
         </div>
 
-        <!-- TAB 3: FDC -->
         <div class="view-box" id="view-fdc">
-          <table>
-            <thead><tr><th>Ticket / Ref</th><th>Guest</th><th>Pax</th><th>Amount</th><th>Status</th></tr></thead>
-            <tbody id="fdc-tbody"></tbody>
-          </table>
+          <table><thead><tr><th>Ticket / Ref</th><th>Guest</th><th>Pax</th><th>Amount</th><th>Status</th></tr></thead><tbody id="fdc-tbody"></tbody></table>
         </div>
 
-        <!-- TAB 4: MENU -->
         <div class="view-box" id="view-menu">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
             <strong>Master Menu (rt_master_menu)</strong>
             <button class="btn-primary" id="btn-add-menu" type="button" style="width:auto;padding:7px 14px;font-size:12px;">+ Tambah Menu</button>
           </div>
-          <table>
-            <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Aksi</th></tr></thead>
-            <tbody id="menu-tbody"></tbody>
-          </table>
+          <table><thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Aksi</th></tr></thead><tbody id="menu-tbody"></tbody></table>
         </div>
 
-        <!-- TAB 5: EXECUTIVE SUMMARY -->
         <div class="view-box" id="view-exec">
           <div class="exec-grid">
-            <div class="exec-card">
-              <div class="lbl">Gross Menu / Consumption</div>
-              <div class="val" id="exec-gross">Rp 0</div>
-            </div>
-            <div class="exec-card">
-              <div class="lbl">Total Collected DP + FDC</div>
-              <div class="val" id="exec-dp">Rp 0</div>
-            </div>
-            <div class="exec-card">
-              <div class="lbl">Outstanding Balance</div>
-              <div class="val" id="exec-bal">Rp 0</div>
-            </div>
+            <div class="exec-card"><div class="lbl">Gross Menu / Consumption</div><div class="val" id="exec-gross">Rp 0</div></div>
+            <div class="exec-card"><div class="lbl">Total Collected DP + FDC</div><div class="val" id="exec-dp">Rp 0</div></div>
+            <div class="exec-card"><div class="lbl">Outstanding Balance</div><div class="val" id="exec-bal">Rp 0</div></div>
           </div>
           <div class="charts-grid">
-            <div class="chart-box">
-              <h4>Revenue &amp; DP Breakdown (Table vs FDC vs Balance)</h4>
-              <canvas id="chart-rev" height="190"></canvas>
-            </div>
-            <div class="chart-box">
-              <h4>Occupancy &amp; Pax by Zone (Cockpit C vs Lounge L vs FDC)</h4>
-              <canvas id="chart-zone" height="190"></canvas>
-            </div>
+            <div class="chart-box"><h4>Revenue &amp; DP Breakdown</h4><canvas id="chart-rev" height="190"></canvas></div>
+            <div class="chart-box"><h4>Pax by Zone (Cockpit vs Lounge vs FDC)</h4><canvas id="chart-zone" height="190"></canvas></div>
           </div>
-          <table>
-            <thead>
-              <tr><th>Metric / Source</th><th>Count / Pax</th><th>Consumption / Amount</th><th>DP Collected</th><th>Balance</th></tr>
-            </thead>
-            <tbody id="exec-tbody"></tbody>
-          </table>
+          <table><thead><tr><th>Zone / Source</th><th>Count / Pax</th><th>Consumption / Amount</th><th>DP Collected</th><th>Balance</th></tr></thead><tbody id="exec-tbody"></tbody></table>
         </div>
       </section>
     </main>
   </section>
 
-  <!-- MODAL BOOKING (REGISTER / UPDATE + AUTO MENU) -->
+  <!-- MODAL BOOKING -->
   <div class="modal-backdrop" id="booking-modal">
     <form class="modal-card" id="booking-form">
       <h3 style="margin:0 0 12px;font-size:17px;">Register / Update Table Booking</h3>
       <div class="modal-grid">
-        <div>
-          <label class="field" style="margin:0;">Table ID</label>
-          <select id="m-table" required></select>
-        </div>
-        <div>
-          <label class="field" style="margin:0;">Pax</label>
-          <input id="m-pax" type="number" min="1" value="4" required />
-        </div>
-        <div class="full">
-          <label class="field" style="margin:0;">Guest Name</label>
-          <input id="m-guest" required placeholder="Nama Tamu" />
-        </div>
-        <div>
-          <label class="field" style="margin:0;">Phone</label>
-          <input id="m-phone" placeholder="08..." />
-        </div>
-        <div>
-          <label class="field" style="margin:0;">Category</label>
-          <input id="m-cat" placeholder="Cockpit / Lounge" />
-        </div>
+        <div><label class="field" style="margin:0;">Table ID</label><select id="m-table" required></select></div>
+        <div><label class="field" style="margin:0;">Pax</label><input id="m-pax" type="number" min="1" value="4" required /></div>
+        <div class="full"><label class="field" style="margin:0;">Guest Name</label><input id="m-guest" required placeholder="Nama Tamu" /></div>
+        <div><label class="field" style="margin:0;">Phone</label><input id="m-phone" placeholder="08..." /></div>
+        <div><label class="field" style="margin:0;">Category</label><input id="m-cat" placeholder="Cockpit / Lounge" /></div>
         <div class="full">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <label class="field" style="margin:0;">Pilih Menu / Package (Auto Hitung Total &amp; Balance)</label>
+            <label class="field" style="margin:0;">Menu / Package (Auto Total &amp; Balance)</label>
             <button type="button" class="btn-mini" id="btn-add-order-row">+ Item Menu</button>
           </div>
           <div class="menu-picker" id="order-items-box"></div>
         </div>
-        <div>
-          <label class="field" style="margin:0;">DP (Rp)</label>
-          <input id="m-dp" type="number" min="0" value="0" />
-        </div>
-        <div>
-          <label class="field" style="margin:0;">Arrival Time</label>
-          <input id="m-arrival" placeholder="20:00 WITA" />
-        </div>
+        <div><label class="field" style="margin:0;">DP (Rp)</label><input id="m-dp" type="number" min="0" value="0" /></div>
+        <div><label class="field" style="margin:0;">Arrival Time</label><input id="m-arrival" placeholder="20:00 WITA" /></div>
       </div>
-
       <div class="summary-box">
         <div><span>Total Menu</span><strong id="calc-total">Rp 0</strong></div>
         <div><span>DP Masuk</span><strong id="calc-dp">Rp 0</strong></div>
         <div><span>Balance (Auto)</span><strong id="calc-bal">Rp 0</strong></div>
       </div>
-
       <div class="modal-actions">
         <button type="button" class="btn-sec" id="m-cancel">Batal</button>
         <button type="submit" class="btn-primary" style="width:auto;padding:8px 16px;">Simpan ke Supabase</button>
@@ -492,23 +296,14 @@
     </form>
   </div>
 
-  <!-- MODAL MASTER MENU -->
+  <!-- MODAL MENU -->
   <div class="modal-backdrop" id="menu-modal">
     <form class="modal-card" id="menu-form" style="max-width:420px;">
       <h3 style="margin:0 0 12px;font-size:17px;">Tambah / Edit Master Menu</h3>
       <input type="hidden" id="menu-id" />
-      <div class="field">
-        <label>Nama Menu / Package</label>
-        <input id="menu-name" required placeholder="Platinum Package" />
-      </div>
-      <div class="field">
-        <label>Category</label>
-        <input id="menu-cat" required placeholder="Package Promo" />
-      </div>
-      <div class="field">
-        <label>Price (Rp)</label>
-        <input id="menu-price" type="number" min="0" required placeholder="3000000" />
-      </div>
+      <div class="field"><label>Nama Menu / Package</label><input id="menu-name" required /></div>
+      <div class="field"><label>Category</label><input id="menu-cat" required value="Package Promo" /></div>
+      <div class="field"><label>Price (Rp)</label><input id="menu-price" type="number" min="0" required /></div>
       <div class="modal-actions">
         <button type="button" class="btn-sec" id="menu-cancel">Batal</button>
         <button type="submit" class="btn-primary" style="width:auto;padding:8px 16px;">Simpan Menu</button>
@@ -520,125 +315,84 @@
     const SUPABASE_URL = "https://hupvhnvztvzqbdhuukpt.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_AvLLrrZ0-7F2_AXjC1LQhg_H_bolEmB";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const POS_STORAGE_KEY = "rt_nye27_pos_v3";
 
-    const LOGO_CANDIDATES = ["./Logo.png", "/Logo.png"];
-    const FLOOR_CANDIDATES = ["./denah.jpg", "/denah.jpg"];
-    const POS_STORAGE_KEY = "rt_nye27_pos_v2";
-
+    // Koordinat presisi hasil ukur grid pada denah.jpg (1024x756)
     const DEFAULT_POS = {
-      C1:  { x: 7.4,  y: 18.5 }, C2:  { x: 14.3, y: 18.5 }, C3:  { x: 21.1, y: 18.5 },
-      C4:  { x: 5.5,  y: 53.0 }, C5:  { x: 10.9, y: 53.0 }, C6:  { x: 16.3, y: 53.0 }, C7:  { x: 21.8, y: 53.0 }, C8:  { x: 27.3, y: 53.0 },
-      C9:  { x: 5.5,  y: 83.5 }, C10: { x: 10.9, y: 83.5 }, C11: { x: 16.3, y: 83.5 }, C12: { x: 21.8, y: 83.5 }, C13: { x: 27.3, y: 83.5 },
-      L15: { x: 78.3, y: 21.5 },
-      L16: { x: 40.9, y: 36.5 }, L17: { x: 47.4, y: 36.5 }, L18: { x: 54.0, y: 36.5 }, L19: { x: 60.5, y: 36.5 }, L20: { x: 67.1, y: 36.5 },
-      L21: { x: 40.9, y: 83.5 }, L22: { x: 47.4, y: 83.5 }, L23: { x: 54.0, y: 83.5 }, L24: { x: 60.5, y: 83.5 }, L25: { x: 67.1, y: 83.5 },
-      L26: { x: 82.3, y: 80.5 }, L28: { x: 96.5, y: 7.5  }, L29: { x: 96.5, y: 30.5 }
+      C1:  { x: 11.8, y: 50.8 }, C2:  { x: 18.5, y: 50.8 }, C3:  { x: 25.2, y: 50.8 },
+      C4:  { x: 7.5,  y: 66.8 }, C5:  { x: 13.5, y: 66.8 }, C6:  { x: 19.5, y: 66.8 }, C7:  { x: 25.5, y: 66.8 }, C8:  { x: 31.2, y: 66.8 },
+      C9:  { x: 7.5,  y: 79.8 }, C10: { x: 13.5, y: 79.8 }, C11: { x: 19.5, y: 79.8 }, C12: { x: 25.5, y: 79.8 }, C13: { x: 31.2, y: 79.8 },
+      L5:  { x: 51.8, y: 10.2 }, L6:  { x: 58.5, y: 10.2 }, L7:  { x: 65.2, y: 10.2 },
+      L1:  { x: 51.8, y: 25.0 }, L2:  { x: 61.5, y: 25.0 }, L3:  { x: 71.2, y: 25.0 },
+      L10: { x: 47.0, y: 39.2 }, L11: { x: 53.2, y: 39.2 }, L12: { x: 59.5, y: 39.2 }, L13: { x: 65.5, y: 39.2 },
+      L16: { x: 44.0, y: 59.8 }, L17: { x: 50.2, y: 59.8 }, L18: { x: 56.5, y: 59.8 }, L19: { x: 62.5, y: 59.8 }, L20: { x: 68.5, y: 59.8 },
+      L21: { x: 44.0, y: 79.8 }, L22: { x: 50.2, y: 79.8 }, L23: { x: 56.5, y: 79.8 }, L24: { x: 62.5, y: 79.8 }, L25: { x: 68.5, y: 79.8 },
+      L15: { x: 78.5, y: 52.0 }, L26: { x: 82.8, y: 79.8 }, L8:  { x: 81.2, y: 32.5 }, L9:  { x: 82.8, y: 39.5 },
+      L27: { x: 91.2, y: 39.5 }, L28: { x: 92.2, y: 48.0 }, L29: { x: 93.2, y: 57.5 }
     };
 
     const FALLBACK_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="44" viewBox="0 0 96 44">
-        <rect width="96" height="44" rx="8" fill="#092c54"/>
-        <text x="48" y="27" text-anchor="middle" fill="#f59e0b" font-family="Arial,sans-serif" font-size="14" font-weight="800">PLATINUM</text>
-      </svg>`
+      `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="44"><rect width="96" height="44" rx="8" fill="#092c54"/><text x="48" y="27" text-anchor="middle" fill="#f59e0b" font-family="Arial,sans-serif" font-size="14" font-weight="800">PLATINUM</text></svg>`
     );
 
-    let state = {
-      bookings: [], fdc: [], positions: [], menu: [],
-      locked: true, query: "", token: null, customPos: loadCustomPos(), draggingId: null
-    };
+    let state = { bookings: [], fdc: [], positions: [], menu: [], locked: true, query: "", token: null, customPos: loadCustomPos(), draggingId: null };
     let chartRev = null, chartZone = null;
     const fmtRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 
-    function loadCustomPos() {
-      try { return JSON.parse(localStorage.getItem(POS_STORAGE_KEY) || "{}"); } catch (_) { return {}; }
-    }
-    function saveCustomPos(mapObj) {
-      try { localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(mapObj)); } catch (_) {}
-    }
-
-    function loadCandidates(imgEl, list, onFail) {
-      let i = 0;
-      const tryNext = () => {
-        if (i >= list.length) { if (onFail) onFail(); return; }
-        imgEl.src = list[i++];
-      };
-      imgEl.onerror = tryNext;
-      tryNext();
-    }
+    function loadCustomPos() { try { return JSON.parse(localStorage.getItem(POS_STORAGE_KEY) || "{}"); } catch (_) { return {}; } }
+    function saveCustomPos(o) { try { localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(o)); } catch (_) {} }
 
     document.querySelectorAll(".js-logo").forEach((img) => {
-      loadCandidates(img, LOGO_CANDIDATES, () => { img.onerror = null; img.src = FALLBACK_LOGO_SVG; });
+      img.onerror = () => { img.onerror = null; img.src = FALLBACK_LOGO_SVG; };
+      img.src = "./Logo.png";
     });
 
     const floorImg = document.getElementById("floor-img");
     const floorFallback = document.getElementById("floor-fallback");
     floorImg.addEventListener("load", () => { floorImg.style.display = "block"; floorFallback.style.display = "none"; });
-    loadCandidates(floorImg, FLOOR_CANDIDATES, () => { floorFallback.style.display = "block"; });
-
+    floorImg.addEventListener("error", () => { floorFallback.style.display = "block"; });
     document.getElementById("floor-upload").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      floorImg.onerror = null;
-      floorImg.src = URL.createObjectURL(file);
-      floorImg.style.display = "block";
-      floorFallback.style.display = "none";
+      const f = e.target.files?.[0];
+      if (f) { floorImg.src = URL.createObjectURL(f); floorImg.style.display = "block"; floorFallback.style.display = "none"; }
     });
 
     setInterval(() => {
-      const now = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Makassar" });
       const el = document.getElementById("clock-wita");
-      if (el) el.textContent = now + " WITA";
+      if (el) el.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Makassar" }) + " WITA";
     }, 1000);
 
     document.getElementById("toggle-eye").addEventListener("click", () => {
       const inp = document.getElementById("password");
-      const btn = document.getElementById("toggle-eye");
       const isPwd = inp.type === "password";
       inp.type = isPwd ? "text" : "password";
-      btn.textContent = isPwd ? "Hide" : "Show";
+      document.getElementById("toggle-eye").textContent = isPwd ? "Hide" : "Show";
     });
 
     async function signInWithFallback(email, password) {
       const res = await sb.auth.signInWithPassword({ email, password }).catch((err) => ({ error: err }));
-      if (res && !res.error && res.data?.session) {
-        sessionStorage.setItem("sb_nye27_session", JSON.stringify(res.data.session));
-        return res;
-      }
+      if (res && !res.error && res.data?.session) { sessionStorage.setItem("sb_nye27_session", JSON.stringify(res.data.session)); return res; }
       try {
         const resp = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "apikey": SUPABASE_PUBLISHABLE_KEY },
+          method: "POST", headers: { "Content-Type": "application/json", "apikey": SUPABASE_PUBLISHABLE_KEY },
           body: JSON.stringify({ email, password })
         });
         const json = await resp.json().catch(() => ({}));
-        if (!resp.ok || !json.access_token) {
-          return { error: { message: json.error_description || json.msg || res?.error?.message || "Failed to fetch" } };
-        }
+        if (!resp.ok || !json.access_token) return { error: { message: json.error_description || json.msg || res?.error?.message || "Failed to fetch" } };
         sessionStorage.setItem("sb_nye27_session", JSON.stringify(json));
         return { data: { session: json }, error: null };
-      } catch (e) {
-        return { error: { message: "Failed to fetch — cek koneksi HTTPS, AdBlocker, atau status project Supabase." } };
-      }
+      } catch (_) { return { error: { message: "Failed to fetch — cek HTTPS, AdBlocker, atau Supabase." } }; }
     }
 
     function getSavedSession() {
-      try {
-        const raw = sessionStorage.getItem("sb_nye27_session");
-        if (raw) { const parsed = JSON.parse(raw); if (parsed.access_token) return parsed; }
-      } catch (_) {}
-      return null;
+      try { const s = JSON.parse(sessionStorage.getItem("sb_nye27_session") || "null"); return s?.access_token ? s : null; } catch (_) { return null; }
     }
 
     document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const errEl = document.getElementById("login-err");
-      errEl.textContent = "Memverifikasi sesi...";
-      const { error } = await signInWithFallback(
-        document.getElementById("email").value.trim(),
-        document.getElementById("password").value
-      );
-      if (error) { errEl.textContent = "Login gagal: " + error.message; return; }
-      errEl.textContent = "";
+      document.getElementById("login-err").textContent = "Memverifikasi sesi...";
+      const { error } = await signInWithFallback(document.getElementById("email").value.trim(), document.getElementById("password").value);
+      if (error) { document.getElementById("login-err").textContent = "Login gagal: " + error.message; return; }
+      document.getElementById("login-err").textContent = "";
       await bootApp();
     });
 
@@ -653,11 +407,7 @@
     async function bootApp() {
       const { data: { session } } = await sb.auth.getSession().catch(() => ({ data: { session: null } }));
       const active = session?.access_token ? session : getSavedSession();
-      if (!active?.access_token) {
-        document.getElementById("app-screen").style.display = "none";
-        document.getElementById("login-screen").style.display = "grid";
-        return;
-      }
+      if (!active?.access_token) { document.getElementById("app-screen").style.display = "none"; document.getElementById("login-screen").style.display = "grid"; return; }
       state.token = active.access_token;
       document.getElementById("login-screen").style.display = "none";
       document.getElementById("app-screen").style.display = "block";
@@ -666,74 +416,49 @@
     }
 
     async function fetchTableRest(table, token, orderBy = "") {
-      const headers = { "apikey": SUPABASE_PUBLISHABLE_KEY, "Authorization": `Bearer ${token || SUPABASE_PUBLISHABLE_KEY}` };
       const url = `${SUPABASE_URL}/rest/v1/${table}?select=*${orderBy ? `&order=${orderBy}` : ""}`;
-      const r = await fetch(url, { headers });
+      const r = await fetch(url, { headers: { "apikey": SUPABASE_PUBLISHABLE_KEY, "Authorization": `Bearer ${token || SUPABASE_PUBLISHABLE_KEY}` } });
       const data = await r.json().catch(() => []);
       if (!r.ok) return { data: [], error: { message: `${table}: ${data.message || r.status}` } };
       return { data: Array.isArray(data) ? data : [], error: null };
     }
 
     async function loadAllData(token) {
-      const statusEl = document.getElementById("sync-status");
-      statusEl.textContent = "Syncing...";
-      statusEl.classList.add("warn");
-
+      const st = document.getElementById("sync-status");
+      st.textContent = "Syncing..."; st.classList.add("warn");
       const [bRes, fRes, pRes, mRes] = await Promise.all([
         fetchTableRest("rt_table_bookings", token),
         fetchTableRest("rt_fdc_bookings", token),
         fetchTableRest("rt_table_positions", token),
         fetchTableRest("rt_master_menu", token, "id.asc")
       ]);
-
-      state.bookings = bRes.data;
-      state.fdc = fRes.data;
-      state.positions = pRes.data;
-      state.menu = mRes.data;
-
+      state.bookings = bRes.data; state.fdc = fRes.data; state.positions = pRes.data; state.menu = mRes.data;
       const errs = [bRes.error, fRes.error, pRes.error, mRes.error].filter(Boolean);
       const banner = document.getElementById("rls-banner");
-      if (errs.length) {
-        banner.style.display = "block";
-        banner.textContent = "Peringatan RLS/API: " + errs.map(x => x.message).join(" | ");
-      } else {
-        banner.style.display = "none";
-      }
-
-      statusEl.textContent = "Supabase Live";
-      statusEl.classList.remove("warn");
+      banner.style.display = errs.length ? "block" : "none";
+      banner.textContent = errs.map(x => x.message).join(" | ");
+      st.textContent = "Supabase Live"; st.classList.remove("warn");
       renderAll();
     }
 
     function getMergedPositions() {
       const posMap = new Map(Object.entries(DEFAULT_POS));
       Object.entries(state.customPos || {}).forEach(([k, v]) => {
-        const key = String(k || "").trim().toUpperCase();
-        if (key && v && v.x != null && v.y != null) posMap.set(key, { x: Number(v.x), y: Number(v.y) });
+        if (DEFAULT_POS[k] && v?.x != null && v?.y != null) posMap.set(k, { x: Number(v.x), y: Number(v.y) });
       });
       return posMap;
     }
 
     function parseItems(row) {
       if (Array.isArray(row?.cart_items)) return row.cart_items;
-      if (typeof row?.cart_items === "string") {
-        try { return JSON.parse(row.cart_items) || []; } catch (_) { return []; }
-      }
+      if (typeof row?.cart_items === "string") { try { return JSON.parse(row.cart_items) || []; } catch (_) { return []; } }
       return [];
     }
 
     function renderAll() {
       const q = state.query.toLowerCase();
-      const filteredBookings = state.bookings.filter(r =>
-        !q ||
-        String(r.table_id || "").toLowerCase().includes(q) ||
-        String(r.guest_name || "").toLowerCase().includes(q)
-      );
-      const filteredMenu = state.menu.filter(m =>
-        !q ||
-        String(m.name || "").toLowerCase().includes(q) ||
-        String(m.category || "").toLowerCase().includes(q)
-      );
+      const filteredBookings = state.bookings.filter(r => !q || String(r.table_id || "").toLowerCase().includes(q) || String(r.guest_name || "").toLowerCase().includes(q));
+      const filteredMenu = state.menu.filter(m => !q || String(m.name || "").toLowerCase().includes(q) || String(m.category || "").toLowerCase().includes(q));
 
       const bookingDp = state.bookings.reduce((s, r) => s + Number(r.dp || 0), 0);
       const fdcAmt = state.fdc.reduce((s, r) => s + Number(r.amount || r.dp || 0), 0);
@@ -749,14 +474,12 @@
 
       document.getElementById("kpi-rev").textContent = fmtRp(totalDp);
       document.getElementById("kpi-pax").textContent = (tablePax + fdcPax) + " Pax";
-      document.getElementById("kpi-lounge").textContent = loungeCnt + " / 15";
+      document.getElementById("kpi-lounge").textContent = loungeCnt + " / 23";
       document.getElementById("kpi-cockpit").textContent = cockpitCnt + " / 13";
-
       document.getElementById("cnt-manifest").textContent = state.bookings.length;
       document.getElementById("cnt-fdc").textContent = state.fdc.length;
       document.getElementById("cnt-menu").textContent = state.menu.length;
 
-      // Floor overlay
       const overlay = document.getElementById("table-overlay");
       overlay.innerHTML = "";
       const bookingMap = new Map(state.bookings.map(b => [String(b.table_id || "").trim().toUpperCase(), b]));
@@ -765,137 +488,82 @@
       posMap.forEach((pos, tableId) => {
         const b = bookingMap.get(tableId);
         const div = document.createElement("div");
-        div.className = "t-node"
-          + (b ? (Number(b.dp || 0) > 0 ? " booked" : " partial") : "")
-          + (!state.locked ? " editable" : "");
-        div.style.left = pos.x + "%";
-        div.style.top = pos.y + "%";
-        div.textContent = tableId;
+        div.className = "t-node" + (b ? (Number(b.dp || 0) > 0 ? " booked" : " partial") : "") + (!state.locked ? " editable" : "");
+        div.style.left = pos.x + "%"; div.style.top = pos.y + "%"; div.textContent = tableId;
 
         div.onpointerdown = (ev) => {
           if (state.locked) return;
-          ev.preventDefault();
-          state.draggingId = tableId;
-          div.classList.add("dragging");
-          div.setPointerCapture(ev.pointerId);
+          ev.preventDefault(); state.draggingId = tableId; div.classList.add("dragging"); div.setPointerCapture(ev.pointerId);
         };
         div.onpointermove = (ev) => {
           if (state.locked || state.draggingId !== tableId) return;
           const rect = overlay.getBoundingClientRect();
           const x = Math.max(1, Math.min(99, ((ev.clientX - rect.left) / rect.width) * 100));
           const y = Math.max(1, Math.min(99, ((ev.clientY - rect.top) / rect.height) * 100));
-          div.style.left = x.toFixed(1) + "%";
-          div.style.top = y.toFixed(1) + "%";
+          div.style.left = x.toFixed(1) + "%"; div.style.top = y.toFixed(1) + "%";
           state.customPos[tableId] = { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) };
           document.getElementById("selected-info").textContent = `Kalibrasi ${tableId}: x=${x.toFixed(1)}%, y=${y.toFixed(1)}%`;
         };
         div.onpointerup = () => {
           if (state.locked || state.draggingId !== tableId) return;
-          state.draggingId = null;
-          div.classList.remove("dragging");
-          saveCustomPos(state.customPos);
+          state.draggingId = null; div.classList.remove("dragging"); saveCustomPos(state.customPos);
         };
         div.onclick = () => {
           if (!state.locked) return;
           document.getElementById("selected-info").textContent = b
-            ? `${tableId} — ${b.guest_name} (${b.pax} pax) • DP ${fmtRp(b.dp)} • Bal ${fmtRp(b.balance)} • ${b.arrival_time || "-"}`
+            ? `${tableId} — ${b.guest_name} (${b.pax} pax) • DP ${fmtRp(b.dp)} • Bal ${fmtRp(b.balance)}`
             : `${tableId} — Available`;
           openBookingModal(b || { table_id: tableId });
         };
         overlay.appendChild(div);
       });
 
-      // Manifest
       document.getElementById("manifest-tbody").innerHTML = filteredBookings.map(r => `
         <tr>
-          <td><strong>${r.table_id || ""}</strong></td>
-          <td>${r.guest_name || ""}</td>
-          <td>${r.guest_phone || ""}</td>
-          <td>${r.category || ""}</td>
-          <td>${r.pax ?? 0}</td>
-          <td>${fmtRp(r.total_amount ?? r.dp)}</td>
-          <td>${fmtRp(r.dp)}</td>
-          <td>${fmtRp(r.balance)}</td>
-          <td>${r.arrival_time || "-"}</td>
+          <td><strong>${r.table_id || ""}</strong></td><td>${r.guest_name || ""}</td><td>${r.guest_phone || ""}</td><td>${r.category || ""}</td>
+          <td>${r.pax ?? 0}</td><td>${fmtRp(r.total_amount ?? r.dp)}</td><td>${fmtRp(r.dp)}</td><td>${fmtRp(r.balance)}</td><td>${r.arrival_time || "-"}</td>
           <td><button class="btn-sec" onclick='openBookingModal(${JSON.stringify(r).replace(/'/g, "&#39;")})'>Edit</button></td>
         </tr>
       `).join("") || `<tr><td colspan="10">Tidak ada data booking.</td></tr>`;
 
-      // FDC
       document.getElementById("fdc-tbody").innerHTML = state.fdc.map(r => `
-        <tr>
-          <td>${r.ticket_code || r.id || ""}</td>
-          <td>${r.guest_name || ""}</td>
-          <td>${r.pax ?? 0}</td>
-          <td>${fmtRp(r.amount || r.dp)}</td>
-          <td>${r.status || "-"}</td>
-        </tr>
+        <tr><td>${r.ticket_code || r.id || ""}</td><td>${r.guest_name || ""}</td><td>${r.pax ?? 0}</td><td>${fmtRp(r.amount || r.dp)}</td><td>${r.status || "-"}</td></tr>
       `).join("") || `<tr><td colspan="5">Tidak ada data FDC.</td></tr>`;
 
-      // Master Menu
       document.getElementById("menu-tbody").innerHTML = filteredMenu.map(m => `
-        <tr>
-          <td>${m.id ?? ""}</td>
-          <td>${m.name || ""}</td>
-          <td>${m.category || ""}</td>
-          <td>${fmtRp(m.price)}</td>
-          <td><button class="btn-sec" onclick='openMenuModal(${JSON.stringify(m).replace(/'/g, "&#39;")})'>Edit</button></td>
-        </tr>
+        <tr><td>${m.id ?? ""}</td><td>${m.name || ""}</td><td>${m.category || ""}</td><td>${fmtRp(m.price)}</td><td><button class="btn-sec" onclick='openMenuModal(${JSON.stringify(m).replace(/'/g, "&#39;")})'>Edit</button></td></tr>
       `).join("") || `<tr><td colspan="5">Menu kosong.</td></tr>`;
-
-      // Executive Summary + Charts
-      document.getElementById("exec-gross").textContent = fmtRp(totalGross);
-      document.getElementById("exec-dp").textContent = fmtRp(totalDp);
-      document.getElementById("exec-bal").textContent = fmtRp(totalBalance);
 
       const loungePax = loungeBookings.reduce((s, r) => s + Number(r.pax || 0), 0);
       const cockpitPax = cockpitBookings.reduce((s, r) => s + Number(r.pax || 0), 0);
       const loungeGross = loungeBookings.reduce((s, r) => s + Number(r.total_amount ?? r.dp ?? 0), 0);
       const cockpitGross = cockpitBookings.reduce((s, r) => s + Number(r.total_amount ?? r.dp ?? 0), 0);
 
+      document.getElementById("exec-gross").textContent = fmtRp(totalGross);
+      document.getElementById("exec-dp").textContent = fmtRp(totalDp);
+      document.getElementById("exec-bal").textContent = fmtRp(totalBalance);
       document.getElementById("exec-tbody").innerHTML = `
         <tr><td>Cockpit Deck (C)</td><td>${cockpitCnt} meja / ${cockpitPax} pax</td><td>${fmtRp(cockpitGross)}</td><td>${fmtRp(cockpitBookings.reduce((s, r) => s + Number(r.dp || 0), 0))}</td><td>${fmtRp(cockpitBookings.reduce((s, r) => s + Number(r.balance || 0), 0))}</td></tr>
         <tr><td>Lounge Deck (L)</td><td>${loungeCnt} meja / ${loungePax} pax</td><td>${fmtRp(loungeGross)}</td><td>${fmtRp(loungeBookings.reduce((s, r) => s + Number(r.dp || 0), 0))}</td><td>${fmtRp(loungeBookings.reduce((s, r) => s + Number(r.balance || 0), 0))}</td></tr>
         <tr><td>FDC Tickets</td><td>${state.fdc.length} tiket / ${fdcPax} pax</td><td>${fmtRp(fdcAmt)}</td><td>${fmtRp(fdcAmt)}</td><td>Rp 0</td></tr>
       `;
-
       renderCharts({ bookingDp, fdcAmt, totalBalance, cockpitPax, loungePax, fdcPax });
     }
 
     function renderCharts({ bookingDp, fdcAmt, totalBalance, cockpitPax, loungePax, fdcPax }) {
       if (typeof Chart === "undefined") return;
-      const ctxRev = document.getElementById("chart-rev");
-      const ctxZone = document.getElementById("chart-zone");
       if (chartRev) chartRev.destroy();
       if (chartZone) chartZone.destroy();
-
-      chartRev = new Chart(ctxRev, {
-        type: "bar",
-        data: {
-          labels: ["Table DP", "FDC Revenue", "Balance"],
-          datasets: [{
-            label: "Rupiah",
-            data: [bookingDp, fdcAmt, totalBalance],
-            backgroundColor: ["#092c54", "#059669", "#d97706"]
-          }]
-        },
+      chartRev = new Chart(document.getElementById("chart-rev"), {
+        type: "bar", data: { labels: ["Table DP", "FDC Revenue", "Balance"], datasets: [{ data: [bookingDp, fdcAmt, totalBalance], backgroundColor: ["#092c54", "#059669", "#d97706"] }] },
         options: { responsive: true, plugins: { legend: { display: false } } }
       });
-
-      chartZone = new Chart(ctxZone, {
-        type: "doughnut",
-        data: {
-          labels: ["Cockpit (C) Pax", "Lounge (L) Pax", "FDC Pax"],
-          datasets: [{
-            data: [cockpitPax, loungePax, fdcPax],
-            backgroundColor: ["#e11d48", "#1d4ed8", "#f59e0b"]
-          }]
-        },
+      chartZone = new Chart(document.getElementById("chart-zone"), {
+        type: "doughnut", data: { labels: ["Cockpit (C) Pax", "Lounge (L) Pax", "FDC Pax"], datasets: [{ data: [cockpitPax, loungePax, fdcPax], backgroundColor: ["#e11d48", "#1d4ed8", "#f59e0b"] }] },
         options: { responsive: true }
       });
     }
 
-    /* BOOKING MODAL + AUTO MENU INTEGRATION */
     const bookingModal = document.getElementById("booking-modal");
     const orderBox = document.getElementById("order-items-box");
     const tableSelect = document.getElementById("m-table");
@@ -909,36 +577,21 @@
     function addOrderRow(item = {}) {
       const row = document.createElement("div");
       row.className = "menu-row";
-      const opts = state.menu.map(m =>
-        `<option value="${m.id}" data-price="${Number(m.price || 0)}" data-name="${m.name || ""}">${m.name} (${fmtRp(m.price)})</option>`
-      ).join("");
-      row.innerHTML = `
-        <select class="o-menu">${opts}</select>
-        <input type="number" min="1" class="o-qty" value="${item.qty || 1}" />
-        <span class="o-sub" style="font-weight:700;text-align:right;">Rp 0</span>
-        <button type="button" class="btn-mini o-del">x</button>
-      `;
+      const opts = state.menu.map(m => `<option value="${m.id}" data-price="${Number(m.price || 0)}" data-name="${m.name || ""}">${m.name} (${fmtRp(m.price)})</option>`).join("");
+      row.innerHTML = `<select class="o-menu">${opts}</select><input type="number" min="1" class="o-qty" value="${item.qty || 1}" /><span class="o-sub" style="font-weight:700;text-align:right;">Rp 0</span><button type="button" class="btn-mini o-del">x</button>`;
       const sel = row.querySelector(".o-menu");
-      const qty = row.querySelector(".o-qty");
       if (item.menu_id) sel.value = String(item.menu_id);
       row.querySelector(".o-del").onclick = () => { row.remove(); recalcBooking(); };
-      sel.onchange = recalcBooking;
-      qty.oninput = recalcBooking;
-      orderBox.appendChild(row);
-      recalcBooking();
+      sel.onchange = recalcBooking; row.querySelector(".o-qty").oninput = recalcBooking;
+      orderBox.appendChild(row); recalcBooking();
     }
 
     function collectOrderItems() {
-      const items = [];
-      let total = 0;
+      const items = []; let total = 0;
       orderBox.querySelectorAll(".menu-row").forEach(row => {
-        const sel = row.querySelector(".o-menu");
-        const opt = sel.options[sel.selectedIndex];
-        const price = Number(opt?.dataset?.price || 0);
-        const qty = Math.max(1, Number(row.querySelector(".o-qty").value || 1));
-        const sub = price * qty;
-        row.querySelector(".o-sub").textContent = fmtRp(sub);
-        total += sub;
+        const sel = row.querySelector(".o-menu"); const opt = sel.options[sel.selectedIndex];
+        const price = Number(opt?.dataset?.price || 0); const qty = Math.max(1, Number(row.querySelector(".o-qty").value || 1));
+        const sub = price * qty; row.querySelector(".o-sub").textContent = fmtRp(sub); total += sub;
         items.push({ menu_id: sel.value, name: opt?.dataset?.name || "", qty, price, subtotal: sub });
       });
       return { items, total };
@@ -967,8 +620,7 @@
       document.getElementById("m-arrival").value = row.arrival_time || "";
       orderBox.innerHTML = "";
       const existing = parseItems(row);
-      if (existing.length) existing.forEach(it => addOrderRow(it));
-      else addOrderRow();
+      if (existing.length) existing.forEach(it => addOrderRow(it)); else addOrderRow();
       bookingModal.classList.add("open");
     }
 
@@ -980,37 +632,20 @@
       const { items, total } = collectOrderItems();
       const { dp, bal } = recalcBooking();
       const payload = {
-        table_id: tableSelect.value,
-        guest_name: document.getElementById("m-guest").value.trim(),
-        guest_phone: document.getElementById("m-phone").value.trim(),
-        category: document.getElementById("m-cat").value.trim(),
-        pax: Number(document.getElementById("m-pax").value || 0),
-        total_amount: total,
-        dp,
-        balance: bal,
-        cart_items: items,
-        arrival_time: document.getElementById("m-arrival").value.trim()
+        table_id: tableSelect.value, guest_name: document.getElementById("m-guest").value.trim(),
+        guest_phone: document.getElementById("m-phone").value.trim(), category: document.getElementById("m-cat").value.trim(),
+        pax: Number(document.getElementById("m-pax").value || 0), total_amount: total, dp, balance: bal,
+        cart_items: items, arrival_time: document.getElementById("m-arrival").value.trim()
       };
       const r = await fetch(`${SUPABASE_URL}/rest/v1/rt_table_bookings?on_conflict=table_id`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_PUBLISHABLE_KEY,
-          "Authorization": `Bearer ${state.token || SUPABASE_PUBLISHABLE_KEY}`,
-          "Prefer": "resolution=merge-duplicates,return=representation"
-        },
+        headers: { "Content-Type": "application/json", "apikey": SUPABASE_PUBLISHABLE_KEY, "Authorization": `Bearer ${state.token || SUPABASE_PUBLISHABLE_KEY}`, "Prefer": "resolution=merge-duplicates,return=representation" },
         body: JSON.stringify(payload)
       });
-      if (!r.ok) {
-        const err = await r.json().catch(() => ({}));
-        alert("Gagal simpan: " + (err.message || r.status));
-        return;
-      }
-      bookingModal.classList.remove("open");
-      await loadAllData(state.token);
+      if (!r.ok) { const err = await r.json().catch(() => ({})); alert("Gagal simpan: " + (err.message || r.status)); return; }
+      bookingModal.classList.remove("open"); await loadAllData(state.token);
     });
 
-    /* MENU MODAL */
     const menuModal = document.getElementById("menu-modal");
     function openMenuModal(m = {}) {
       document.getElementById("menu-id").value = m.id ?? "";
@@ -1025,43 +660,22 @@
     document.getElementById("menu-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const idVal = document.getElementById("menu-id").value.trim();
-      const payload = {
-        name: document.getElementById("menu-name").value.trim(),
-        category: document.getElementById("menu-cat").value.trim(),
-        price: Number(document.getElementById("menu-price").value || 0)
-      };
-      const isEdit = Boolean(idVal);
-      const url = isEdit
-        ? `${SUPABASE_URL}/rest/v1/rt_master_menu?id=eq.${encodeURIComponent(idVal)}`
-        : `${SUPABASE_URL}/rest/v1/rt_master_menu`;
+      const payload = { name: document.getElementById("menu-name").value.trim(), category: document.getElementById("menu-cat").value.trim(), price: Number(document.getElementById("menu-price").value || 0) };
+      const url = idVal ? `${SUPABASE_URL}/rest/v1/rt_master_menu?id=eq.${encodeURIComponent(idVal)}` : `${SUPABASE_URL}/rest/v1/rt_master_menu`;
       const r = await fetch(url, {
-        method: isEdit ? "PATCH" : "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_PUBLISHABLE_KEY,
-          "Authorization": `Bearer ${state.token || SUPABASE_PUBLISHABLE_KEY}`,
-          "Prefer": "return=representation"
-        },
+        method: idVal ? "PATCH" : "POST",
+        headers: { "Content-Type": "application/json", "apikey": SUPABASE_PUBLISHABLE_KEY, "Authorization": `Bearer ${state.token || SUPABASE_PUBLISHABLE_KEY}`, "Prefer": "return=representation" },
         body: JSON.stringify(payload)
       });
-      if (!r.ok) {
-        const err = await r.json().catch(() => ({}));
-        alert("Gagal simpan menu: " + (err.message || r.status));
-        return;
-      }
-      menuModal.classList.remove("open");
-      await loadAllData(state.token);
+      if (!r.ok) { const err = await r.json().catch(() => ({})); alert("Gagal simpan menu: " + (err.message || r.status)); return; }
+      menuModal.classList.remove("open"); await loadAllData(state.token);
     });
 
-    // Export CSV
     document.getElementById("btn-export-csv").addEventListener("click", () => {
       const rows = [["table_id", "guest_name", "guest_phone", "category", "pax", "total_amount", "dp", "balance", "arrival_time"]];
       state.bookings.forEach(r => rows.push([r.table_id, r.guest_name, r.guest_phone, r.category, r.pax, r.total_amount ?? r.dp, r.dp, r.balance, r.arrival_time]));
       const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
-      a.download = "nye-2027-manifest.csv";
-      a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = "nye-2027-manifest.csv"; a.click();
     });
 
     document.getElementById("btn-print").addEventListener("click", () => window.print());
@@ -1069,24 +683,14 @@
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn[data-tab]").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        const tab = btn.dataset.tab;
         document.querySelectorAll(".view-box").forEach(v => v.classList.remove("active"));
-        document.getElementById("view-" + tab).classList.add("active");
+        document.getElementById("view-" + btn.dataset.tab).classList.add("active");
       });
     });
     document.getElementById("search-box").addEventListener("input", (e) => { state.query = e.target.value; renderAll(); });
     document.getElementById("btn-sync").addEventListener("click", () => bootApp());
-    document.getElementById("btn-lock").addEventListener("click", (e) => {
-      state.locked = !state.locked;
-      e.target.textContent = state.locked ? "Precision Locked Layout" : "Unlock Layout (Drag Mode)";
-      renderAll();
-    });
-    document.getElementById("btn-reset-pos").addEventListener("click", () => {
-      state.customPos = {};
-      saveCustomPos({});
-      document.getElementById("selected-info").textContent = "Posisi meja direset ke DEFAULT_POS";
-      renderAll();
-    });
+    document.getElementById("btn-lock").addEventListener("click", (e) => { state.locked = !state.locked; e.target.textContent = state.locked ? "Precision Locked Layout" : "Unlock Layout (Drag Mode)"; renderAll(); });
+    document.getElementById("btn-reset-pos").addEventListener("click", () => { state.customPos = {}; saveCustomPos({}); document.getElementById("selected-info").textContent = "Posisi meja direset ke DEFAULT_POS"; renderAll(); });
 
     bootApp();
   </script>
