@@ -157,16 +157,18 @@
     .table-overlay { position: absolute; inset: 0; }
     .t-node {
       position: absolute; transform: translate(-50%, -50%);
-      padding: 4px 7px; border-radius: 6px; font-size: 11px; font-weight: 800;
-      color: #fff; background: rgba(15, 23, 42, .75); border: 1px solid rgba(255,255,255,.45);
-      cursor: pointer; user-select: none; transition: transform .12s ease;
+      padding: 3px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 800;
+      color: #fff; background: rgba(15, 23, 42, .78); border: 1px solid rgba(255,255,255,.52);
+      cursor: pointer; user-select: none; transition: transform .12s ease; white-space: nowrap;
     }
-    .t-node:hover { transform: translate(-50%, -50%) scale(1.12); z-index: 5; }
+    .t-node:hover { transform: translate(-50%, -50%) scale(1.14); z-index: 6; }
     .t-node.booked {
-      background: rgba(225, 29, 72, .94); border-color: #fecdd3;
-      box-shadow: 0 0 18px rgba(244, 63, 94, .95);
+      background: rgba(225, 29, 72, .95); border-color: #fecdd3;
+      box-shadow: 0 0 18px rgba(244, 63, 94, .95); z-index: 4;
     }
-    .t-node.partial { background: rgba(217, 119, 6, .94); border-color: #fde68a; }
+    .t-node.partial { background: rgba(217, 119, 6, .95); border-color: #fde68a; z-index: 4; }
+    .t-node.editable { outline: 2px dashed #38bdf8; cursor: grab; }
+    .t-node.dragging { cursor: grabbing; z-index: 10; transform: translate(-50%, -50%) scale(1.18); }
     .disclaimer { padding: 8px 14px; font-size: 11.5px; color: var(--muted); background: #f8fafc; border-top: 1px solid var(--border); text-align: center; }
 
     /* TABLES */
@@ -305,7 +307,7 @@
         <div class="panel-head">
           <div>
             <div style="font-weight:800;font-size:14px;">Interactive Rooftop Seating Layout (rt_table_bookings)</div>
-            <div style="font-size:12px;opacity:.88;">Klik meja untuk lihat/edit booking • Unlock untuk kalibrasi posisi</div>
+            <div style="font-size:12px;opacity:.88;">Klik meja untuk lihat/edit booking • Unlock untuk drag &amp; kalibrasi posisi</div>
           </div>
           <div class="panel-head-actions">
             <label class="btn-sm" style="cursor:pointer;">
@@ -313,6 +315,7 @@
               <input type="file" id="floor-upload" accept="image/*" style="display:none;" />
             </label>
             <button class="btn-sm" id="btn-lock">Precision Locked Layout</button>
+            <button class="btn-sm" id="btn-reset-pos">Reset Posisi</button>
             <button class="btn-sm" id="btn-print">Print / PDF</button>
             <button class="btn-sm gold" id="btn-reg">+ Register New Guest</button>
           </div>
@@ -336,7 +339,7 @@
             </div>
             <div class="table-overlay" id="table-overlay"></div>
           </div>
-          <div class="disclaimer">*The images shown are for illustration purposes only. Layout coordinates synced with rt_table_positions.</div>
+          <div class="disclaimer">*The images shown are for illustration purposes only. Layout coordinates calibrated to denah.jpg.</div>
         </div>
 
         <!-- TAB 2: MANIFEST -->
@@ -420,15 +423,37 @@
 
     const LOGO_CANDIDATES = ["./Logo.png", "/Logo.png"];
     const FLOOR_CANDIDATES = ["./denah.jpg", "/denah.jpg"];
+    const POS_STORAGE_KEY = "rt_nye27_pos_v2";
 
+    // Koordinat dikalibrasi ulang terhadap tata letak denah.jpg
     const DEFAULT_POS = {
-      C1: { x: 11, y: 20 }, C2: { x: 17, y: 20 }, C3: { x: 23, y: 20 },
-      C4: { x: 8, y: 40 },  C5: { x: 13, y: 40 }, C6: { x: 18, y: 40 }, C7: { x: 23, y: 40 }, C8: { x: 28, y: 40 },
-      C9: { x: 8, y: 69 },  C10: { x: 13, y: 69 }, C11: { x: 18, y: 69 }, C12: { x: 23, y: 69 }, C13: { x: 28, y: 69 },
-      L15: { x: 75, y: 24 },
-      L16: { x: 40, y: 36 }, L17: { x: 46, y: 36 }, L18: { x: 52, y: 36 }, L19: { x: 58, y: 36 }, L20: { x: 64, y: 36 },
-      L21: { x: 40, y: 69 }, L22: { x: 46, y: 69 }, L23: { x: 52, y: 69 }, L24: { x: 58, y: 69 }, L25: { x: 64, y: 69 },
-      L26: { x: 76, y: 69 }, L28: { x: 91, y: 15 }, L29: { x: 91, y: 33 }
+      C1:  { x: 7.4,  y: 18.5 },
+      C2:  { x: 14.3, y: 18.5 },
+      C3:  { x: 21.1, y: 18.5 },
+      C4:  { x: 5.5,  y: 53.0 },
+      C5:  { x: 10.9, y: 53.0 },
+      C6:  { x: 16.3, y: 53.0 },
+      C7:  { x: 21.8, y: 53.0 },
+      C8:  { x: 27.3, y: 53.0 },
+      C9:  { x: 5.5,  y: 83.5 },
+      C10: { x: 10.9, y: 83.5 },
+      C11: { x: 16.3, y: 83.5 },
+      C12: { x: 21.8, y: 83.5 },
+      C13: { x: 27.3, y: 83.5 },
+      L15: { x: 78.3, y: 21.5 },
+      L16: { x: 40.9, y: 36.5 },
+      L17: { x: 47.4, y: 36.5 },
+      L18: { x: 54.0, y: 36.5 },
+      L19: { x: 60.5, y: 36.5 },
+      L20: { x: 67.1, y: 36.5 },
+      L21: { x: 40.9, y: 83.5 },
+      L22: { x: 47.4, y: 83.5 },
+      L23: { x: 54.0, y: 83.5 },
+      L24: { x: 60.5, y: 83.5 },
+      L25: { x: 67.1, y: 83.5 },
+      L26: { x: 82.3, y: 80.5 },
+      L28: { x: 96.5, y: 7.5  },
+      L29: { x: 96.5, y: 30.5 }
     };
 
     const FALLBACK_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
@@ -438,8 +463,22 @@
       </svg>`
     );
 
-    let state = { bookings: [], fdc: [], positions: [], menu: [], locked: true, query: "", token: null };
+    let state = {
+      bookings: [], fdc: [], positions: [], menu: [],
+      locked: true, query: "", token: null, customPos: loadCustomPos(), draggingId: null
+    };
     const fmtRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+
+    function loadCustomPos() {
+      try {
+        const raw = localStorage.getItem(POS_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (_) { return {}; }
+    }
+
+    function saveCustomPos(mapObj) {
+      try { localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(mapObj)); } catch (_) {}
+    }
 
     function loadCandidates(imgEl, list, onFail) {
       let i = 0;
@@ -606,6 +645,15 @@
       renderAll();
     }
 
+    function getMergedPositions() {
+      const posMap = new Map(Object.entries(DEFAULT_POS));
+      Object.entries(state.customPos || {}).forEach(([k, v]) => {
+        const key = String(k || "").trim().toUpperCase();
+        if (key && v && v.x != null && v.y != null) posMap.set(key, { x: Number(v.x), y: Number(v.y) });
+      });
+      return posMap;
+    }
+
     function renderAll() {
       const q = state.query.toLowerCase();
       const filtered = state.bookings.filter(r =>
@@ -633,25 +681,52 @@
       const overlay = document.getElementById("table-overlay");
       overlay.innerHTML = "";
       const bookingMap = new Map(state.bookings.map(b => [String(b.table_id || "").trim().toUpperCase(), b]));
-      const posMap = new Map(Object.entries(DEFAULT_POS));
-      state.positions.forEach(p => {
-        const key = String(p.table_id || "").trim().toUpperCase();
-        if (key && p.x != null && p.y != null) posMap.set(key, { x: Number(p.x), y: Number(p.y) });
-      });
+      const posMap = getMergedPositions();
 
       posMap.forEach((pos, tableId) => {
         const b = bookingMap.get(tableId);
         const div = document.createElement("div");
-        div.className = "t-node" + (b ? (Number(b.dp || 0) > 0 ? " booked" : " partial") : "");
+        div.className = "t-node"
+          + (b ? (Number(b.dp || 0) > 0 ? " booked" : " partial") : "")
+          + (!state.locked ? " editable" : "");
         div.style.left = pos.x + "%";
         div.style.top = pos.y + "%";
         div.textContent = tableId;
+
+        div.onpointerdown = (ev) => {
+          if (state.locked) return;
+          ev.preventDefault();
+          state.draggingId = tableId;
+          div.classList.add("dragging");
+          div.setPointerCapture(ev.pointerId);
+        };
+
+        div.onpointermove = (ev) => {
+          if (state.locked || state.draggingId !== tableId) return;
+          const rect = overlay.getBoundingClientRect();
+          const x = Math.max(1, Math.min(99, ((ev.clientX - rect.left) / rect.width) * 100));
+          const y = Math.max(1, Math.min(99, ((ev.clientY - rect.top) / rect.height) * 100));
+          div.style.left = x.toFixed(1) + "%";
+          div.style.top = y.toFixed(1) + "%";
+          state.customPos[tableId] = { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) };
+          document.getElementById("selected-info").textContent =
+            `Kalibrasi ${tableId}: x=${x.toFixed(1)}%, y=${y.toFixed(1)}%`;
+        };
+
+        div.onpointerup = () => {
+          if (state.locked || state.draggingId !== tableId) return;
+          state.draggingId = null;
+          div.classList.remove("dragging");
+          saveCustomPos(state.customPos);
+        };
+
         div.onclick = () => {
+          if (!state.locked) return;
           document.getElementById("selected-info").textContent = b
             ? `${tableId} — ${b.guest_name} (${b.pax} pax) • DP ${fmtRp(b.dp)} • Bal ${fmtRp(b.balance)} • ${b.arrival_time || "-"}`
             : `${tableId} — Available`;
-          if (!state.locked) openModal(b || { table_id: tableId });
         };
+
         overlay.appendChild(div);
       });
 
@@ -759,11 +834,17 @@
     document.getElementById("btn-sync").addEventListener("click", () => bootApp());
     document.getElementById("btn-lock").addEventListener("click", (e) => {
       state.locked = !state.locked;
-      e.target.textContent = state.locked ? "Precision Locked Layout" : "Unlock Layout (Edit Mode)";
+      e.target.textContent = state.locked ? "Precision Locked Layout" : "Unlock Layout (Drag Mode)";
+      renderAll();
+    });
+    document.getElementById("btn-reset-pos").addEventListener("click", () => {
+      state.customPos = {};
+      saveCustomPos({});
+      document.getElementById("selected-info").textContent = "Posisi meja direset ke DEFAULT_POS";
+      renderAll();
     });
 
     bootApp();
   </script>
 </body>
 </html>
-```[cite: 14]
