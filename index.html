@@ -4,20 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NYE 2027 — Platinum Hotel & Convention Hall Balikpapan</title>
+  <link rel="icon" href="favicon.jpg" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --navy: #0c3b6e;
-      --navy-2: #124d8c;
-      --bg: #f1f5f9;
+      --navy: #092c54;
+      --navy-2: #0f4c81;
+      --bg: #eef2f7;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --border: #dce3ec;
       --blue: #1d4ed8;
       --green: #059669;
       --amber: #d97706;
       --red: #e11d48;
+      --gold: #f59e0b;
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); }
@@ -25,68 +27,80 @@
     /* LOGIN SCREEN */
     #login-screen {
       min-height: 100vh; display: grid; place-items: center; padding: 20px;
-      background: linear-gradient(135deg, #092a4e 0%, #0c3b6e 55%, #165a9c 100%);
+      background: linear-gradient(135deg, #071e3a 0%, #092c54 55%, #12528c 100%);
     }
     .login-card {
-      width: 100%; max-width: 410px; background: var(--card); border-radius: 14px;
-      padding: 28px; box-shadow: 0 20px 50px rgba(0,0,0,.25);
+      width: 100%; max-width: 420px; background: var(--card); border-radius: 16px;
+      padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,.32);
     }
     .login-brand { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
-    .login-badge { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; display: inline-block; }
+    .logo-box {
+      width: 48px; height: 48px; border-radius: 10px; background: #f8fafc;
+      border: 1px solid var(--border); display: grid; place-items: center; overflow: hidden; flex: 0 0 auto;
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    .login-badge { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; display: inline-block; }
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
     .input-wrap { position: relative; display: flex; align-items: center; }
     .input-wrap input {
-      width: 100%; padding: 11px 42px 11px 12px; border: 1px solid var(--border);
-      border-radius: 8px; font-size: 14px; outline: none;
+      width: 100%; padding: 11px 54px 11px 12px; border: 1px solid var(--border);
+      border-radius: 9px; font-size: 14px; outline: none;
     }
     .input-wrap input:focus { border-color: var(--navy-2); }
     .eye-btn {
-      position: absolute; right: 8px; background: none; border: none; cursor: pointer;
-      color: var(--muted); font-size: 13px; padding: 4px 6px;
+      position: absolute; right: 8px; background: #f1f5f9; border: 1px solid var(--border);
+      border-radius: 6px; cursor: pointer; color: var(--text); font-size: 11px; font-weight: 700; padding: 4px 8px;
     }
     .btn-primary {
-      width: 100%; padding: 11px 14px; border: none; border-radius: 8px;
-      background: var(--navy); color: #fff; font-weight: 600; font-size: 14px; cursor: pointer;
+      width: 100%; padding: 12px 14px; border: none; border-radius: 9px;
+      background: var(--navy); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
     }
     .btn-primary:hover { background: var(--navy-2); }
-    .login-err { margin-top: 10px; font-size: 13px; color: var(--red); min-height: 18px; word-break: break-word; }
+    .login-err { margin-top: 10px; font-size: 12.5px; color: var(--red); min-height: 18px; line-height: 1.45; word-break: break-word; }
 
     /* TOPBAR */
     #app-screen { display: none; }
     .topbar {
-      background: linear-gradient(90deg, #092b52, #0c3b6e); color: #fff;
+      background: linear-gradient(90deg, #071f3d, #0c3b6e); color: #fff;
       padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 12px;
-      align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 20;
+      align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 30;
+      box-shadow: 0 4px 16px rgba(7,31,61,.2);
     }
     .brand-left { display: flex; align-items: center; gap: 12px; }
-    .brand-title { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; }
-    .pill-gold { background: #f59e0b; color: #111827; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; }
-    .brand-sub { font-size: 12px; opacity: .85; }
+    .header-logo {
+      height: 38px; width: auto; max-width: 130px; background: #fff;
+      padding: 4px 8px; border-radius: 8px; object-fit: contain;
+    }
+    .brand-title { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-gold { background: var(--gold); color: #111827; font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 5px; letter-spacing: .3px; }
+    .brand-sub { font-size: 12px; opacity: .88; }
     .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .chip {
-      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.22);
       color: #fff; padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 600;
       display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
     }
+    .chip:hover { background: rgba(255,255,255,.22); }
     .chip.live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #34d399; }
-    .chip.logout { background: #e11d48; border-color: #e11d48; }
+    .chip.warn::before { background: #fbbf24; }
+    .chip.logout { background: var(--red); border-color: var(--red); }
 
     /* CONTAINER */
-    .container { max-width: 1380px; margin: 0 auto; padding: 16px; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 16px; }
 
     /* KPI GRID */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
     @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
     .kpi {
-      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 14px 16px; border-top: 3px solid var(--blue);
+      background: var(--card); border: 1px solid var(--border); border-radius: 11px;
+      padding: 14px 16px; border-top: 4px solid var(--blue); box-shadow: 0 2px 8px rgba(15,23,42,.04);
     }
     .kpi.green { border-top-color: var(--green); }
     .kpi.amber { border-top-color: var(--amber); }
     .kpi.red { border-top-color: var(--red); }
-    .kpi-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+    .kpi-label { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
     .kpi-val { font-size: 26px; font-weight: 800; margin: 6px 0 4px; }
     .kpi.blue .kpi-val { color: var(--blue); }
     .kpi.green .kpi-val { color: var(--green); }
@@ -96,57 +110,64 @@
 
     /* TOOLBAR */
     .toolbar {
-      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 11px;
+      padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 10px;
       align-items: center; justify-content: space-between; margin-bottom: 14px;
     }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .tab-btn {
       border: 1px solid var(--border); background: #fff; color: var(--text);
-      padding: 7px 12px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer;
+      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
     .tab-btn.menu-btn { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
-    .search-input {
-      padding: 7px 12px; border: 1px solid var(--border); border-radius: 7px;
-      font-size: 13px; min-width: 220px;
-    }
+    .tab-btn.menu-btn.active { background: #047857; color: #fff; border-color: #047857; }
+    .toolbar-right { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .search-input { padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; min-width: 220px; }
 
     /* PANEL */
-    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 11px; overflow: hidden; box-shadow: 0 2px 10px rgba(15,23,42,.04); }
     .panel-head {
-      background: var(--navy); color: #fff; padding: 12px 16px;
+      background: linear-gradient(90deg, var(--navy), var(--navy-2)); color: #fff; padding: 12px 16px;
       display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
     }
-    .panel-head-actions { display: flex; gap: 8px; align-items: center; }
+    .panel-head-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .btn-sm {
-      border: none; border-radius: 6px; padding: 7px 12px; font-size: 12px;
-      font-weight: 700; cursor: pointer; background: rgba(255,255,255,.16); color: #fff;
+      border: 1px solid rgba(255,255,255,.25); border-radius: 7px; padding: 7px 12px; font-size: 12px;
+      font-weight: 700; cursor: pointer; background: rgba(255,255,255,.14); color: #fff;
     }
-    .btn-sm.gold { background: #f59e0b; color: #111827; }
+    .btn-sm:hover { background: rgba(255,255,255,.24); }
+    .btn-sm.gold { background: var(--gold); color: #111827; border-color: var(--gold); }
     .subbar {
-      padding: 10px 16px; border-bottom: 1px solid var(--border);
+      padding: 10px 16px; border-bottom: 1px solid var(--border); background: #f8fafc;
       display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
       font-size: 12px;
     }
     .legend { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 5px; }
 
     /* FLOOR MAP */
-    .floor-wrap { position: relative; background: #0f172a; }
-    .floor-wrap img { width: 100%; height: auto; display: block; opacity: .92; }
+    .floor-wrap { position: relative; background: #0f172a; min-height: 440px; }
+    .floor-wrap img { width: 100%; height: auto; display: block; opacity: .95; }
+    .floor-fallback {
+      display: none; padding: 28px; text-align: center; color: #e2e8f0;
+      background: repeating-linear-gradient(45deg, #0f172a, #0f172a 14px, #162238 14px, #162238 28px);
+      min-height: 440px;
+    }
     .table-overlay { position: absolute; inset: 0; }
     .t-node {
       position: absolute; transform: translate(-50%, -50%);
       padding: 4px 7px; border-radius: 6px; font-size: 11px; font-weight: 800;
-      color: #fff; background: rgba(15, 23, 42, .72); border: 1px solid rgba(255,255,255,.35);
-      cursor: pointer; user-select: none;
+      color: #fff; background: rgba(15, 23, 42, .72); border: 1px solid rgba(255,255,255,.42);
+      cursor: pointer; user-select: none; transition: transform .12s ease;
     }
+    .t-node:hover { transform: translate(-50%, -50%) scale(1.12); z-index: 5; }
     .t-node.booked {
-      background: rgba(225, 29, 72, .88); border-color: #fda4af;
+      background: rgba(225, 29, 72, .92); border-color: #fecdd3;
       box-shadow: 0 0 18px rgba(244, 63, 94, .95);
     }
-    .t-node.partial { background: rgba(217, 119, 6, .88); border-color: #fde68a; }
+    .t-node.partial { background: rgba(217, 119, 6, .92); border-color: #fde68a; }
+    .disclaimer { padding: 8px 14px; font-size: 11.5px; color: var(--muted); background: #f8fafc; border-top: 1px solid var(--border); text-align: center; }
 
     /* TABLES */
     .view-box { padding: 16px; display: none; overflow-x: auto; }
@@ -155,9 +176,27 @@
     th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
     th { background: #f8fafc; font-size: 12px; color: var(--muted); }
     .alert-warn {
-      margin-bottom: 12px; padding: 10px 14px; border-radius: 8px;
+      margin-bottom: 12px; padding: 10px 14px; border-radius: 9px;
       background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 13px; display: none;
     }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,.55); display: none;
+      place-items: center; z-index: 50; padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card {
+      width: 100%; max-width: 480px; background: #fff; border-radius: 14px;
+      padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.3);
+    }
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-grid .full { grid-column: 1 / -1; }
+    .modal-card input, .modal-card select {
+      width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px;
+    }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+    .btn-sec { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 600; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -166,6 +205,9 @@
   <section id="login-screen">
     <form class="login-card" id="login-form">
       <div class="login-brand">
+        <div class="logo-box">
+          <img class="js-logo" alt="Platinum Hotel Logo" />
+        </div>
         <div>
           <span class="login-badge">STAFF ONLY • NYE 2027</span>
           <h2 style="margin:6px 0 2px;font-size:19px;">Platinum Hotel Balikpapan</h2>
@@ -175,14 +217,14 @@
       <div class="field">
         <label for="email">Email Staf</label>
         <div class="input-wrap">
-          <input id="email" type="email" autocomplete="username" placeholder="nye27@ghofurapp.site" required />
+          <input id="email" type="email" autocomplete="username" placeholder="nyert27@gmail.com" required />
         </div>
       </div>
       <div class="field">
         <label for="password">Password</label>
         <div class="input-wrap">
           <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" required />
-          <button type="button" class="eye-btn" id="toggle-eye" aria-label="Lihat password">Show</button>
+          <button type="button" class="eye-btn" id="toggle-eye">Show</button>
         </div>
       </div>
       <button type="submit" class="btn-primary" id="login-submit">Masuk Dashboard</button>
@@ -194,6 +236,7 @@
   <section id="app-screen">
     <header class="topbar">
       <div class="brand-left">
+        <img class="header-logo js-logo" alt="Platinum Hotel & Convention Hall" />
         <div>
           <div class="brand-title">
             PLATINUM HOTEL &amp; CONVENTION HALL
@@ -218,16 +261,16 @@
         <div class="kpi blue">
           <div class="kpi-label">Total Rev / DP</div>
           <div class="kpi-val" id="kpi-rev">Rp 0</div>
-          <div class="kpi-sub" id="kpi-rev-sub">Bookings + FDC DP</div>
+          <div class="kpi-sub">Bookings + FDC DP</div>
         </div>
         <div class="kpi green">
           <div class="kpi-label">Confirmed Attendance</div>
           <div class="kpi-val" id="kpi-pax">0 Pax</div>
-          <div class="kpi-sub" id="kpi-pax-sub">Table + FDC Guests</div>
+          <div class="kpi-sub">Table + FDC Guests</div>
         </div>
         <div class="kpi amber">
           <div class="kpi-label">Lounge (L) Booked</div>
-          <div class="kpi-val" id="kpi-lounge">0 / 25</div>
+          <div class="kpi-val" id="kpi-lounge">0 / 15</div>
           <div class="kpi-sub">Active Lounge Tables</div>
         </div>
         <div class="kpi red">
@@ -245,18 +288,26 @@
           <button class="tab-btn" data-tab="fdc">FDC Tickets (<span id="cnt-fdc">0</span>)</button>
           <button class="tab-btn menu-btn" data-tab="menu">Master Menu (<span id="cnt-menu">0</span>)</button>
         </div>
-        <input class="search-input" id="search-box" type="search" placeholder="Cari tamu / meja (C13, L25)..." />
+        <div class="toolbar-right">
+          <input class="search-input" id="search-box" type="search" placeholder="Cari tamu / meja (C13, L25)..." />
+          <button class="tab-btn" id="btn-export-csv">Export CSV</button>
+        </div>
       </section>
 
       <!-- MAIN PANEL -->
       <section class="panel">
         <div class="panel-head">
           <div>
-            <div style="font-weight:700;font-size:14px;">Interactive Rooftop Seating Layout (rt_table_bookings)</div>
-            <div style="font-size:12px;opacity:.85;">Klik meja untuk cek detail tamu, DP, balance, dan arrival time</div>
+            <div style="font-weight:800;font-size:14px;">Interactive Rooftop Seating Layout (rt_table_bookings)</div>
+            <div style="font-size:12px;opacity:.88;">Klik meja untuk lihat/edit booking • Unlock untuk kalibrasi posisi</div>
           </div>
           <div class="panel-head-actions">
+            <label class="btn-sm" style="cursor:pointer;">
+              Ganti Denah
+              <input type="file" id="floor-upload" accept="image/*" style="display:none;" />
+            </label>
             <button class="btn-sm" id="btn-lock">Precision Locked Layout</button>
+            <button class="btn-sm" id="btn-print">Print / PDF</button>
             <button class="btn-sm gold" id="btn-reg">+ Register New Guest</button>
           </div>
         </div>
@@ -267,22 +318,29 @@
             <span><i class="dot" style="background:#d97706"></i>Partial / DP 0</span>
             <span><i class="dot" style="background:#e11d48"></i>Booked / Full</span>
           </div>
-          <div id="selected-info" style="font-weight:600;color:var(--navy);">Pilih meja (misal C13 atau L25)</div>
+          <div id="selected-info" style="font-weight:700;color:var(--navy);">Pilih meja (misal C13 atau L25)</div>
         </div>
 
         <!-- TAB 1: FLOOR MAP -->
         <div class="view-box active" id="view-floor">
-          <div class="floor-wrap">
-            <img id="floor-img" src="rooftop-nye-2027.jpg" alt="Rooftop NYE 2027 Floor Plan" onerror="this.style.minHeight='420px';this.style.background='#1e293b';" />
+          <div class="floor-wrap" id="floor-wrap">
+            <img id="floor-img" alt="Rooftop NYE 2027 Floor Plan" />
+            <div class="floor-fallback" id="floor-fallback">
+              <h3 style="margin:0 0 8px;">Gambar Denah Belum Ditemukan di Folder Deploy</h3>
+              <p style="margin:0 0 14px;font-size:13px;opacity:.88;">
+                Upload <code>rooftop-nye-2027.jpg</code> ke root repo/Vercel, atau klik <b>Ganti Denah</b> di atas untuk pratinjau lokal.
+              </p>
+            </div>
             <div class="table-overlay" id="table-overlay"></div>
           </div>
+          <div class="disclaimer">*The images shown are for illustration purposes only. Layout coordinates synced with rt_table_positions.</div>
         </div>
 
         <!-- TAB 2: MANIFEST -->
         <div class="view-box" id="view-manifest">
           <table>
             <thead>
-              <tr><th>Table</th><th>Guest</th><th>Phone</th><th>Category</th><th>Pax</th><th>DP</th><th>Balance</th><th>Arrival</th></tr>
+              <tr><th>Table</th><th>Guest</th><th>Phone</th><th>Category</th><th>Pax</th><th>DP</th><th>Balance</th><th>Arrival</th><th>Aksi</th></tr>
             </thead>
             <tbody id="manifest-tbody"></tbody>
           </table>
@@ -307,18 +365,111 @@
     </main>
   </section>
 
+  <!-- MODAL BOOKING -->
+  <div class="modal-backdrop" id="booking-modal">
+    <form class="modal-card" id="booking-form">
+      <h3 style="margin:0 0 12px;font-size:17px;">Register / Update Table Booking</h3>
+      <div class="modal-grid">
+        <div>
+          <label class="field" style="margin:0;">Table ID</label>
+          <input id="m-table" required placeholder="C13 / L25" />
+        </div>
+        <div>
+          <label class="field" style="margin:0;">Pax</label>
+          <input id="m-pax" type="number" min="1" value="4" required />
+        </div>
+        <div class="full">
+          <label class="field" style="margin:0;">Guest Name</label>
+          <input id="m-guest" required placeholder="Nama Tamu" />
+        </div>
+        <div>
+          <label class="field" style="margin:0;">Phone</label>
+          <input id="m-phone" placeholder="08..." />
+        </div>
+        <div>
+          <label class="field" style="margin:0;">Category</label>
+          <input id="m-cat" placeholder="Cockpit / Lounge" />
+        </div>
+        <div>
+          <label class="field" style="margin:0;">DP (Rp)</label>
+          <input id="m-dp" type="number" min="0" value="0" />
+        </div>
+        <div>
+          <label class="field" style="margin:0;">Balance (Rp)</label>
+          <input id="m-bal" type="number" min="0" value="0" />
+        </div>
+        <div class="full">
+          <label class="field" style="margin:0;">Arrival Time</label>
+          <input id="m-arrival" placeholder="20:00 WITA" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-sec" id="m-cancel">Batal</button>
+        <button type="submit" class="btn-primary" style="width:auto;padding:8px 16px;">Simpan ke Supabase</button>
+      </div>
+    </form>
+  </div>
+
   <script>
     const SUPABASE_URL = "https://hupvhnvztvzqbdhuukpt.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_AvLLrrZ0-7F2_AXjC1LQhg_H_bolEmB";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
+    const LOGO_CANDIDATES = ["./Logo.png", "/Logo.png", "./assets/Logo.png", "/assets/Logo.png"];
+    const FLOOR_CANDIDATES = ["./rooftop-nye-2027.jpg", "/rooftop-nye-2027.jpg", "./floorplan-nye-2027.jpg", "./image_fdc65f.jpg"];
+
     const DEFAULT_POS = {
-      C13: { x: 26.5, y: 74 },
-      L25: { x: 67.5, y: 74 }
+      C1: { x: 11, y: 20 }, C2: { x: 17, y: 20 }, C3: { x: 23, y: 20 },
+      C4: { x: 8, y: 40 },  C5: { x: 13, y: 40 }, C6: { x: 18, y: 40 }, C7: { x: 23, y: 40 }, C8: { x: 28, y: 40 },
+      C9: { x: 8, y: 69 },  C10: { x: 13, y: 69 }, C11: { x: 18, y: 69 }, C12: { x: 23, y: 69 }, C13: { x: 28, y: 69 },
+      L15: { x: 75, y: 24 },
+      L16: { x: 40, y: 36 }, L17: { x: 46, y: 36 }, L18: { x: 52, y: 36 }, L19: { x: 58, y: 36 }, L20: { x: 64, y: 36 },
+      L21: { x: 40, y: 69 }, L22: { x: 46, y: 69 }, L23: { x: 52, y: 69 }, L24: { x: 58, y: 69 }, L25: { x: 64, y: 69 },
+      L26: { x: 76, y: 69 }, L28: { x: 91, y: 15 }, L29: { x: 91, y: 33 }
     };
 
-    let state = { bookings: [], fdc: [], positions: [], menu: [], locked: true, query: "" };
+    const FALLBACK_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="44" viewBox="0 0 96 44">
+        <rect width="96" height="44" rx="8" fill="#092c54"/>
+        <text x="48" y="27" text-anchor="middle" fill="#f59e0b" font-family="Arial,sans-serif" font-size="14" font-weight="800">PLATINUM</text>
+      </svg>`
+    );
+
+    let state = { bookings: [], fdc: [], positions: [], menu: [], locked: true, query: "", token: null };
     const fmtRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+
+    function loadCandidates(imgEl, list, onFail) {
+      let i = 0;
+      const tryNext = () => {
+        if (i >= list.length) {
+          if (onFail) onFail();
+          return;
+        }
+        imgEl.src = list[i++];
+      };
+      imgEl.onerror = tryNext;
+      tryNext();
+    }
+
+    document.querySelectorAll(".js-logo").forEach((img) => {
+      loadCandidates(img, LOGO_CANDIDATES, () => { img.onerror = null; img.src = FALLBACK_LOGO_SVG; });
+    });
+
+    loadCandidates(document.getElementById("floor-img"), FLOOR_CANDIDATES, () => {
+      document.getElementById("floor-img").style.display = "none";
+      document.getElementById("floor-fallback").style.display = "block";
+    });
+
+    document.getElementById("floor-upload").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const img = document.getElementById("floor-img");
+      img.onerror = null;
+      img.src = url;
+      img.style.display = "block";
+      document.getElementById("floor-fallback").style.display = "none";
+    });
 
     setInterval(() => {
       const now = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Makassar" });
@@ -335,83 +486,75 @@
     });
 
     async function signInWithFallback(email, password) {
-      const res = await sb.auth.signInWithPassword({ email, password });
-      if (!res.error) return res;
-
-      // Fallback REST Auth jika SDK v2 menolak publishable key
-      const resp = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_PUBLISHABLE_KEY
-        },
-        body: JSON.stringify({ email, password })
-      });
-      const json = await resp.json().catch(() => ({}));
-      if (!resp.ok || !json.access_token) {
-        return { error: { message: json.error_description || json.msg || res.error.message || "Failed to fetch" } };
+      const res = await sb.auth.signInWithPassword({ email, password }).catch((err) => ({ error: err }));
+      if (res && !res.error && res.data?.session) {
+        sessionStorage.setItem("sb_nye27_session", JSON.stringify(res.data.session));
+        return res;
       }
-      sessionStorage.setItem("sb_nye27_session", JSON.stringify(json));
-      return { data: { session: json }, error: null };
+      try {
+        const resp = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "apikey": SUPABASE_PUBLISHABLE_KEY },
+          body: JSON.stringify({ email, password })
+        });
+        const json = await resp.json().catch(() => ({}));
+        if (!resp.ok || !json.access_token) {
+          return { error: { message: json.error_description || json.msg || res?.error?.message || "Failed to fetch" } };
+        }
+        sessionStorage.setItem("sb_nye27_session", JSON.stringify(json));
+        return { data: { session: json }, error: null };
+      } catch (e) {
+        return { error: { message: "Failed to fetch — cek koneksi HTTPS, AdBlocker, atau status project Supabase." } };
+      }
     }
 
-    function getActiveToken() {
+    function getSavedSession() {
       try {
         const raw = sessionStorage.getItem("sb_nye27_session");
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed.access_token) return { token: parsed.access_token, email: parsed.user?.email };
+          if (parsed.access_token) return parsed;
         }
       } catch (_) {}
-      return { token: null, email: null };
+      return null;
     }
 
     document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const errEl = document.getElementById("login-err");
-      errEl.textContent = "";
+      errEl.textContent = "Memverifikasi sesi...";
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
-
       const { error } = await signInWithFallback(email, password);
       if (error) {
         errEl.textContent = "Login gagal: " + error.message;
         return;
       }
+      errEl.textContent = "";
       await bootApp();
     });
 
     document.getElementById("btn-logout").addEventListener("click", async () => {
       sessionStorage.removeItem("sb_nye27_session");
       await sb.auth.signOut().catch(() => {});
-      showLogin();
-    });
-
-    function showLogin() {
+      state.token = null;
       document.getElementById("app-screen").style.display = "none";
       document.getElementById("login-screen").style.display = "grid";
-    }
-
-    function showApp(userEmail) {
-      document.getElementById("login-screen").style.display = "none";
-      document.getElementById("app-screen").style.display = "block";
-      document.getElementById("staff-email").textContent = userEmail || "Staff";
-    }
+    });
 
     async function bootApp() {
       const { data: { session } } = await sb.auth.getSession().catch(() => ({ data: { session: null } }));
-      if (session?.user) {
-        showApp(session.user.email);
-        await loadAllData(session.access_token);
+      const active = session?.access_token ? session : getSavedSession();
+      if (!active?.access_token) {
+        document.getElementById("app-screen").style.display = "none";
+        document.getElementById("login-screen").style.display = "grid";
         return;
       }
-      const saved = getActiveToken();
-      if (!saved.token) {
-        showLogin();
-        return;
-      }
-      showApp(saved.email);
-      await loadAllData(saved.token);
+      state.token = active.access_token;
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("app-screen").style.display = "block";
+      document.getElementById("staff-email").textContent = active.user?.email || document.getElementById("email").value || "Staff";
+      await loadAllData(active.access_token);
     }
 
     async function fetchTableRest(table, token, orderBy = "") {
@@ -422,13 +565,14 @@
       const url = `${SUPABASE_URL}/rest/v1/${table}?select=*${orderBy ? `&order=${orderBy}` : ""}`;
       const r = await fetch(url, { headers });
       const data = await r.json().catch(() => []);
-      if (!r.ok) return { data: [], error: { message: data.message || `HTTP ${r.status}` } };
+      if (!r.ok) return { data: [], error: { message: `${table}: ${data.message || r.status}` } };
       return { data: Array.isArray(data) ? data : [], error: null };
     }
 
     async function loadAllData(token) {
       const statusEl = document.getElementById("sync-status");
       statusEl.textContent = "Syncing...";
+      statusEl.classList.add("warn");
 
       const [bRes, fRes, pRes, mRes] = await Promise.all([
         fetchTableRest("rt_table_bookings", token),
@@ -437,24 +581,22 @@
         fetchTableRest("rt_master_menu", token, "id.asc")
       ]);
 
-      state.bookings = bRes.data || [];
-      state.fdc = fRes.data || [];
-      state.positions = pRes.data || [];
-      state.menu = mRes.data || [];
+      state.bookings = bRes.data;
+      state.fdc = fRes.data;
+      state.positions = pRes.data;
+      state.menu = mRes.data;
 
-      const banner = document.getElementById("rls-banner");
       const errs = [bRes.error, fRes.error, pRes.error, mRes.error].filter(Boolean);
+      const banner = document.getElementById("rls-banner");
       if (errs.length) {
         banner.style.display = "block";
-        banner.textContent = "Peringatan query/RLS: " + errs.map(x => x.message).join(" | ");
-      } else if (state.bookings.length === 0 && state.positions.length > 0) {
-        banner.style.display = "block";
-        banner.textContent = "rt_table_bookings kosong (0 baris) atau terblokir policy SELECT.";
+        banner.textContent = "Peringatan RLS/API: " + errs.map(x => x.message).join(" | ");
       } else {
         banner.style.display = "none";
       }
 
       statusEl.textContent = "Supabase Live";
+      statusEl.classList.remove("warn");
       renderAll();
     }
 
@@ -475,7 +617,7 @@
 
       document.getElementById("kpi-rev").textContent = fmtRp(totalDp);
       document.getElementById("kpi-pax").textContent = totalPax + " Pax";
-      document.getElementById("kpi-lounge").textContent = loungeCnt + " / 25";
+      document.getElementById("kpi-lounge").textContent = loungeCnt + " / 15";
       document.getElementById("kpi-cockpit").textContent = cockpitCnt + " / 13";
 
       document.getElementById("cnt-manifest").textContent = state.bookings.length;
@@ -485,12 +627,10 @@
       const overlay = document.getElementById("table-overlay");
       overlay.innerHTML = "";
       const bookingMap = new Map(state.bookings.map(b => [String(b.table_id || "").trim().toUpperCase(), b]));
-
-      const posMap = new Map();
-      Object.entries(DEFAULT_POS).forEach(([k, v]) => posMap.set(k, v));
+      const posMap = new Map(Object.entries(DEFAULT_POS));
       state.positions.forEach(p => {
         const key = String(p.table_id || "").trim().toUpperCase();
-        if (key && p.x != null && p.y != null) posMap.set(key, { x: p.x, y: p.y });
+        if (key && p.x != null && p.y != null) posMap.set(key, { x: Number(p.x), y: Number(p.y) });
       });
 
       posMap.forEach((pos, tableId) => {
@@ -504,6 +644,7 @@
           document.getElementById("selected-info").textContent = b
             ? `${tableId} — ${b.guest_name} (${b.pax} pax) • DP ${fmtRp(b.dp)} • Bal ${fmtRp(b.balance)} • ${b.arrival_time || "-"}`
             : `${tableId} — Available`;
+          if (!state.locked) openModal(b || { table_id: tableId });
         };
         overlay.appendChild(div);
       });
@@ -518,8 +659,9 @@
           <td>${fmtRp(r.dp)}</td>
           <td>${fmtRp(r.balance)}</td>
           <td>${r.arrival_time || "-"}</td>
+          <td><button class="btn-sec" onclick='openModal(${JSON.stringify(r).replace(/'/g, "&#39;")})'>Edit</button></td>
         </tr>
-      `).join("") || `<tr><td colspan="8">Tidak ada data.</td></tr>`;
+      `).join("") || `<tr><td colspan="9">Tidak ada data booking.</td></tr>`;
 
       document.getElementById("fdc-tbody").innerHTML = state.fdc.map(r => `
         <tr>
@@ -541,25 +683,79 @@
       `).join("") || `<tr><td colspan="4">Menu kosong.</td></tr>`;
     }
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
+    // Modal
+    const modal = document.getElementById("booking-modal");
+    function openModal(row = {}) {
+      document.getElementById("m-table").value = row.table_id || "";
+      document.getElementById("m-guest").value = row.guest_name || "";
+      document.getElementById("m-phone").value = row.guest_phone || "";
+      document.getElementById("m-cat").value = row.category || "";
+      document.getElementById("m-pax").value = row.pax ?? 4;
+      document.getElementById("m-dp").value = row.dp ?? 0;
+      document.getElementById("m-bal").value = row.balance ?? 0;
+      document.getElementById("m-arrival").value = row.arrival_time || "";
+      modal.classList.add("open");
+    }
+    document.getElementById("btn-reg").addEventListener("click", () => openModal());
+    document.getElementById("m-cancel").addEventListener("click", () => modal.classList.remove("open"));
+
+    document.getElementById("booking-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        table_id: document.getElementById("m-table").value.trim().toUpperCase(),
+        guest_name: document.getElementById("m-guest").value.trim(),
+        guest_phone: document.getElementById("m-phone").value.trim(),
+        category: document.getElementById("m-cat").value.trim(),
+        pax: Number(document.getElementById("m-pax").value || 0),
+        dp: Number(document.getElementById("m-dp").value || 0),
+        balance: Number(document.getElementById("m-bal").value || 0),
+        arrival_time: document.getElementById("m-arrival").value.trim()
+      };
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/rt_table_bookings?on_conflict=table_id`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": `Bearer ${state.token || SUPABASE_PUBLISHABLE_KEY}`,
+          "Prefer": "resolution=merge-duplicates,return=representation"
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(() => ({}));
+        alert("Gagal simpan: " + (err.message || r.status));
+        return;
+      }
+      modal.classList.remove("open");
+      await loadAllData(state.token);
+    });
+
+    // Export CSV
+    document.getElementById("btn-export-csv").addEventListener("click", () => {
+      const rows = [["table_id", "guest_name", "guest_phone", "category", "pax", "dp", "balance", "arrival_time"]];
+      state.bookings.forEach(r => rows.push([r.table_id, r.guest_name, r.guest_phone, r.category, r.pax, r.dp, r.balance, r.arrival_time]));
+      const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = "nye-2027-manifest.csv";
+      a.click();
+    });
+
+    document.getElementById("btn-print").addEventListener("click", () => window.print());
+    document.querySelectorAll(".tab-btn[data-tab]").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-btn[data-tab]").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         const tab = btn.dataset.tab;
         document.querySelectorAll(".view-box").forEach(v => v.classList.remove("active"));
         document.getElementById("view-" + tab).classList.add("active");
       });
     });
-
-    document.getElementById("search-box").addEventListener("input", (e) => {
-      state.query = e.target.value;
-      renderAll();
-    });
-
+    document.getElementById("search-box").addEventListener("input", (e) => { state.query = e.target.value; renderAll(); });
     document.getElementById("btn-sync").addEventListener("click", () => bootApp());
     document.getElementById("btn-lock").addEventListener("click", (e) => {
       state.locked = !state.locked;
-      e.target.textContent = state.locked ? "Precision Locked Layout" : "Unlock Layout (Preview)";
+      e.target.textContent = state.locked ? "Precision Locked Layout" : "Unlock Layout (Edit Mode)";
     });
 
     bootApp();
