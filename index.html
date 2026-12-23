@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NYE 2027 — Platinum Hotel & Convention Hall Balikpapan</title>
-  <link rel="icon" href="favicon.png" />
+  <link rel="icon" href="./favicon.png" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -150,9 +150,9 @@
     .floor-wrap { position: relative; background: #0f172a; min-height: 440px; }
     .floor-wrap img { width: 100%; height: auto; display: block; opacity: .96; }
     .floor-fallback {
-      display: none; padding: 28px; text-align: center; color: #e2e8f0;
-      background: repeating-linear-gradient(45deg, #0f172a, #0f172a 14px, #162238 14px, #162238 28px);
-      min-height: 440px;
+      display: none; position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+      z-index: 4; padding: 8px 14px; border-radius: 8px; font-size: 12px; color: #fef3c7;
+      background: rgba(15, 23, 42, .88); border: 1px solid rgba(251, 191, 36, .45);
     }
     .table-overlay { position: absolute; inset: 0; }
     .t-node {
@@ -330,12 +330,9 @@
         <!-- TAB 1: FLOOR MAP -->
         <div class="view-box active" id="view-floor">
           <div class="floor-wrap" id="floor-wrap">
-            <img id="floor-img" alt="Rooftop NYE 2027 Floor Plan" />
+            <img id="floor-img" src="./denah.jpg" alt="Rooftop NYE 2027 Floor Plan" />
             <div class="floor-fallback" id="floor-fallback">
-              <h3 style="margin:0 0 8px;">Gambar Denah Belum Ditemukan di Folder Deploy</h3>
-              <p style="margin:0 0 14px;font-size:13px;opacity:.88;">
-                Pastikan <code>denah.jpg</code> ada di root repo/Vercel, atau klik <b>Ganti Denah</b> untuk pratinjau lokal.
-              </p>
+              denah.jpg belum termuat otomatis — klik <b>Ganti Denah</b> atau cek deploy Vercel.
             </div>
             <div class="table-overlay" id="table-overlay"></div>
           </div>
@@ -421,15 +418,8 @@
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_AvLLrrZ0-7F2_AXjC1LQhg_H_bolEmB";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-    const LOGO_CANDIDATES = ["./Logo.png", "/Logo.png", "./assets/Logo.png", "/assets/Logo.png"];
-    const FLOOR_CANDIDATES = [
-      "./denah.jpg",
-      "/denah.jpg",
-      "./rooftop-nye-2027.jpg",
-      "/rooftop-nye-2027.jpg",
-      "./floorplan-nye-2027.jpg",
-      "./image_fdc65f.jpg"
-    ];
+    const LOGO_CANDIDATES = ["./Logo.png", "/Logo.png"];
+    const FLOOR_CANDIDATES = ["./denah.jpg", "/denah.jpg"];
 
     const DEFAULT_POS = {
       C1: { x: 11, y: 20 }, C2: { x: 17, y: 20 }, C3: { x: 23, y: 20 },
@@ -468,20 +458,23 @@
       loadCandidates(img, LOGO_CANDIDATES, () => { img.onerror = null; img.src = FALLBACK_LOGO_SVG; });
     });
 
-    loadCandidates(document.getElementById("floor-img"), FLOOR_CANDIDATES, () => {
-      document.getElementById("floor-img").style.display = "none";
-      document.getElementById("floor-fallback").style.display = "block";
+    const floorImg = document.getElementById("floor-img");
+    const floorFallback = document.getElementById("floor-fallback");
+    floorImg.addEventListener("load", () => {
+      floorImg.style.display = "block";
+      floorFallback.style.display = "none";
+    });
+    loadCandidates(floorImg, FLOOR_CANDIDATES, () => {
+      floorFallback.style.display = "block";
     });
 
     document.getElementById("floor-upload").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      const url = URL.createObjectURL(file);
-      const img = document.getElementById("floor-img");
-      img.onerror = null;
-      img.src = url;
-      img.style.display = "block";
-      document.getElementById("floor-fallback").style.display = "none";
+      floorImg.onerror = null;
+      floorImg.src = URL.createObjectURL(file);
+      floorImg.style.display = "block";
+      floorFallback.style.display = "none";
     });
 
     setInterval(() => {
@@ -773,3 +766,4 @@
   </script>
 </body>
 </html>
+```[cite: 14]
