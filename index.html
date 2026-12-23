@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>NYE 2027 — Platinum Hotel & Convention Hall Balikpapan</title>
   <link rel="icon" href="./favicon.png" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -13,15 +13,12 @@
       --text: #0f172a; --muted: #64748b; --border: #dce3ec; --blue: #1d4ed8;
       --green: #059669; --amber: #d97706; --red: #e11d48; --gold: #f59e0b;
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
 
     /* LOGIN */
-    #login-screen {
-      min-height: 100vh; display: grid; place-items: center; padding: 20px;
-      background: linear-gradient(135deg, #071e3a 0%, #092c54 55%, #12528c 100%);
-    }
-    .login-card { width: 100%; max-width: 420px; background: var(--card); border-radius: 16px; padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,.32); }
+    #login-screen { min-height: 100dvh; display: grid; place-items: center; padding: 16px; background: linear-gradient(135deg, #071e3a 0%, #092c54 55%, #12528c 100%); }
+    .login-card { width: 100%; max-width: 420px; background: var(--card); border-radius: 16px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,.32); }
     .login-brand { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
     .logo-box { width: 52px; height: 52px; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border); display: grid; place-items: center; overflow: hidden; flex: 0 0 auto; padding: 4px; }
     .logo-box img { width: 100%; height: 100%; object-fit: contain; }
@@ -29,106 +26,112 @@
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
     .input-wrap { position: relative; display: flex; align-items: center; }
-    .input-wrap input { width: 100%; padding: 10px 58px 10px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 14px; outline: none; }
-    .eye-btn { position: absolute; right: 8px; background: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 700; padding: 4px 8px; }
+    .input-wrap input { width: 100%; padding: 11px 60px 11px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 16px; outline: none; }
+    .eye-btn { position: absolute; right: 8px; background: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 700; padding: 5px 8px; }
     .btn-primary { width: 100%; padding: 11px 14px; border: none; border-radius: 9px; background: var(--navy); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
     .btn-primary:hover { background: var(--navy-2); }
+    .btn-emerald { background: #059669; color: #fff; border: none; border-radius: 9px; padding: 10px 14px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .btn-emerald:hover { background: #047857; }
     .login-err { margin-top: 10px; font-size: 12.5px; color: var(--red); min-height: 18px; }
 
     /* TOPBAR */
     #app-screen { display: none; }
-    .topbar { background: linear-gradient(90deg, #071f3d, #0c3b6e); color: #fff; padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 30; }
-    .brand-left { display: flex; align-items: center; gap: 12px; }
-    .header-logo { height: 40px; width: auto; max-width: 140px; background: #fff; padding: 4px 8px; border-radius: 8px; object-fit: contain; }
-    .brand-title { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .pill-gold { background: var(--gold); color: #111827; font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 5px; }
-    .brand-sub { font-size: 12px; opacity: .88; }
-    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .chip { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.22); color: #fff; padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .topbar { background: linear-gradient(90deg, #071f3d, #0c3b6e); color: #fff; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 30; }
+    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .header-logo { height: 36px; width: auto; max-width: 120px; background: #fff; padding: 3px 7px; border-radius: 7px; object-fit: contain; flex: 0 0 auto; }
+    .brand-title { font-weight: 800; font-size: clamp(13px, 2vw, 15px); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .pill-gold { background: var(--gold); color: #111827; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 5px; }
+    .brand-sub { font-size: 11.5px; opacity: .88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 65vw; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .chip { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.22); color: #fff; padding: 6px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
     .chip.live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #34d399; }
     .chip.warn::before { background: #fbbf24; }
     .chip.logout { background: var(--red); border-color: var(--red); }
 
     /* LAYOUT */
-    .container { max-width: 1400px; margin: 0 auto; padding: 16px; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 14px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
     @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
-    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 14px 16px; border-top: 4px solid var(--blue); }
+    @media (max-width: 540px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 13px 15px; border-top: 4px solid var(--blue); }
     .kpi.green { border-top-color: var(--green); } .kpi.amber { border-top-color: var(--amber); } .kpi.red { border-top-color: var(--red); }
     .kpi-label { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
-    .kpi-val { font-size: 26px; font-weight: 800; margin: 6px 0 4px; }
+    .kpi-val { font-size: clamp(20px, 2.5vw, 26px); font-weight: 800; margin: 5px 0 3px; }
     .kpi.blue .kpi-val { color: var(--blue); } .kpi.green .kpi-val { color: var(--green); } .kpi.amber .kpi-val { color: var(--amber); } .kpi.red .kpi-val { color: var(--red); }
     .kpi-sub { font-size: 12px; color: var(--muted); }
 
-    .toolbar { background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tab-btn { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .toolbar { background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .tabs { display: flex; flex-wrap: nowrap; gap: 7px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; max-width: 100%; }
+    .tab-btn { flex: 0 0 auto; border: 1px solid var(--border); background: #fff; color: var(--text); padding: 7px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
     .tab-btn.menu-btn { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
     .tab-btn.menu-btn.active { background: #047857; color: #fff; border-color: #047857; }
     .tab-btn.exec-btn { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
     .tab-btn.exec-btn.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
-    .toolbar-right { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .search-input { padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; min-width: 220px; }
+    .toolbar-right { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; flex: 1 1 220px; justify-content: flex-end; }
+    .search-input { padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; min-width: 180px; flex: 1 1 180px; }
 
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 11px; overflow: hidden; }
     .panel-head { background: linear-gradient(90deg, var(--navy), var(--navy-2)); color: #fff; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
-    .panel-head-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .btn-sm { border: 1px solid rgba(255,255,255,.25); border-radius: 7px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; background: rgba(255,255,255,.14); color: #fff; }
+    .panel-head-actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+    .btn-sm { border: 1px solid rgba(255,255,255,.25); border-radius: 7px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; background: rgba(255,255,255,.14); color: #fff; }
     .btn-sm.gold { background: var(--gold); color: #111827; border-color: var(--gold); }
-    .subbar { padding: 10px 16px; border-bottom: 1px solid var(--border); background: #f8fafc; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; font-size: 12px; }
+    .subbar { padding: 9px 16px; border-bottom: 1px solid var(--border); background: #f8fafc; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-size: 12px; }
     .legend { display: flex; gap: 14px; flex-wrap: wrap; }
     .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 5px; }
 
-    /* FLOOR MAP */
-    .floor-wrap { position: relative; background: #0b1424; width: 100%; overflow: hidden; }
+    /* FLOOR MAP: PIN/MARKER BESAR DI ATAS MEJA, TIDAK MENUTUPI LABEL ASLI */
+    .floor-wrap { position: relative; background: #0b1424; width: 100%; overflow: hidden; touch-action: none; }
     .floor-wrap img { width: 100%; height: auto; display: block; user-select: none; -webkit-user-drag: none; }
     .floor-fallback { display: none; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 4; padding: 8px 14px; border-radius: 8px; font-size: 12px; color: #fef3c7; background: rgba(15,23,42,.9); border: 1px solid rgba(251,191,36,.45); }
     .table-overlay { position: absolute; inset: 0; }
-    .t-node {
+    .t-pin {
       position: absolute; transform: translate(-50%, -50%);
-      padding: 2px 5px; border-radius: 5px; font-size: 9.5px; font-weight: 800; line-height: 1.1;
-      color: #fff; background: rgba(15, 23, 42, .78); border: 1px solid rgba(255,255,255,.72);
-      cursor: pointer; user-select: none; white-space: nowrap; z-index: 3;
+      width: clamp(20px, 2.5vw, 30px); height: clamp(20px, 2.5vw, 30px); border-radius: 999px;
+      display: grid; place-items: center; font-size: clamp(8.5px, 1vw, 11px); font-weight: 900;
+      color: #fff; background: rgba(9, 44, 84, .68); border: 2px solid rgba(255,255,255,.9);
+      cursor: pointer; user-select: none; z-index: 3; box-shadow: 0 2px 8px rgba(0,0,0,.45);
+      transition: transform .12s ease;
     }
-    .t-node:hover { transform: translate(-50%, -50%) scale(1.18); z-index: 7; }
-    .t-node.booked { background: rgba(225, 29, 72, .96); border-color: #ffe4e6; box-shadow: 0 0 14px rgba(244,63,94,.95); z-index: 5; }
-    .t-node.partial { background: rgba(217, 119, 6, .96); border-color: #fef3c7; z-index: 5; }
-    .t-node.editable { outline: 2px dashed #38bdf8; cursor: grab; }
-    .t-node.dragging { cursor: grabbing; z-index: 12; }
+    .t-pin:hover { transform: translate(-50%, -50%) scale(1.2); z-index: 8; }
+    .t-pin.booked { background: rgba(225, 29, 72, .94); border-color: #ffe4e6; box-shadow: 0 0 16px rgba(244,63,94,.95); z-index: 5; }
+    .t-pin.partial { background: rgba(217, 119, 6, .94); border-color: #fef3c7; z-index: 5; }
+    .t-pin.editable { outline: 2px dashed #38bdf8; cursor: grab; }
+    .t-pin.dragging { cursor: grabbing; z-index: 14; transform: translate(-50%, -50%) scale(1.22); }
     .disclaimer { padding: 8px 14px; font-size: 11.5px; color: var(--muted); background: #f8fafc; border-top: 1px solid var(--border); text-align: center; }
 
     /* VIEWS */
-    .view-box { padding: 16px; display: none; overflow-x: auto; }
+    .view-box { padding: 14px; display: none; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .view-box.active { display: block; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 680px; }
     th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
     th { background: #f8fafc; font-size: 12px; color: var(--muted); }
     .alert-warn { margin-bottom: 12px; padding: 10px 14px; border-radius: 9px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 13px; display: none; }
-    .exec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .exec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
     @media (max-width: 900px) { .exec-grid { grid-template-columns: 1fr; } }
     .exec-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
     .exec-card .lbl { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
     .exec-card .val { font-size: 20px; font-weight: 800; color: var(--navy); margin-top: 4px; }
-    .charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
     @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
     .chart-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
     .chart-box h4 { margin: 0 0 10px; font-size: 13px; color: var(--navy); }
 
     /* MODAL */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: none; place-items: center; z-index: 50; padding: 16px; overflow-y: auto; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.58); display: none; place-items: center; z-index: 50; padding: 12px; overflow-y: auto; }
     .modal-backdrop.open { display: grid; }
-    .modal-card { width: 100%; max-width: 560px; background: #fff; border-radius: 14px; padding: 20px; margin: 16px 0; }
+    .modal-card { width: 100%; max-width: 580px; background: #fff; border-radius: 14px; padding: 18px; margin: 12px 0; }
     .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .modal-grid { grid-template-columns: 1fr; } }
     .modal-grid .full { grid-column: 1 / -1; }
-    .modal-card input, .modal-card select { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff; }
+    .modal-card input, .modal-card select { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #fff; }
     .menu-picker { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #f8fafc; margin-top: 6px; max-height: 210px; overflow-y: auto; }
-    .menu-row { display: grid; grid-template-columns: 1fr 90px 92px 26px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 12.5px; }
+    .menu-row { display: grid; grid-template-columns: 1fr 74px 96px 28px; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 12.5px; }
     .summary-box { margin-top: 10px; padding: 10px 12px; border-radius: 9px; background: #eff6ff; border: 1px solid #bfdbfe; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 12px; }
-    .summary-box strong { display: block; font-size: 14px; color: var(--navy); }
+    .summary-box strong { display: block; font-size: 13.5px; color: var(--navy); }
+    .email-status { margin-top: 8px; font-size: 12px; color: #065f46; min-height: 16px; }
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
-    .btn-sec { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 600; cursor: pointer; font-size: 12px; }
+    .btn-sec { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 600; cursor: pointer; font-size: 12px; }
     .btn-mini { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; font-size: 11.5px; }
     @media print { .topbar, .toolbar, .panel-head-actions, #btn-export-csv { display: none !important; } body { background: #fff; } }
   </style>
@@ -203,7 +206,7 @@
         <div class="panel-head">
           <div>
             <div style="font-weight:800;font-size:14px;">Interactive Rooftop Seating Layout (rt_table_bookings)</div>
-            <div style="font-size:12px;opacity:.88;">Klik meja untuk booking + auto menu • Unlock untuk drag &amp; copy JSON</div>
+            <div style="font-size:12px;opacity:.88;">Pin besar di atas meja (tidak menutupi label asli) • Klik untuk booking &amp; email</div>
           </div>
           <div class="panel-head-actions">
             <label class="btn-sm" style="cursor:pointer;">Ganti Denah<input type="file" id="floor-upload" accept="image/*" style="display:none;" /></label>
@@ -216,7 +219,7 @@
 
         <div class="subbar">
           <div class="legend">
-            <span><i class="dot" style="background:#0f172a;border:1px solid #94a3b8"></i>Available</span>
+            <span><i class="dot" style="background:#092c54;border:1px solid #94a3b8"></i>Available</span>
             <span><i class="dot" style="background:#d97706"></i>Partial / DP 0</span>
             <span><i class="dot" style="background:#e11d48"></i>Booked / Full</span>
           </div>
@@ -229,11 +232,11 @@
             <div class="floor-fallback" id="floor-fallback">denah.jpg belum termuat otomatis — klik <b>Ganti Denah</b>.</div>
             <div class="table-overlay" id="table-overlay"></div>
           </div>
-          <div class="disclaimer">*Koordinat dikunci tepat di atas meja denah.jpg.</div>
+          <div class="disclaimer">*Pin marker ditempatkan di atas meja tanpa menutupi angka asli denah.jpg.</div>
         </div>
 
         <div class="view-box" id="view-manifest">
-          <table><thead><tr><th>Table</th><th>Guest</th><th>Phone</th><th>Category</th><th>Pax</th><th>Total Menu</th><th>DP</th><th>Balance</th><th>Arrival</th><th>Aksi</th></tr></thead><tbody id="manifest-tbody"></tbody></table>
+          <table><thead><tr><th>Table</th><th>Guest</th><th>Email</th><th>Phone</th><th>Category</th><th>Pax</th><th>Total Menu</th><th>DP</th><th>Balance</th><th>Arrival</th><th>Aksi</th></tr></thead><tbody id="manifest-tbody"></tbody></table>
         </div>
 
         <div class="view-box" id="view-fdc">
@@ -241,7 +244,7 @@
         </div>
 
         <div class="view-box" id="view-menu">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
             <strong>Master Menu (rt_master_menu)</strong>
             <button class="btn-primary" id="btn-add-menu" type="button" style="width:auto;padding:7px 14px;font-size:12px;">+ Tambah Menu</button>
           </div>
@@ -264,34 +267,40 @@
     </main>
   </section>
 
-  <!-- MODAL BOOKING -->
+  <!-- MODAL BOOKING (EMAIL + AUTO KIRIM + MANUAL MENU PICKER) -->
   <div class="modal-backdrop" id="booking-modal">
     <form class="modal-card" id="booking-form">
       <h3 style="margin:0 0 12px;font-size:17px;">Register / Update Table Booking</h3>
       <div class="modal-grid">
         <div><label class="field" style="margin:0;">Table ID</label><select id="m-table" required></select></div>
         <div><label class="field" style="margin:0;">Pax</label><input id="m-pax" type="number" min="1" value="4" required /></div>
-        <div class="full"><label class="field" style="margin:0;">Guest Name</label><input id="m-guest" required placeholder="Nama Tamu" /></div>
+        <div><label class="field" style="margin:0;">Guest Name</label><input id="m-guest" required placeholder="Nama Tamu" /></div>
+        <div><label class="field" style="margin:0;">Guest Email</label><input id="m-email" type="email" placeholder="tamu@email.com" /></div>
         <div><label class="field" style="margin:0;">Phone</label><input id="m-phone" placeholder="08..." /></div>
         <div><label class="field" style="margin:0;">Category</label><input id="m-cat" placeholder="Cockpit / Lounge" /></div>
         <div class="full">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <label class="field" style="margin:0;">Menu / Package (Auto Total &amp; Balance)</label>
-            <button type="button" class="btn-mini" id="btn-add-order-row">+ Item Menu</button>
+            <label class="field" style="margin:0;">Menu / Package (Staff Pilih Sendiri)</label>
+            <button type="button" class="btn-mini" id="btn-add-order-row">+ Pilih Menu</button>
           </div>
           <div class="menu-picker" id="order-items-box"></div>
         </div>
         <div><label class="field" style="margin:0;">DP (Rp)</label><input id="m-dp" type="number" min="0" value="0" /></div>
         <div><label class="field" style="margin:0;">Arrival Time</label><input id="m-arrival" placeholder="20:00 WITA" /></div>
       </div>
+
       <div class="summary-box">
         <div><span>Total Menu</span><strong id="calc-total">Rp 0</strong></div>
         <div><span>DP Masuk</span><strong id="calc-dp">Rp 0</strong></div>
         <div><span>Balance (Auto)</span><strong id="calc-bal">Rp 0</strong></div>
       </div>
+
+      <div class="email-status" id="email-status"></div>
+
       <div class="modal-actions">
+        <button type="button" class="btn-emerald" id="btn-send-email">Send Email Konfirmasi</button>
         <button type="button" class="btn-sec" id="m-cancel">Batal</button>
-        <button type="submit" class="btn-primary" style="width:auto;padding:8px 16px;">Simpan ke Supabase</button>
+        <button type="submit" class="btn-primary" style="width:auto;padding:9px 16px;">Simpan &amp; Auto Email</button>
       </div>
     </form>
   </div>
@@ -314,21 +323,23 @@
   <script>
     const SUPABASE_URL = "https://hupvhnvztvzqbdhuukpt.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_AvLLrrZ0-7F2_AXjC1LQhg_H_bolEmB";
+    // Ganti dengan URL Google Apps Script webhook email konfirmasi Anda jika berbeda
+    const ROOFTOP_EMAIL_WEBHOOK_URL = window.ROOFTOP_EMAIL_WEBHOOK_URL || "";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-    const POS_STORAGE_KEY = "rt_nye27_pos_v4";
+    const POS_STORAGE_KEY = "rt_nye27_pos_v5";
 
-    // Koordinat tepat di atas permukaan meja denah.jpg
+    // Pin ditempatkan sedikit di atas/samping meja agar tidak menutupi angka label asli di denah.jpg
     const DEFAULT_POS = {
-      C1:  { x: 12.2, y: 55.2 }, C2:  { x: 17.8, y: 55.2 }, C3:  { x: 23.3, y: 55.2 },
-      C4:  { x: 7.5,  y: 69.8 }, C5:  { x: 12.5, y: 69.8 }, C6:  { x: 17.8, y: 69.8 }, C7:  { x: 23.2, y: 69.8 }, C8:  { x: 28.5, y: 69.8 },
-      C9:  { x: 7.5,  y: 81.8 }, C10: { x: 12.5, y: 81.8 }, C11: { x: 17.8, y: 81.8 }, C12: { x: 23.2, y: 81.8 }, C13: { x: 28.5, y: 81.8 },
-      L5:  { x: 50.5, y: 16.5 }, L6:  { x: 56.2, y: 16.5 }, L7:  { x: 62.2, y: 16.5 },
-      L1:  { x: 50.5, y: 31.8 }, L2:  { x: 59.5, y: 31.8 }, L3:  { x: 68.5, y: 31.8 },
-      L10: { x: 45.8, y: 44.8 }, L11: { x: 51.5, y: 44.8 }, L12: { x: 57.2, y: 44.8 }, L13: { x: 62.8, y: 44.8 },
-      L16: { x: 42.8, y: 62.8 }, L17: { x: 48.5, y: 62.8 }, L18: { x: 54.2, y: 62.8 }, L19: { x: 60.0, y: 62.8 }, L20: { x: 65.5, y: 62.8 },
-      L21: { x: 42.8, y: 79.8 }, L22: { x: 48.5, y: 79.8 }, L23: { x: 54.2, y: 79.8 }, L24: { x: 60.0, y: 79.8 }, L25: { x: 65.5, y: 79.8 },
-      L15: { x: 76.2, y: 57.5 }, L26: { x: 79.2, y: 79.8 }, L8:  { x: 78.2, y: 37.8 }, L9:  { x: 79.5, y: 44.8 },
-      L27: { x: 87.5, y: 44.8 }, L28: { x: 88.5, y: 52.8 }, L29: { x: 89.5, y: 60.8 }
+      C1:  { x: 12.2, y: 51.0 }, C2:  { x: 17.8, y: 51.0 }, C3:  { x: 23.3, y: 51.0 },
+      C4:  { x: 7.5,  y: 66.0 }, C5:  { x: 12.5, y: 66.0 }, C6:  { x: 17.8, y: 66.0 }, C7:  { x: 23.2, y: 66.0 }, C8:  { x: 28.5, y: 66.0 },
+      C9:  { x: 7.5,  y: 78.2 }, C10: { x: 12.5, y: 78.2 }, C11: { x: 17.8, y: 78.2 }, C12: { x: 23.2, y: 78.2 }, C13: { x: 28.5, y: 78.2 },
+      L5:  { x: 50.5, y: 12.5 }, L6:  { x: 56.2, y: 12.5 }, L7:  { x: 62.2, y: 12.5 },
+      L1:  { x: 50.5, y: 27.2 }, L2:  { x: 59.5, y: 27.2 }, L3:  { x: 68.5, y: 27.2 },
+      L10: { x: 45.8, y: 40.8 }, L11: { x: 51.5, y: 40.8 }, L12: { x: 57.2, y: 40.8 }, L13: { x: 62.8, y: 40.8 },
+      L16: { x: 42.8, y: 58.8 }, L17: { x: 48.5, y: 58.8 }, L18: { x: 54.2, y: 58.8 }, L19: { x: 60.0, y: 58.8 }, L20: { x: 65.5, y: 58.8 },
+      L21: { x: 42.8, y: 75.8 }, L22: { x: 48.5, y: 75.8 }, L23: { x: 54.2, y: 75.8 }, L24: { x: 60.0, y: 75.8 }, L25: { x: 65.5, y: 75.8 },
+      L15: { x: 76.2, y: 53.5 }, L26: { x: 79.2, y: 75.8 }, L8:  { x: 78.2, y: 33.8 }, L9:  { x: 79.5, y: 40.8 },
+      L27: { x: 87.5, y: 40.8 }, L28: { x: 88.5, y: 48.8 }, L29: { x: 89.5, y: 56.8 }
     };
 
     const FALLBACK_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
@@ -457,7 +468,7 @@
 
     function renderAll() {
       const q = state.query.toLowerCase();
-      const filteredBookings = state.bookings.filter(r => !q || String(r.table_id || "").toLowerCase().includes(q) || String(r.guest_name || "").toLowerCase().includes(q));
+      const filteredBookings = state.bookings.filter(r => !q || String(r.table_id || "").toLowerCase().includes(q) || String(r.guest_name || "").toLowerCase().includes(q) || String(r.guest_email || "").toLowerCase().includes(q));
       const filteredMenu = state.menu.filter(m => !q || String(m.name || "").toLowerCase().includes(q) || String(m.category || "").toLowerCase().includes(q));
 
       const bookingDp = state.bookings.reduce((s, r) => s + Number(r.dp || 0), 0);
@@ -488,7 +499,7 @@
       posMap.forEach((pos, tableId) => {
         const b = bookingMap.get(tableId);
         const div = document.createElement("div");
-        div.className = "t-node" + (b ? (Number(b.dp || 0) > 0 ? " booked" : " partial") : "") + (!state.locked ? " editable" : "");
+        div.className = "t-pin" + (b ? (Number(b.dp || 0) > 0 ? " booked" : " partial") : "") + (!state.locked ? " editable" : "");
         div.style.left = pos.x + "%"; div.style.top = pos.y + "%"; div.textContent = tableId;
 
         div.onpointerdown = (ev) => {
@@ -520,11 +531,11 @@
 
       document.getElementById("manifest-tbody").innerHTML = filteredBookings.map(r => `
         <tr>
-          <td><strong>${r.table_id || ""}</strong></td><td>${r.guest_name || ""}</td><td>${r.guest_phone || ""}</td><td>${r.category || ""}</td>
+          <td><strong>${r.table_id || ""}</strong></td><td>${r.guest_name || ""}</td><td>${r.guest_email || "-"}</td><td>${r.guest_phone || ""}</td><td>${r.category || ""}</td>
           <td>${r.pax ?? 0}</td><td>${fmtRp(r.total_amount ?? r.dp)}</td><td>${fmtRp(r.dp)}</td><td>${fmtRp(r.balance)}</td><td>${r.arrival_time || "-"}</td>
           <td><button class="btn-sec" onclick='openBookingModal(${JSON.stringify(r).replace(/'/g, "&#39;")})'>Edit</button></td>
         </tr>
-      `).join("") || `<tr><td colspan="10">Tidak ada data booking.</td></tr>`;
+      `).join("") || `<tr><td colspan="11">Tidak ada data booking.</td></tr>`;
 
       document.getElementById("fdc-tbody").innerHTML = state.fdc.map(r => `
         <tr><td>${r.ticket_code || r.id || ""}</td><td>${r.guest_name || ""}</td><td>${r.pax ?? 0}</td><td>${fmtRp(r.amount || r.dp)}</td><td>${r.status || "-"}</td></tr>
@@ -564,9 +575,11 @@
       });
     }
 
+    /* BOOKING MODAL: KOSONGKAN MENU AWAL (STAF MEMILIH SENDIRI) + EMAIL AUTO */
     const bookingModal = document.getElementById("booking-modal");
     const orderBox = document.getElementById("order-items-box");
     const tableSelect = document.getElementById("m-table");
+    const emailStatus = document.getElementById("email-status");
 
     function populateTableOptions(selectedId) {
       const ids = Object.keys(DEFAULT_POS);
@@ -577,7 +590,9 @@
     function addOrderRow(item = {}) {
       const row = document.createElement("div");
       row.className = "menu-row";
-      const opts = state.menu.map(m => `<option value="${m.id}" data-price="${Number(m.price || 0)}" data-name="${m.name || ""}">${m.name} (${fmtRp(m.price)})</option>`).join("");
+      const opts = `<option value="" data-price="0" data-name="">-- Pilih Menu --</option>` + state.menu.map(m =>
+        `<option value="${m.id}" data-price="${Number(m.price || 0)}" data-name="${m.name || ""}">${m.name}</option>`
+      ).join("");
       row.innerHTML = `<select class="o-menu">${opts}</select><input type="number" min="1" class="o-qty" value="${item.qty || 1}" /><span class="o-sub" style="font-weight:700;text-align:right;">Rp 0</span><button type="button" class="btn-mini o-del">x</button>`;
       const sel = row.querySelector(".o-menu");
       if (item.menu_id) sel.value = String(item.menu_id);
@@ -589,7 +604,9 @@
     function collectOrderItems() {
       const items = []; let total = 0;
       orderBox.querySelectorAll(".menu-row").forEach(row => {
-        const sel = row.querySelector(".o-menu"); const opt = sel.options[sel.selectedIndex];
+        const sel = row.querySelector(".o-menu");
+        if (!sel.value) { row.querySelector(".o-sub").textContent = "Rp 0"; return; }
+        const opt = sel.options[sel.selectedIndex];
         const price = Number(opt?.dataset?.price || 0); const qty = Math.max(1, Number(row.querySelector(".o-qty").value || 1));
         const sub = price * qty; row.querySelector(".o-sub").textContent = fmtRp(sub); total += sub;
         items.push({ menu_id: sel.value, name: opt?.dataset?.name || "", qty, price, subtotal: sub });
@@ -613,16 +630,58 @@
     function openBookingModal(row = {}) {
       populateTableOptions(row.table_id || "C13");
       document.getElementById("m-guest").value = row.guest_name || "";
+      document.getElementById("m-email").value = row.guest_email || "";
       document.getElementById("m-phone").value = row.guest_phone || "";
       document.getElementById("m-cat").value = row.category || (String(row.table_id || "").startsWith("L") ? "Lounge" : "Cockpit");
       document.getElementById("m-pax").value = row.pax ?? 4;
       document.getElementById("m-dp").value = row.dp ?? 0;
       document.getElementById("m-arrival").value = row.arrival_time || "";
+      emailStatus.textContent = "";
       orderBox.innerHTML = "";
       const existing = parseItems(row);
-      if (existing.length) existing.forEach(it => addOrderRow(it)); else addOrderRow();
+      if (existing.length) existing.forEach(it => addOrderRow(it));
+      else addOrderRow({ menu_id: "" }); // Awal kosong: staf memilih sendiri
       bookingModal.classList.add("open");
     }
+
+    async function sendConfirmationEmail(payload) {
+      const toEmail = (payload.guest_email || "").trim();
+      if (!toEmail) { emailStatus.textContent = "Email tamu belum diisi."; return false; }
+      if (ROOFTOP_EMAIL_WEBHOOK_URL) {
+        emailStatus.textContent = `Mengirim email ke ${toEmail}...`;
+        try {
+          await fetch(ROOFTOP_EMAIL_WEBHOOK_URL, {
+            method: "POST", mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          emailStatus.textContent = `Email konfirmasi terkirim ke ${toEmail}.`;
+          return true;
+        } catch (_) {
+          emailStatus.textContent = "Gagal kirim webhook, membuka mailto fallback...";
+        }
+      }
+      const subject = encodeURIComponent(`NYE 2027 Booking Confirmation - Table ${payload.table_id}`);
+      const body = encodeURIComponent(
+        `Halo ${payload.guest_name},\n\nKonfirmasi reservasi NYE 2027 Platinum Hotel Balikpapan:\nTable: ${payload.table_id}\nPax: ${payload.pax}\nTotal Menu: ${fmtRp(payload.total_amount)}\nDP: ${fmtRp(payload.dp)}\nBalance: ${fmtRp(payload.balance)}\nArrival: ${payload.arrival_time || "-"}`
+      );
+      window.open(`mailto:${toEmail}?subject=${subject}&body=${body}`, "_blank");
+      emailStatus.textContent = `Draft email disiapkan untuk ${toEmail}.`;
+      return true;
+    }
+
+    document.getElementById("btn-send-email").addEventListener("click", async () => {
+      const { items, total } = collectOrderItems();
+      const { dp, bal } = recalcBooking();
+      await sendConfirmationEmail({
+        table_id: tableSelect.value,
+        guest_name: document.getElementById("m-guest").value.trim(),
+        guest_email: document.getElementById("m-email").value.trim(),
+        pax: Number(document.getElementById("m-pax").value || 0),
+        total_amount: total, dp, balance: bal, cart_items: items,
+        arrival_time: document.getElementById("m-arrival").value.trim()
+      });
+    });
 
     document.getElementById("btn-reg").addEventListener("click", () => openBookingModal());
     document.getElementById("m-cancel").addEventListener("click", () => bookingModal.classList.remove("open"));
@@ -632,10 +691,14 @@
       const { items, total } = collectOrderItems();
       const { dp, bal } = recalcBooking();
       const payload = {
-        table_id: tableSelect.value, guest_name: document.getElementById("m-guest").value.trim(),
-        guest_phone: document.getElementById("m-phone").value.trim(), category: document.getElementById("m-cat").value.trim(),
-        pax: Number(document.getElementById("m-pax").value || 0), total_amount: total, dp, balance: bal,
-        cart_items: items, arrival_time: document.getElementById("m-arrival").value.trim()
+        table_id: tableSelect.value,
+        guest_name: document.getElementById("m-guest").value.trim(),
+        guest_email: document.getElementById("m-email").value.trim(),
+        guest_phone: document.getElementById("m-phone").value.trim(),
+        category: document.getElementById("m-cat").value.trim(),
+        pax: Number(document.getElementById("m-pax").value || 0),
+        total_amount: total, dp, balance: bal, cart_items: items,
+        arrival_time: document.getElementById("m-arrival").value.trim()
       };
       const r = await fetch(`${SUPABASE_URL}/rest/v1/rt_table_bookings?on_conflict=table_id`, {
         method: "POST",
@@ -643,7 +706,9 @@
         body: JSON.stringify(payload)
       });
       if (!r.ok) { const err = await r.json().catch(() => ({})); alert("Gagal simpan: " + (err.message || r.status)); return; }
-      bookingModal.classList.remove("open"); await loadAllData(state.token);
+      if (payload.guest_email) await sendConfirmationEmail(payload);
+      await loadAllData(state.token);
+      setTimeout(() => bookingModal.classList.remove("open"), 900);
     });
 
     const menuModal = document.getElementById("menu-modal");
@@ -672,8 +737,8 @@
     });
 
     document.getElementById("btn-export-csv").addEventListener("click", () => {
-      const rows = [["table_id", "guest_name", "guest_phone", "category", "pax", "total_amount", "dp", "balance", "arrival_time"]];
-      state.bookings.forEach(r => rows.push([r.table_id, r.guest_name, r.guest_phone, r.category, r.pax, r.total_amount ?? r.dp, r.dp, r.balance, r.arrival_time]));
+      const rows = [["table_id", "guest_name", "guest_email", "guest_phone", "category", "pax", "total_amount", "dp", "balance", "arrival_time"]];
+      state.bookings.forEach(r => rows.push([r.table_id, r.guest_name, r.guest_email, r.guest_phone, r.category, r.pax, r.total_amount ?? r.dp, r.dp, r.balance, r.arrival_time]));
       const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = "nye-2027-manifest.csv"; a.click();
     });
@@ -696,4 +761,3 @@
   </script>
 </body>
 </html>
-```[cite: 12, 16, 17]
