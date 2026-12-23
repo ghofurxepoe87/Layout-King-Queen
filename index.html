@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NYE 2027 — Platinum Hotel & Convention Hall Balikpapan</title>
-  <link rel="icon" href="favicon.jpg" />
+  <link rel="icon" href="favicon.png" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -35,8 +35,8 @@
     }
     .login-brand { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
     .logo-box {
-      width: 48px; height: 48px; border-radius: 10px; background: #f8fafc;
-      border: 1px solid var(--border); display: grid; place-items: center; overflow: hidden; flex: 0 0 auto;
+      width: 52px; height: 52px; border-radius: 10px; background: #f8fafc;
+      border: 1px solid var(--border); display: grid; place-items: center; overflow: hidden; flex: 0 0 auto; padding: 4px;
     }
     .logo-box img { width: 100%; height: 100%; object-fit: contain; }
     .login-badge { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; display: inline-block; }
@@ -44,7 +44,7 @@
     .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
     .input-wrap { position: relative; display: flex; align-items: center; }
     .input-wrap input {
-      width: 100%; padding: 11px 54px 11px 12px; border: 1px solid var(--border);
+      width: 100%; padding: 11px 58px 11px 12px; border: 1px solid var(--border);
       border-radius: 9px; font-size: 14px; outline: none;
     }
     .input-wrap input:focus { border-color: var(--navy-2); }
@@ -69,7 +69,7 @@
     }
     .brand-left { display: flex; align-items: center; gap: 12px; }
     .header-logo {
-      height: 38px; width: auto; max-width: 130px; background: #fff;
+      height: 40px; width: auto; max-width: 140px; background: #fff;
       padding: 4px 8px; border-radius: 8px; object-fit: contain;
     }
     .brand-title { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -148,7 +148,7 @@
 
     /* FLOOR MAP */
     .floor-wrap { position: relative; background: #0f172a; min-height: 440px; }
-    .floor-wrap img { width: 100%; height: auto; display: block; opacity: .95; }
+    .floor-wrap img { width: 100%; height: auto; display: block; opacity: .96; }
     .floor-fallback {
       display: none; padding: 28px; text-align: center; color: #e2e8f0;
       background: repeating-linear-gradient(45deg, #0f172a, #0f172a 14px, #162238 14px, #162238 28px);
@@ -158,15 +158,15 @@
     .t-node {
       position: absolute; transform: translate(-50%, -50%);
       padding: 4px 7px; border-radius: 6px; font-size: 11px; font-weight: 800;
-      color: #fff; background: rgba(15, 23, 42, .72); border: 1px solid rgba(255,255,255,.42);
+      color: #fff; background: rgba(15, 23, 42, .75); border: 1px solid rgba(255,255,255,.45);
       cursor: pointer; user-select: none; transition: transform .12s ease;
     }
     .t-node:hover { transform: translate(-50%, -50%) scale(1.12); z-index: 5; }
     .t-node.booked {
-      background: rgba(225, 29, 72, .92); border-color: #fecdd3;
+      background: rgba(225, 29, 72, .94); border-color: #fecdd3;
       box-shadow: 0 0 18px rgba(244, 63, 94, .95);
     }
-    .t-node.partial { background: rgba(217, 119, 6, .92); border-color: #fde68a; }
+    .t-node.partial { background: rgba(217, 119, 6, .94); border-color: #fde68a; }
     .disclaimer { padding: 8px 14px; font-size: 11.5px; color: var(--muted); background: #f8fafc; border-top: 1px solid var(--border); text-align: center; }
 
     /* TABLES */
@@ -192,11 +192,17 @@
     }
     .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .modal-grid .full { grid-column: 1 / -1; }
-    .modal-card input, .modal-card select {
+    .modal-card input {
       width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px;
     }
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
     .btn-sec { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 600; cursor: pointer; }
+
+    @media print {
+      .topbar, .toolbar, .panel-head-actions, #btn-export-csv { display: none !important; }
+      body { background: #fff; }
+      .container { padding: 0; max-width: none; }
+    }
   </style>
 </head>
 <body>
@@ -328,7 +334,7 @@
             <div class="floor-fallback" id="floor-fallback">
               <h3 style="margin:0 0 8px;">Gambar Denah Belum Ditemukan di Folder Deploy</h3>
               <p style="margin:0 0 14px;font-size:13px;opacity:.88;">
-                Upload <code>rooftop-nye-2027.jpg</code> ke root repo/Vercel, atau klik <b>Ganti Denah</b> di atas untuk pratinjau lokal.
+                Pastikan <code>denah.jpg</code> ada di root repo/Vercel, atau klik <b>Ganti Denah</b> untuk pratinjau lokal.
               </p>
             </div>
             <div class="table-overlay" id="table-overlay"></div>
@@ -416,7 +422,14 @@
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
     const LOGO_CANDIDATES = ["./Logo.png", "/Logo.png", "./assets/Logo.png", "/assets/Logo.png"];
-    const FLOOR_CANDIDATES = ["./rooftop-nye-2027.jpg", "/rooftop-nye-2027.jpg", "./floorplan-nye-2027.jpg", "./image_fdc65f.jpg"];
+    const FLOOR_CANDIDATES = [
+      "./denah.jpg",
+      "/denah.jpg",
+      "./rooftop-nye-2027.jpg",
+      "/rooftop-nye-2027.jpg",
+      "./floorplan-nye-2027.jpg",
+      "./image_fdc65f.jpg"
+    ];
 
     const DEFAULT_POS = {
       C1: { x: 11, y: 20 }, C2: { x: 17, y: 20 }, C3: { x: 23, y: 20 },
@@ -683,7 +696,6 @@
       `).join("") || `<tr><td colspan="4">Menu kosong.</td></tr>`;
     }
 
-    // Modal
     const modal = document.getElementById("booking-modal");
     function openModal(row = {}) {
       document.getElementById("m-table").value = row.table_id || "";
@@ -730,7 +742,6 @@
       await loadAllData(state.token);
     });
 
-    // Export CSV
     document.getElementById("btn-export-csv").addEventListener("click", () => {
       const rows = [["table_id", "guest_name", "guest_phone", "category", "pax", "dp", "balance", "arrival_time"]];
       state.bookings.forEach(r => rows.push([r.table_id, r.guest_name, r.guest_phone, r.category, r.pax, r.dp, r.balance, r.arrival_time]));
