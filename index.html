@@ -1,3667 +1,518 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-  <title>Rooftop Bar & Lounge - NYE 2027 | Platinum Hotel & Convention Hall</title>
-
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="apple-touch-icon" href="favicon.png">
-
-  <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <!-- Supabase JS Client & HTML2Canvas -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NYE 2027 — Platinum Hotel & Convention Hall Balikpapan</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
   <style>
     :root {
-      --bg-page: #edf2f7;
-      --bg-card: #ffffff;
-      --bg-soft: #f8fafc;
-      --navy-header: linear-gradient(180deg, #0b528c 0%, #073d6b 100%);
-      --navy-primary: #0b4f8a;
-      --navy-dark: #073b69;
-      --gold-accent: #c59b38;
-      --gold-soft: #fffbeb;
-      --teal-badge: #0d7a6c;
-      --emerald-soft: #ecfdf5;
-      --text-main: #0f172a;
-      --text-muted: #526071;
-      --border-subtle: #d6e0eb;
-      --border-blue: #9ec0df;
-      --red-booked: #ef4444;
-      --red-glow: rgba(239, 68, 68, 0.45);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      height: 100%;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg-page);
-      color: var(--text-main);
-      min-height: 100vh;
-      min-height: -webkit-fill-available;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-      padding-bottom: env(safe-area-inset-bottom);
-    }
-
-    /* HEADER PLATINUM ROYAL BLUE */
-    header {
-      background: var(--navy-header);
-      border-bottom: 2px solid var(--gold-accent);
-      padding: calc(12px + env(safe-area-inset-top)) 16px 14px;
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      box-shadow: 0 6px 20px rgba(7, 59, 105, 0.22);
-    }
-
-    .hdr-wrap {
-      max-width: 1840px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .hdr-top-row {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .brand-section {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .brand-logo-frame {
-      width: 126px;
-      height: 50px;
-      background: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      border-radius: 10px;
-      padding: 4px 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-      overflow: hidden;
-    }
-
-    .brand-logo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .brand-title {
-      min-width: 0;
-      color: #ffffff;
-    }
-
-    .brand-title h1 {
-      font-size: 1.02rem;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      color: #ffffff;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-title p {
-      font-size: 0.72rem;
-      color: #e2effa;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      margin-top: 4px;
-      font-weight: 600;
-    }
-
-    .event-badge {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      color: #ffffff;
-      padding: 2px 9px;
-      border-radius: 6px;
-      font-size: 0.63rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    /* METRICS CARDS */
-    .metrics-group {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .metric-card-lg {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 9px;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      min-height: 48px;
-      transition: background 0.16s ease, transform 0.15s ease;
-    }
-
-    .metric-card-lg:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .metric-card-lg:active {
-      transform: scale(0.98);
-    }
-
-    .metric-icon-box {
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
-      background: rgba(255, 255, 255, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      font-size: 0.88rem;
-      flex-shrink: 0;
-    }
-
-    .metric-card-lg .txt-wrap {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-      min-width: 0;
-    }
-
-    .metric-card-lg .txt-wrap span {
-      font-size: 0.58rem;
-      color: #dbeafe;
-      text-transform: uppercase;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-    }
-
-    .metric-card-lg .txt-wrap strong {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* ACTION BUTTONS */
-    .btn-action-group {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      padding-top: 2px;
-    }
-
-    .btn-action {
-      border: 1px solid transparent;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.75rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      touch-action: manipulation;
-      min-height: 42px;
-      white-space: nowrap;
-      transition: transform 0.15s ease, background 0.15s ease, filter 0.15s ease;
-    }
-
-    .btn-action:hover {
-      filter: brightness(0.98);
-    }
-
-    .btn-action:active {
-      transform: scale(0.97);
-    }
-
-    .btn-reg {
-      background: #ffffff;
-      color: var(--navy-dark);
-      border-color: #ffffff;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
-    }
-
-    .btn-fdc,
-    .btn-menu,
-    .btn-dashboard,
-    .btn-csv {
-      background: rgba(6, 41, 74, 0.55);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.26);
-    }
-
-    .btn-jpg {
-      background: #ffffff;
-      color: var(--navy-dark);
-      border-color: #ffffff;
-    }
-
-    .btn-reset-pos {
-      background: rgba(6, 41, 74, 0.45);
-      color: #e2effa;
-      border-color: rgba(255, 255, 255, 0.22);
-      grid-column: span 2;
-    }
-
-    /* TOOLBAR & GREETER SEARCH */
-    .toolbar-bar {
-      max-width: 1840px;
-      margin: 12px auto 0;
-      padding: 0 16px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .toolbar-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
-    }
-
-    .legend-tag {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .dot-node {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .dot-node.avail {
-      background: var(--navy-primary);
-    }
-
-    .dot-node.booked {
-      background: var(--red-booked);
-    }
-
-    .sync-pill {
-      background: var(--teal-badge);
-      color: #ffffff;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .zoom-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-tool-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border-subtle);
-      color: var(--navy-primary);
-      font-size: 0.85rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-
-    .btn-tool-icon:hover {
-      background: #e6eff8;
-    }
-
-    .btn-tool-icon:active {
-      transform: scale(0.96);
-    }
-
-    .greeter-search-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-blue);
-      border-radius: 12px;
-      padding: 10px 14px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
-      position: relative;
-    }
-
-    .greeter-search-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .greeter-badge {
-      background: var(--navy-dark);
-      color: #ffffff;
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 6px 10px;
-      border-radius: 7px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-
-    .greeter-input-wrap {
-      position: relative;
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .greeter-input-wrap i.fa-magnifying-glass {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--navy-primary);
-      font-size: 0.85rem;
-      pointer-events: none;
-    }
-
-    .greeter-search-input {
-      width: 100%;
-      padding: 9px 36px 9px 36px;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      font-size: 0.85rem;
-      color: var(--text-main);
-      background: var(--bg-soft);
-      outline: none;
-      min-height: 40px;
-      font-family: inherit;
-    }
-
-    .greeter-search-input:focus {
-      background: #ffffff;
-      border-color: var(--navy-primary);
-      box-shadow: 0 0 0 3px rgba(11, 79, 138, 0.14);
-    }
-
-    .btn-clear-search {
-      position: absolute;
-      right: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-clear-search.visible {
-      display: inline-flex;
-    }
-
-    .search-results-dropdown {
-      margin-top: 8px;
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 8px;
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 240px;
-      overflow-y: auto;
-    }
-
-    .search-results-dropdown.open {
-      display: flex;
-    }
-
-    .search-result-item {
-      background: var(--bg-soft);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 9px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      transition: background 0.14s ease, border-color 0.14s ease;
-    }
-
-    .search-result-item:hover {
-      background: #f0f7ff;
-      border-color: var(--navy-primary);
-    }
-
-    .res-pill-booked {
-      background: #fee2e2;
-      color: #b91c1c;
-      font-size: 0.65rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .res-pill-avail {
-      background: #e0f2fe;
-      color: #075985;
-      font-size: 0.65rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    /* VIEWPORT */
-    .viewport-area {
-      flex: 1;
-      position: relative;
-      overflow: auto;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-x pan-y pinch-zoom;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 16px 20px;
-    }
-
-    .map-frame {
-      width: 100%;
-      max-width: 1320px;
-      position: relative;
-      transform-origin: center center;
-      transition: transform 0.14s ease-out;
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #ffffff;
-      border: 1.5px solid var(--border-blue);
-    }
-
-    .map-img-wrapper {
-      position: relative;
-      width: 100%;
-    }
-
-    .render-3d-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      pointer-events: none;
-    }
-
-    .hotspots-layer {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    .map-disclaimer-bar {
-      background: var(--navy-dark);
-      color: #e2effa;
-      text-align: center;
-      font-size: 0.72rem;
-      font-style: italic;
-      font-weight: 500;
-      padding: 8px 14px;
-      border-top: 1.5px solid var(--gold-accent);
-      letter-spacing: 0.25px;
-    }
-
-    /* SPOT MEJA */
-    .spot {
-      position: absolute;
-      cursor: grab;
-      border-radius: 6px;
-      background: rgba(11, 79, 138, 0.24);
-      border: 1.5px dashed rgba(11, 79, 138, 0.85);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.58rem;
-      font-weight: 700;
-      color: #0f172a;
-      touch-action: none;
-      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .spot:active {
-      cursor: grabbing;
-    }
-
-    .spot:hover {
-      background: rgba(197, 155, 56, 0.34);
-      border-color: var(--navy-dark);
-      z-index: 10;
-    }
-
-    .spot.is-booked {
-      background: rgba(239, 68, 68, 0.88) !important;
-      border: 2px solid #b91c1c !important;
-      box-shadow: 0 0 12px var(--red-glow), inset 0 0 6px rgba(255, 255, 255, 0.55) !important;
-      color: #ffffff !important;
-      z-index: 5;
-    }
-
-    .spot.is-highlighted {
-      outline: 3px solid #f5d77f !important;
-      box-shadow: 0 0 0 4px rgba(11, 79, 138, 0.85), 0 0 22px rgba(245, 215, 127, 0.95) !important;
-      z-index: 20 !important;
-    }
-
-    /* MODAL */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.62);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      overflow-y: auto;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-container {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1.5px solid var(--border-blue);
-      border-radius: 14px;
-      width: 100%;
-      max-width: 580px;
-      max-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 20px 45px rgba(7, 59, 105, 0.24);
-    }
-
-    .modal-header {
-      background: var(--navy-header);
-      color: #ffffff;
-      padding: 14px 18px;
-      border-bottom: 2px solid var(--gold-accent);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .modal-header h3 {
-      font-size: 0.98rem;
-      color: #ffffff;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-x {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      font-size: 1.05rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .modal-body {
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .form-row {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .form-row label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--navy-dark);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .inp-field {
-      background: #ffffff;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 10px 12px;
-      color: var(--text-main);
-      font-size: 0.9rem;
-      outline: none;
-      width: 100%;
-      min-height: 42px;
-      font-family: inherit;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .inp-field:focus {
-      border-color: var(--navy-primary);
-      box-shadow: 0 0 0 3px rgba(11, 79, 138, 0.14);
-    }
-
-    .money-input-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .money-input-box span {
-      position: absolute;
-      left: 12px;
-      color: var(--navy-primary);
-      font-weight: 800;
-      font-size: 0.88rem;
-      pointer-events: none;
-    }
-
-    .money-input-box input {
-      padding-left: 38px;
-      width: 100%;
-    }
-
-    .auto-pdf-box {
-      background: var(--gold-soft);
-      border: 1px solid #e6c46d;
-      border-radius: 9px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.75rem;
-      color: #7c5812;
-      font-weight: 700;
-    }
-
-    .auto-pdf-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-
-    .auto-pdf-toggle input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--navy-primary);
-      cursor: pointer;
-    }
-
-    .modal-footer {
-      padding: 12px 18px;
-      background: var(--bg-soft);
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      flex-shrink: 0;
-    }
-
-    .btn-modal-secondary {
-      background: #e2e8f0;
-      color: #334155;
-      border: none;
-      padding: 9px 13px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      min-height: 38px;
-    }
-
-    .btn-modal-del {
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fca5a5;
-      padding: 9px 13px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      min-height: 38px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-modal-pdf {
-      background: #ffffff;
-      color: var(--navy-dark);
-      border: 1px solid var(--border-blue);
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      min-height: 38px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-modal-email {
-      background: #0f766e;
-      color: #ffffff;
-      border: 1px solid #0d5e54;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      min-height: 38px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-modal-wa {
-      background: #15803d;
-      color: #ffffff;
-      border: 1px solid #166534;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      min-height: 38px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-modal-save {
-      background: var(--navy-primary);
-      color: #ffffff;
-      border: 1px solid var(--navy-dark);
-      padding: 9px 15px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      min-height: 38px;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      box-shadow: 0 3px 10px rgba(11, 79, 138, 0.22);
-    }
-
-    .cart-item-card {
-      background: #ffffff;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 9px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .cart-qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .btn-qty {
-      background: #e6eff8;
-      border: 1px solid #c3d7eb;
-      color: var(--navy-dark);
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-    }
-
-    .btn-edit-item {
-      background: var(--gold-soft);
-      border: 1px solid #e6c46d;
-      color: #8c6313;
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .dash-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .dash-card {
-      background: var(--bg-soft);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .dash-card.hero-card {
-      background: #f4f9fe;
-      border-color: var(--border-blue);
-    }
-
-    .dash-card .card-lbl {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .dash-card .card-val {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--navy-dark);
-    }
-
-    .dash-card .card-sub {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    .occupancy-bar-wrap {
-      width: 100%;
-      height: 7px;
-      background: #e2e8f0;
-      border-radius: 4px;
-      overflow: hidden;
-      margin-top: 2px;
-    }
-
-    .occupancy-bar {
-      height: 100%;
-      width: 0%;
-      transition: width 0.4s ease;
-    }
-
-    .loader-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(7, 59, 105, 0.78);
-      z-index: 200;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .spinner {
-      width: 44px;
-      height: 44px;
-      border: 4px solid rgba(255, 255, 255, 0.25);
-      border-top-color: #ffffff;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* TABLET & SMALL DESKTOP */
-    @media (min-width: 640px) {
-      .form-grid-2 {
-        grid-template-columns: 1fr 1fr;
-      }
-      .dash-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .dash-card.hero-card,
-      .dash-card.wide-card {
-        grid-column: span 2;
-      }
-      .btn-action-group {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-      .btn-reset-pos {
-        grid-column: span 2;
-      }
-    }
-
-    /* PC / WIDE DESKTOP */
-    @media (min-width: 1140px) {
-      .hdr-top-row {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-      }
-      .brand-title h1 {
-        font-size: 1.12rem;
-      }
-      .metrics-group {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      .metric-card-lg {
-        min-width: 146px;
-      }
-      .btn-action-group {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        padding-top: 0;
-        gap: 8px;
-      }
-      .btn-reset-pos {
-        grid-column: auto;
-      }
-      .toolbar-bar {
-        margin: 14px auto 0;
-      }
+      --navy: #0c3b6e;
+      --navy-2: #124d8c;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --blue: #1d4ed8;
+      --green: #059669;
+      --amber: #d97706;
+      --red: #e11d48;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); }
+
+    /* LOGIN SCREEN */
+    #login-screen {
+      min-height: 100vh; display: grid; place-items: center; padding: 20px;
+      background: linear-gradient(135deg, #092a4e 0%, #0c3b6e 55%, #165a9c 100%);
+    }
+    .login-card {
+      width: 100%; max-width: 410px; background: var(--card); border-radius: 14px;
+      padding: 28px; box-shadow: 0 20px 50px rgba(0,0,0,.25);
+    }
+    .login-brand { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
+    .login-badge { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; display: inline-block; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-wrap input {
+      width: 100%; padding: 11px 42px 11px 12px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 14px; outline: none;
+    }
+    .input-wrap input:focus { border-color: var(--navy-2); }
+    .eye-btn {
+      position: absolute; right: 8px; background: none; border: none; cursor: pointer;
+      color: var(--muted); font-size: 13px; padding: 4px 6px;
+    }
+    .btn-primary {
+      width: 100%; padding: 11px 14px; border: none; border-radius: 8px;
+      background: var(--navy); color: #fff; font-weight: 600; font-size: 14px; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--navy-2); }
+    .login-err { margin-top: 10px; font-size: 13px; color: var(--red); min-height: 18px; }
+
+    /* TOPBAR */
+    #app-screen { display: none; }
+    .topbar {
+      background: linear-gradient(90deg, #092b52, #0c3b6e); color: #fff;
+      padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 12px;
+      align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 20;
+    }
+    .brand-left { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .pill-gold { background: #f59e0b; color: #111827; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; }
+    .brand-sub { font-size: 12px; opacity: .85; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18);
+      color: #fff; padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    }
+    .chip.live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #34d399; }
+    .chip.logout { background: #e11d48; border-color: #e11d48; }
+
+    /* CONTAINER */
+    .container { max-width: 1380px; margin: 0 auto; padding: 16px; }
+
+    /* KPI GRID */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; border-top: 3px solid var(--blue);
+    }
+    .kpi.green { border-top-color: var(--green); }
+    .kpi.amber { border-top-color: var(--amber); }
+    .kpi.red { border-top-color: var(--red); }
+    .kpi-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+    .kpi-val { font-size: 26px; font-weight: 800; margin: 6px 0 4px; }
+    .kpi.blue .kpi-val { color: var(--blue); }
+    .kpi.green .kpi-val { color: var(--green); }
+    .kpi.amber .kpi-val { color: var(--amber); }
+    .kpi.red .kpi-val { color: var(--red); }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+
+    /* TOOLBAR */
+    .toolbar {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px;
+      align-items: center; justify-content: space-between; margin-bottom: 14px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tab-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 7px 12px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .tab-btn.menu-btn { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .search-input {
+      padding: 7px 12px; border: 1px solid var(--border); border-radius: 7px;
+      font-size: 13px; min-width: 220px;
+    }
+
+    /* PANEL */
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .panel-head {
+      background: var(--navy); color: #fff; padding: 12px 16px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
+    .panel-head-actions { display: flex; gap: 8px; align-items: center; }
+    .btn-sm {
+      border: none; border-radius: 6px; padding: 7px 12px; font-size: 12px;
+      font-weight: 700; cursor: pointer; background: rgba(255,255,255,.16); color: #fff;
+    }
+    .btn-sm.gold { background: #f59e0b; color: #111827; }
+    .subbar {
+      padding: 10px 16px; border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      font-size: 12px;
+    }
+    .legend { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+
+    /* FLOOR MAP */
+    .floor-wrap { position: relative; background: #0f172a; }
+    .floor-wrap img { width: 100%; height: auto; display: block; opacity: .92; }
+    .table-overlay { position: absolute; inset: 0; }
+    .t-node {
+      position: absolute; transform: translate(-50%, -50%);
+      padding: 4px 7px; border-radius: 6px; font-size: 11px; font-weight: 800;
+      color: #fff; background: rgba(15, 23, 42, .72); border: 1px solid rgba(255,255,255,.35);
+      cursor: pointer; user-select: none;
+    }
+    .t-node.booked {
+      background: rgba(225, 29, 72, .88); border-color: #fda4af;
+      box-shadow: 0 0 18px rgba(244, 63, 94, .95);
+    }
+    .t-node.partial { background: rgba(217, 119, 6, .88); border-color: #fde68a; }
+
+    /* TABLES & MODAL */
+    .view-box { padding: 16px; display: none; }
+    .view-box.active { display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-size: 12px; color: var(--muted); }
+    .alert-warn {
+      margin-bottom: 12px; padding: 10px 14px; border-radius: 8px;
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 13px; display: none;
     }
   </style>
 </head>
 <body>
 
-  <!-- HEADER -->
-  <header>
-    <div class="hdr-wrap">
-      <div class="hdr-top-row">
-        <div class="brand-section">
-          <div class="brand-logo-frame">
-            <img src="Logo.png" alt="Platinum Hotel & Convention Hall Logo"
-                 onerror="this.onerror=null; this.src='logo.png'; this.addEventListener('error', () => { this.src='favicon.png'; });">
-          </div>
+  <!-- LOGIN VIEW -->
+  <section id="login-screen">
+    <form class="login-card" id="login-form">
+      <div class="login-brand">
+        <div>
+          <span class="login-badge">STAFF ONLY • NYE 2027</span>
+          <h2 style="margin:6px 0 2px;font-size:19px;">Platinum Hotel Balikpapan</h2>
+          <div style="font-size:12px;color:var(--muted);">Rooftop Bar & Lounge — Login Staf</div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="email">Email Staf</label>
+        <div class="input-wrap">
+          <input id="email" type="email" autocomplete="username" placeholder="staff@platinum-bpp.local" required />
+        </div>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+          <button type="button" class="eye-btn" id="toggle-eye" aria-label="Lihat password">Show</button>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary" id="login-submit">Masuk Dashboard</button>
+      <div class="login-err" id="login-err"></div>
+    </form>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <section id="app-screen">
+    <header class="topbar">
+      <div class="brand-left">
+        <div>
           <div class="brand-title">
-            <h1>Platinum Hotel &amp; Convention Hall</h1>
-            <p>
-              <span>ROOFTOP BAR &amp; LOUNGE</span>
-              <span class="event-badge"><i class="fa-solid fa-crown"></i> NYE 2027</span>
-            </p>
+            PLATINUM HOTEL &amp; CONVENTION HALL
+            <span class="pill-gold">ROOFTOP NYE 2027</span>
           </div>
-        </div>
-
-        <div class="metrics-group">
-          <div class="metric-card-lg" onclick="openReportModal()" title="Lower Deck Inventory">
-            <div class="metric-icon-box"><i class="fa-solid fa-couch"></i></div>
-            <div class="txt-wrap">
-              <span>Lounge (L)</span>
-              <strong><span id="statLoungeBooked">0</span><span style="font-size:0.74rem; color:#dbeafe;"> / 25</span></strong>
-            </div>
-          </div>
-
-          <div class="metric-card-lg" onclick="openReportModal()" title="Cockpit Deck Inventory">
-            <div class="metric-icon-box"><i class="fa-solid fa-cloud-moon"></i></div>
-            <div class="txt-wrap">
-              <span>Cockpit (C)</span>
-              <strong><span id="statTerraceBooked">0</span><span style="font-size:0.74rem; color:#dbeafe;"> / 13</span></strong>
-            </div>
-          </div>
-
-          <div class="metric-card-lg" onclick="openFDCListModal()" title="Standing FDC Ticket Guests">
-            <div class="metric-icon-box"><i class="fa-solid fa-ticket"></i></div>
-            <div class="txt-wrap">
-              <span>FDC Guests</span>
-              <strong><span id="statFDCPaxTotal">0</span><span style="font-size:0.74rem; color:#dbeafe;"> Pax</span></strong>
-            </div>
-          </div>
-
-          <div class="metric-card-lg" onclick="openReportModal()" title="Revenue / Deposit Summary">
-            <div class="metric-icon-box"><i class="fa-solid fa-coins"></i></div>
-            <div class="txt-wrap">
-              <span>Total Rev / DP</span>
-              <strong id="statDPTotal">Rp 0</strong>
-            </div>
-          </div>
+          <div class="brand-sub">Rooftop Bar &amp; Lounge • 31 December 2026 • <span id="staff-email">-</span></div>
         </div>
       </div>
-
-      <div class="btn-action-group">
-        <button class="btn-action btn-reg" onclick="openRegistrationModal()">
-          <i class="fa-solid fa-file-pen"></i> + Table Registration
-        </button>
-        <button class="btn-action btn-fdc" onclick="openFDCBookingModal()">
-          <i class="fa-solid fa-ticket"></i> + FDC Ticket
-        </button>
-        <button class="btn-action btn-menu" onclick="openMasterMenuModal()">
-          <i class="fa-solid fa-utensils"></i> Master Menu
-        </button>
-        <button class="btn-action btn-dashboard" onclick="openReportModal()">
-          <i class="fa-solid fa-chart-line"></i> Executive Report
-        </button>
-        <button class="btn-action btn-jpg" onclick="downloadLayoutJPG()">
-          <i class="fa-solid fa-file-image"></i> Export JPG
-        </button>
-        <button class="btn-action btn-csv" onclick="exportReservationsCSV()">
-          <i class="fa-solid fa-file-csv"></i> Export CSV
-        </button>
-        <button class="btn-action btn-reset-pos" onclick="resetHotspotsPosition()" title="Reset Table Marker Positions">
-          <i class="fa-solid fa-arrows-rotate"></i> Reset Layout
-        </button>
+      <div class="top-actions">
+        <span class="chip live" id="sync-status">Supabase Live</span>
+        <button class="chip" id="btn-sync">Sync</button>
+        <span class="chip" id="clock-wita">--:--:-- WITA</span>
+        <button class="chip logout" id="btn-logout">Logout</button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- TOOLBAR & GREETER SEARCH -->
-  <div class="toolbar-bar">
-    <div class="toolbar-card">
-      <div class="legend-tag">
-        <div style="display:flex; align-items:center; gap:6px;">
-          <span class="dot-node avail"></span>
-          <span id="legendAvailText">Available Lounge: 25 | Cockpit: 13</span>
+    <main class="container">
+      <div class="alert-warn" id="rls-banner"></div>
+
+      <!-- 4 KPI CARDS (Gaya King & Queen) -->
+      <section class="kpi-grid">
+        <div class="kpi blue">
+          <div class="kpi-label">Total Rev / DP</div>
+          <div class="kpi-val" id="kpi-rev">Rp 0</div>
+          <div class="kpi-sub" id="kpi-rev-sub">Bookings + FDC DP</div>
         </div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <span class="dot-node booked"></span>
-          <span id="legendBookedText">0 Booked</span>
+        <div class="kpi green">
+          <div class="kpi-label">Confirmed Attendance</div>
+          <div class="kpi-val" id="kpi-pax">0 Pax</div>
+          <div class="kpi-sub" id="kpi-pax-sub">Table + FDC Guests</div>
         </div>
-        <span class="sync-pill"><i class="fa-solid fa-circle"></i> Synced + Supabase Cloud</span>
-      </div>
-
-      <div class="zoom-group">
-        <label class="btn-tool-icon" title="Load Floor Plan Image from Device">
-          <i class="fa-solid fa-image"></i>
-          <input type="file" id="localImgPicker" accept="image/*" style="display: none;" onchange="loadLocalImage(event)">
-        </label>
-        <button class="btn-tool-icon" onclick="zoomMap(0.1)" title="Zoom In"><i class="fa-solid fa-plus"></i></button>
-        <button class="btn-tool-icon" onclick="zoomMap(-0.1)" title="Zoom Out"><i class="fa-solid fa-minus"></i></button>
-        <button class="btn-tool-icon" onclick="resetZoom()" title="Reset Zoom"><i class="fa-solid fa-expand"></i></button>
-      </div>
-    </div>
-
-    <div class="greeter-search-card">
-      <div class="greeter-search-row">
-        <span class="greeter-badge"><i class="fa-solid fa-concierge-bell"></i> GREETER / CASHIER SEARCH</span>
-        <div class="greeter-input-wrap">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text"
-                 id="greeterSearchInput"
-                 class="greeter-search-input"
-                 placeholder="Search by guest name or table number (e.g., L1, C4, Lower Deck, Cockpit)..."
-                 oninput="handleGreeterSearch()"
-                 onfocus="handleGreeterSearch()">
-          <button type="button" id="btnClearGreeterSearch" class="btn-clear-search" onclick="clearGreeterSearch()" title="Clear Search">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
+        <div class="kpi amber">
+          <div class="kpi-label">Lounge (L) Booked</div>
+          <div class="kpi-val" id="kpi-lounge">0 / 25</div>
+          <div class="kpi-sub">Active Lounge Tables</div>
         </div>
-      </div>
-      <div id="greeterSearchResults" class="search-results-dropdown"></div>
-    </div>
-  </div>
-
-  <!-- VIEWPORT -->
-  <main class="viewport-area" id="mapTouchArea">
-    <div class="map-frame" id="mapFrame">
-      <div class="map-img-wrapper">
-        <img id="mainDenahImg"
-             src="denah.jpg"
-             alt="Rooftop Bar & Lounge - NYE 2027"
-             class="render-3d-img"
-             crossorigin="anonymous"
-             onerror="handleImgFallback(this)">
-
-        <div class="hotspots-layer" id="hotspotsLayer"></div>
-      </div>
-
-      <div class="map-disclaimer-bar">
-        "The images shown are for illustration purposes only."
-      </div>
-    </div>
-  </main>
-
-  <!-- MODAL TABLE RESERVATION / EDIT -->
-  <div id="bookingModal" class="modal-backdrop">
-    <div class="modal-container">
-      <div class="modal-header">
-        <h3><i class="fa-solid fa-chair"></i> Table Reservation <span id="modalTitle">#L1</span></h3>
-        <button class="btn-x" onclick="closeBookingModal()"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-
-      <div class="modal-body">
-        <div class="form-row">
-          <label><i class="fa-solid fa-user"></i> Guest Name *</label>
-          <input type="text" id="guestName" class="inp-field" placeholder="e.g., Mr. Hendra Wijaya">
+        <div class="kpi red">
+          <div class="kpi-label">Cockpit (C) Booked</div>
+          <div class="kpi-val" id="kpi-cockpit">0 / 13</div>
+          <div class="kpi-sub">Active Cockpit Tables</div>
         </div>
+      </section>
 
-        <div class="form-grid-2">
-          <div class="form-row">
-            <label><i class="fa-brands fa-whatsapp"></i> WhatsApp / Phone *</label>
-            <input type="tel" id="guestPhone" class="inp-field" placeholder="0812-xxxx-xxxx">
-          </div>
-          <div class="form-row">
-            <label><i class="fa-solid fa-envelope"></i> Guest Email (Confirmation Letter)</label>
-            <input type="email" id="guestEmail" class="inp-field" placeholder="guest@example.com">
-          </div>
+      <!-- NAV TABS & SEARCH -->
+      <section class="toolbar">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="floor">Rooftop Floor Map</button>
+          <button class="tab-btn" data-tab="manifest">Guest Manifest (<span id="cnt-manifest">0</span>)</button>
+          <button class="tab-btn" data-tab="fdc">FDC Tickets (<span id="cnt-fdc">0</span>)</button>
+          <button class="tab-btn menu-btn" data-tab="menu">Master Menu (<span id="cnt-menu">0</span>)</button>
         </div>
+        <input class="search-input" id="search-box" type="search" placeholder="Cari tamu / meja (C13, L25)..." />
+      </section>
 
-        <div class="form-row">
-          <label><i class="fa-solid fa-users"></i> Number of Guests (Pax)</label>
-          <input type="number" id="guestPax" class="inp-field" value="4" min="1">
-        </div>
-
-        <div style="background: #f4f9fe; border: 1px solid var(--border-blue); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px;">
-          <label style="font-size: 0.78rem; font-weight: 800; color: var(--navy-dark); display: flex; align-items: center; gap: 6px;">
-            <i class="fa-solid fa-utensils"></i> Rooftop Menu &amp; Promotional Packages
-          </label>
-
-          <div style="display: flex; gap: 8px;">
-            <select id="selectMasterMenuDropdown" class="inp-field" style="flex: 1;">
-              <option value="">-- Select Rooftop Menu / Package --</option>
-            </select>
-            <button type="button" class="btn-modal-save" style="padding: 0 14px;" onclick="addCartItemFromDropdown()">
-              <i class="fa-solid fa-plus"></i> Add
-            </button>
-          </div>
-
-          <div class="form-grid-2">
-            <input type="text" id="customMenuName" class="inp-field" placeholder="Custom Menu Item">
-            <div style="display: flex; gap: 6px;">
-              <input type="text" id="customMenuPrice" class="inp-field" placeholder="Price (150000)" onkeyup="formatCurrencyInput(this)">
-              <button type="button" class="btn-modal-pdf" style="padding: 0 12px;" onclick="addCustomCartItem()">
-                <i class="fa-solid fa-plus"></i>
-              </button>
-            </div>
-          </div>
-
-          <div id="bookingCartItemsContainer" style="display: flex; flex-direction: column; gap: 6px; max-height: 170px; overflow-y: auto;">
-            <div style="font-size: 0.75rem; color: var(--text-muted); text-align: center; padding: 6px;">No menu items selected yet.</div>
-          </div>
-
-          <div style="background: #ffffff; border: 1px solid #10b981; border-radius: 8px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-size: 0.78rem; font-weight: 700; color: #047857;">Estimated Menu Total:</span>
-            <strong id="bookingCartTotalDisplay" style="font-size: 0.98rem; color: #047857;">Rp 0</strong>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <label><i class="fa-solid fa-money-bill-wave" style="color: #059669;"></i> Deposit / Down Payment (DP) *</label>
-          <div class="money-input-box">
-            <span>Rp</span>
-            <input type="text" id="guestDP" class="inp-field" placeholder="e.g., 500.000" onkeyup="formatCurrencyInput(this); updateBalanceDisplay();">
-          </div>
-        </div>
-
-        <div style="background: #f8fafc; border: 1.5px dashed var(--navy-primary); border-radius: 10px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+      <!-- MAIN PANEL -->
+      <section class="panel">
+        <div class="panel-head">
           <div>
-            <div style="font-size: 0.72rem; font-weight: 800; color: var(--navy-dark); text-transform: uppercase;">
-              <i class="fa-solid fa-scale-balanced"></i> Balance (Remaining / Change)
-            </div>
-            <div style="font-size: 0.66rem; color: var(--text-muted);">Menu Total minus Deposit (DP)</div>
+            <div style="font-weight:700;font-size:14px;">Interactive Rooftop Seating Layout (rt_table_bookings)</div>
+            <div style="font-size:12px;opacity:.85;">Klik meja untuk cek detail tamu, DP, balance, dan arrival time</div>
           </div>
-          <strong id="bookingBalanceDisplay" style="font-size: 0.95rem; text-align: right;">SETTLED (Rp 0)</strong>
-        </div>
-
-        <div class="form-grid-2">
-          <div class="form-row">
-            <label><i class="fa-solid fa-clock"></i> Arrival Time</label>
-            <select id="guestTime" class="inp-field">
-              <option value="19:30 WITA">19:30 WITA</option>
-              <option value="20:00 WITA">20:00 WITA</option>
-              <option value="21:00 WITA" selected>21:00 WITA</option>
-              <option value="22:00 WITA">22:00 WITA</option>
-            </select>
-          </div>
-          <div class="form-row">
-            <label><i class="fa-solid fa-user-tie"></i> Created By (Staff) *</label>
-            <input type="text" id="guestCreatedBy" class="inp-field" placeholder="Enter staff name...">
+          <div class="panel-head-actions">
+            <button class="btn-sm" id="btn-lock">Precision Locked Layout</button>
+            <button class="btn-sm gold" id="btn-reg">+ Register New Guest</button>
           </div>
         </div>
 
-        <div class="form-row">
-          <label><i class="fa-solid fa-calendar-check"></i> Entry Timestamp (Real-Time)</label>
-          <input type="text" id="guestInputTimestamp" class="inp-field" readonly style="font-weight: 700; background: #f1f5f9;">
-        </div>
-
-        <div class="form-row">
-          <label><i class="fa-solid fa-note-sticky"></i> Special Notes / Requests</label>
-          <input type="text" id="guestNotes" class="inp-field" placeholder="e.g., Ice bucket, fruit platter, celebration notes...">
-        </div>
-
-        <div class="auto-pdf-box">
-          <label class="auto-pdf-toggle">
-            <input type="checkbox" id="autoPdfBooking" checked>
-            <span>Auto-Email Confirmation Letter &amp; Open PDF on Save</span>
-          </label>
-          <span style="font-size: 0.68rem;">From: fbmbpn@platinumhotelindonesia.com</span>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <button id="btnRemoveBooking" class="btn-modal-del" onclick="deleteBooking()" style="display: none;">
-          <i class="fa-solid fa-trash"></i> Delete
-        </button>
-        <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto;">
-          <button type="button" class="btn-modal-pdf" onclick="generateGuestBookingPDF('booking')">
-            <i class="fa-solid fa-file-pdf"></i> PDF Letter
-          </button>
-          <button type="button" class="btn-modal-email" onclick="sendConfirmationEmailAction('booking')">
-            <i class="fa-solid fa-envelope"></i> Send Email
-          </button>
-          <button type="button" class="btn-modal-wa" onclick="sendConfirmationWhatsApp('booking')">
-            <i class="fa-brands fa-whatsapp"></i> WhatsApp
-          </button>
-          <button class="btn-modal-save" onclick="saveBooking()">
-            <i class="fa-solid fa-check-double"></i> Save &amp; Send
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL EDIT CART ITEM -->
-  <div id="editCartItemModal" class="modal-backdrop" style="z-index: 150;">
-    <div class="modal-container" style="max-width: 410px;">
-      <div class="modal-header">
-        <h3><i class="fa-solid fa-pen-to-square"></i> Edit Order Item</h3>
-        <button class="btn-x" onclick="closeEditCartItemModal()"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="modal-body">
-        <div class="form-row">
-          <label>Menu Item Name</label>
-          <input type="text" id="editItemName" class="inp-field">
-        </div>
-        <div class="form-row">
-          <label>Unit Price (IDR)</label>
-          <div class="money-input-box">
-            <span>Rp</span>
-            <input type="text" id="editItemPrice" class="inp-field" onkeyup="formatCurrencyInput(this)">
+        <div class="subbar">
+          <div class="legend">
+            <span><i class="dot" style="background:#0f172a;border:1px solid #94a3b8"></i>Available</span>
+            <span><i class="dot" style="background:#d97706"></i>Partial / DP 0</span>
+            <span><i class="dot" style="background:#e11d48"></i>Booked / Full</span>
           </div>
-        </div>
-        <div class="form-row">
-          <label>Quantity (Qty)</label>
-          <input type="number" id="editItemQty" class="inp-field" min="1">
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-modal-secondary" onclick="closeEditCartItemModal()">Cancel</button>
-        <button class="btn-modal-save" onclick="saveEditedCartItem()">
-          <i class="fa-solid fa-check"></i> Save Changes
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL NEW TABLE REGISTRATION -->
-  <div id="registrationModal" class="modal-backdrop">
-    <div class="modal-container">
-      <div class="modal-header">
-        <h3><i class="fa-solid fa-file-pen"></i> Table Registration — Rooftop NYE 2027</h3>
-        <button class="btn-x" onclick="closeRegistrationModal()"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-
-      <div class="modal-body">
-        <div class="form-row">
-          <label><i class="fa-solid fa-chair"></i> Select Available Table *</label>
-          <select id="regTableIdSelect" class="inp-field">
-            <option value="">-- Select Available Table --</option>
-          </select>
+          <div id="selected-info" style="font-weight:600;color:var(--navy);">Pilih meja (misal C13 atau L25)</div>
         </div>
 
-        <div class="form-row">
-          <label><i class="fa-solid fa-user"></i> Guest Name *</label>
-          <input type="text" id="regGuestName" class="inp-field" placeholder="e.g., Mrs. Clarissa Putri">
-        </div>
-
-        <div class="form-grid-2">
-          <div class="form-row">
-            <label><i class="fa-brands fa-whatsapp"></i> WhatsApp / Phone *</label>
-            <input type="tel" id="regGuestPhone" class="inp-field" placeholder="0812-xxxx-xxxx">
-          </div>
-          <div class="form-row">
-            <label><i class="fa-solid fa-envelope"></i> Guest Email (Confirmation Letter)</label>
-            <input type="email" id="regGuestEmail" class="inp-field" placeholder="guest@example.com">
+        <!-- TAB 1: FLOOR MAP -->
+        <div class="view-box active" id="view-floor">
+          <div class="floor-wrap">
+            <!-- Ganti src di bawah dengan gambar denah rooftop Anda jika di-host terpisah -->
+            <img id="floor-img" src="rooftop-nye-2027.jpg" alt="Rooftop NYE 2027 Floor Plan" onerror="this.style.minHeight='420px';this.style.background='#1e293b';" />
+            <div class="table-overlay" id="table-overlay"></div>
           </div>
         </div>
 
-        <div class="form-row">
-          <label><i class="fa-solid fa-users"></i> Number of Guests (Pax)</label>
-          <input type="number" id="regGuestPax" class="inp-field" value="4" min="1">
+        <!-- TAB 2: MANIFEST -->
+        <div class="view-box" id="view-manifest">
+          <table>
+            <thead>
+              <tr><th>Table</th><th>Guest</th><th>Phone</th><th>Category</th><th>Pax</th><th>DP</th><th>Balance</th><th>Arrival</th></tr>
+            </thead>
+            <tbody id="manifest-tbody"></tbody>
+          </table>
         </div>
 
-        <div style="background: #f4f9fe; border: 1px solid var(--border-blue); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px;">
-          <label style="font-size: 0.78rem; font-weight: 800; color: var(--navy-dark); display: flex; align-items: center; gap: 6px;">
-            <i class="fa-solid fa-utensils"></i> Rooftop Menu &amp; Promotional Packages
-          </label>
-
-          <div style="display: flex; gap: 8px;">
-            <select id="selectRegMasterMenuDropdown" class="inp-field" style="flex: 1;">
-              <option value="">-- Select Rooftop Menu / Package --</option>
-            </select>
-            <button type="button" class="btn-modal-save" style="padding: 0 14px;" onclick="addRegCartItemFromDropdown()">
-              <i class="fa-solid fa-plus"></i> Add
-            </button>
-          </div>
-
-          <div class="form-grid-2">
-            <input type="text" id="regCustomMenuName" class="inp-field" placeholder="Custom Menu Item">
-            <div style="display: flex; gap: 6px;">
-              <input type="text" id="regCustomMenuPrice" class="inp-field" placeholder="Price (150000)" onkeyup="formatCurrencyInput(this)">
-              <button type="button" class="btn-modal-pdf" style="padding: 0 12px;" onclick="addRegCustomCartItem()">
-                <i class="fa-solid fa-plus"></i>
-              </button>
-            </div>
-          </div>
-
-          <div id="regBookingCartItemsContainer" style="display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow-y: auto;">
-            <div style="font-size: 0.75rem; color: var(--text-muted); text-align: center; padding: 6px;">No menu items selected yet.</div>
-          </div>
-
-          <div style="background: #ffffff; border: 1px solid #10b981; border-radius: 8px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-size: 0.78rem; font-weight: 700; color: #047857;">Estimated Menu Total:</span>
-            <strong id="regBookingCartTotalDisplay" style="font-size: 0.98rem; color: #047857;">Rp 0</strong>
-          </div>
+        <!-- TAB 3: FDC -->
+        <div class="view-box" id="view-fdc">
+          <table>
+            <thead><tr><th>Ticket / Ref</th><th>Guest</th><th>Pax</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody id="fdc-tbody"></tbody>
+          </table>
         </div>
 
-        <div class="form-row">
-          <label><i class="fa-solid fa-money-bill-wave" style="color: #059669;"></i> Deposit / Down Payment (DP) *</label>
-          <div class="money-input-box">
-            <span>Rp</span>
-            <input type="text" id="regGuestDP" class="inp-field" placeholder="e.g., 500.000" onkeyup="formatCurrencyInput(this); updateRegBalanceDisplay();">
-          </div>
+        <!-- TAB 4: MENU -->
+        <div class="view-box" id="view-menu">
+          <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th></tr></thead>
+            <tbody id="menu-tbody"></tbody>
+          </table>
         </div>
-
-        <div style="background: #f8fafc; border: 1.5px dashed var(--navy-primary); border-radius: 10px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-          <div>
-            <div style="font-size: 0.72rem; font-weight: 800; color: var(--navy-dark); text-transform: uppercase;">
-              <i class="fa-solid fa-scale-balanced"></i> Balance (Remaining / Change)
-            </div>
-            <div style="font-size: 0.66rem; color: var(--text-muted);">Menu Total minus Deposit (DP)</div>
-          </div>
-          <strong id="regBookingBalanceDisplay" style="font-size: 0.95rem; text-align: right;">SETTLED (Rp 0)</strong>
-        </div>
-
-        <div class="form-grid-2">
-          <div class="form-row">
-            <label><i class="fa-solid fa-clock"></i> Arrival Time</label>
-            <select id="regGuestTime" class="inp-field">
-              <option value="19:30 WITA">19:30 WITA</option>
-              <option value="20:00 WITA">20:00 WITA</option>
-              <option value="21:00 WITA" selected>21:00 WITA</option>
-              <option value="22:00 WITA">22:00 WITA</option>
-            </select>
-          </div>
-          <div class="form-row">
-            <label><i class="fa-solid fa-user-tie"></i> Created By (Staff) *</label>
-            <input type="text" id="regGuestCreatedBy" class="inp-field" placeholder="Enter staff name...">
-          </div>
-        </div>
-
-        <div class="form-row">
-          <label><i class="fa-solid fa-note-sticky"></i> Special Notes / Requests</label>
-          <input type="text" id="regGuestNotes" class="inp-field" placeholder="e.g., Sofa overlooking the city, celebration notes...">
-        </div>
-
-        <div class="auto-pdf-box">
-          <label class="auto-pdf-toggle">
-            <input type="checkbox" id="autoPdfRegistration" checked>
-            <span>Auto-Email Confirmation Letter &amp; Open PDF after Registration</span>
-          </label>
-          <span style="font-size: 0.68rem;">From: fbmbpn@platinumhotelindonesia.com</span>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <button class="btn-modal-secondary" onclick="closeRegistrationModal()">Cancel</button>
-        <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto;">
-          <button type="button" class="btn-modal-pdf" onclick="generateGuestBookingPDF('reg')">
-            <i class="fa-solid fa-file-pdf"></i> PDF Letter
-          </button>
-          <button type="button" class="btn-modal-email" onclick="sendConfirmationEmailAction('reg')">
-            <i class="fa-solid fa-envelope"></i> Send Email
-          </button>
-          <button type="button" class="btn-modal-wa" onclick="sendConfirmationWhatsApp('reg')">
-            <i class="fa-brands fa-whatsapp"></i> WhatsApp
-          </button>
-          <button class="btn-modal-save" onclick="saveRegistrationBooking()">
-            <i class="fa-solid fa-paper-plane"></i> Save &amp; Send
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL MASTER MENU (rt_master_menu) -->
-  <div id="masterMenuModal" class="modal-backdrop">
-    <div class="modal-container">
-      <div class="modal-header">
-        <h3><i class="fa-solid fa-utensils"></i> Master Menu &amp; Rooftop Offerings</h3>
-        <button class="btn-x" onclick="closeMasterMenuModal()"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-
-      <div class="modal-body">
-        <div style="background: #f4f9fe; border: 1px solid var(--border-blue); padding: 10px 12px; border-radius: 8px; font-size: 0.78rem; color: var(--navy-dark); font-weight: 600;">
-          <i class="fa-solid fa-cloud"></i> All menu items are saved permanently in Supabase Cloud (table <strong>rt_master_menu</strong>).
-        </div>
-
-        <input type="hidden" id="editMasterMenuId" value="">
-        <div class="form-row">
-          <label><i class="fa-solid fa-tag"></i> Menu / Package Name *</label>
-          <input type="text" id="menuItemName" class="inp-field" placeholder="e.g., Royal Sky Countdown Package">
-        </div>
-
-        <div class="form-grid-2">
-          <div class="form-row">
-            <label><i class="fa-solid fa-folder"></i> Category</label>
-            <select id="menuItemCategory" class="inp-field">
-              <option value="Package Promo">Package Promo</option>
-              <option value="Beverage / Cocktail">Beverage / Cocktail</option>
-              <option value="Wine & Spirits">Wine &amp; Spirits</option>
-              <option value="Food & Platter">Food &amp; Platter</option>
-            </select>
-          </div>
-          <div class="form-row">
-            <label><i class="fa-solid fa-money-bill"></i> Price (IDR) *</label>
-            <div class="money-input-box">
-              <span>Rp</span>
-              <input type="text" id="menuItemPrice" class="inp-field" placeholder="150.000" onkeyup="formatCurrencyInput(this)">
-            </div>
-          </div>
-        </div>
-
-        <button id="btnSaveMasterMenu" class="btn-modal-save" style="width:100%; justify-content:center; margin-top:2px;" onclick="saveMasterMenuItem()">
-          <i class="fa-solid fa-plus"></i> Save to Cloud Master Menu
-        </button>
-
-        <hr style="border: 0; border-top: 1px solid var(--border-subtle); margin: 6px 0;">
-
-        <div style="font-size:0.8rem; font-weight:700; color:var(--navy-dark);">Active Master Menu Items:</div>
-        <div id="masterMenuListContent" style="max-height: 190px; overflow-y: auto;"></div>
-      </div>
-
-      <div class="modal-footer">
-        <button class="btn-modal-secondary" onclick="closeMasterMenuModal()">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL FDC INPUT -->
-  <div id="fdcModal" class="modal-backdrop">
-    <div class="modal-container">
-      <div class="modal-header">
-        <h3><i class="fa-solid fa-ticket"></i> FDC Ticket Entry (Standing Party)</h3>
-        <button class="btn-x" onclick="closeFDCModal()"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-
-      <div class="modal-body">
-        <div style="background: var(--emerald-soft); border: 1px solid #a7f3d0; padding: 10px 12px; border-radius: 8px; font-size: 0.78rem; color: #065f46; font-weight: 600;">
-          <i class="fa-solid fa-circle-info"></i> Standing First Drink Charge (FDC) Ticket: <strong>Rp 125.000 / Pax</strong> (includes 1x First Drink Voucher).
-        </div>
-
-        <div class="form-row">
-          <label><i class="fa-solid fa-user"></i> Guest Name *</label>
-          <input type="text" id="fdcName" class="inp-field" placeholder="FDC guest name">
-        </div>
-
-        <div class="form-grid-2">
-          <div class="form-row">
-            <label><i class="fa-brands fa-whatsapp"></i> WhatsApp / Phone *</label>
-            <input type="tel" id="fdcPhone" class="inp-field" placeholder="0812-xxxx-xxxx">
-          </div>
-          <div class="form-row">
-            <label><i class="fa-solid fa-users"></i> Ticket Quantity (Pax) *</label>
-            <input type="number" id="fdcPax" class="inp-field" value="1" min="1" oninput="calculateFDCAmount()">
-          </div>
-        </div>
-
-        <div class="form-grid-2">
-          <div class="form-row">
-            <label><i class="fa-solid fa-money-bill-wave" style="color: #059669;"></i> Total FDC (@ Rp 125k) *</label>
-            <div class="money-input-box">
-              <span>Rp</span>
-              <input type="text" id="fdcAmount" class="inp-field" placeholder="125.000" onkeyup="formatCurrencyInput(this)">
-            </div>
-          </div>
-          <div class="form-row">
-            <label><i class="fa-solid fa-user-tie"></i> Created By (Staff) *</label>
-            <input type="text" id="fdcCreatedBy" class="inp-field" placeholder="Enter staff name...">
-          </div>
-        </div>
-
-        <div class="form-row">
-          <label><i class="fa-solid fa-note-sticky"></i> Remarks / Sales PIC</label>
-          <input type="text" id="fdcNotes" class="inp-field" placeholder="e.g., Front Office / Bar Cashier">
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <button class="btn-modal-secondary" onclick="closeFDCModal()">Cancel</button>
-        <button class="btn-modal-save" onclick="saveFDCBooking()">
-          <i class="fa-solid fa-check"></i> Save FDC Ticket
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL EXECUTIVE DASHBOARD -->
-  <div id="reportModal" class="modal-backdrop">
-    <div class="modal-container">
-      <div class="modal-header">
-        <h3><i class="fa-solid fa-chart-line"></i> Rooftop Executive Dashboard</h3>
-        <button class="btn-x" onclick="closeReportModal()"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-
-      <div class="modal-body">
-        <div class="dash-grid">
-          <div class="dash-card hero-card">
-            <div class="card-lbl"><i class="fa-solid fa-coins" style="color: var(--navy-primary);"></i> Total Gross Revenue (Tables + FDC)</div>
-            <div class="card-val" id="repTotalGross">Rp 0</div>
-            <div class="card-sub">Cumulative revenue across Lower Deck, Cockpit Deck &amp; standing FDC tickets</div>
-          </div>
-
-          <div class="dash-card">
-            <div class="card-lbl"><i class="fa-solid fa-couch" style="color: var(--gold-accent);"></i> Lower Deck (L)</div>
-            <div><span id="repLoungeBooked" style="color: var(--navy-dark); font-size: 1.25rem; font-weight: 800;">0</span> <span style="font-size:0.75rem; color:var(--text-muted);">/ 25 Units</span></div>
-            <div class="occupancy-bar-wrap">
-              <div id="repLoungeBar" class="occupancy-bar" style="background: var(--gold-accent);"></div>
-            </div>
-            <div class="card-sub">
-              Remaining: <strong id="repLoungeLeft" style="color:var(--navy-primary);">25</strong> | Rev: <span id="repLoungeRev" style="color:#059669; font-weight:700;">Rp 0</span>
-            </div>
-          </div>
-
-          <div class="dash-card">
-            <div class="card-lbl"><i class="fa-solid fa-cloud-moon" style="color: var(--navy-primary);"></i> Cockpit Deck (C)</div>
-            <div><span id="repTerraceBooked" style="color: var(--navy-dark); font-size: 1.25rem; font-weight: 800;">0</span> <span style="font-size:0.75rem; color:var(--text-muted);">/ 13 Units</span></div>
-            <div class="occupancy-bar-wrap">
-              <div id="repTerraceBar" class="occupancy-bar" style="background: var(--navy-primary);"></div>
-            </div>
-            <div class="card-sub">
-              Remaining: <strong id="repTerraceLeft" style="color:var(--navy-primary);">13</strong> | Rev: <span id="repTerraceRev" style="color:#059669; font-weight:700;">Rp 0</span>
-            </div>
-          </div>
-
-          <div class="dash-card">
-            <div class="card-lbl"><i class="fa-solid fa-receipt" style="color: #059669;"></i> Total Table Revenue</div>
-            <div class="card-val" id="repTableGrossRev" style="font-size: 1.05rem; color: #059669;">Rp 0</div>
-            <div class="card-sub" id="repTablePaxDetail">0 Pax across 0 occupied tables</div>
-          </div>
-
-          <div class="dash-card">
-            <div class="card-lbl"><i class="fa-solid fa-ticket" style="color: var(--teal-badge);"></i> FDC Standing Ticket</div>
-            <div class="card-val" id="repFDCPax" style="font-size: 1.05rem; color: var(--teal-badge);">0 Pax</div>
-            <div class="card-sub" id="repFDCTotalRev">Rp 0 Total FDC Revenue</div>
-          </div>
-
-          <div class="dash-card wide-card">
-            <div class="card-lbl"><i class="fa-solid fa-users" style="color: var(--navy-dark);"></i> Total Estimated Attendees (Crowd)</div>
-            <div class="card-val" id="repTotalPax" style="font-size: 1.1rem;">0 Total Guests</div>
-            <div class="card-sub" id="repCrowdBreakdown">0 Seating (Lower Deck + Cockpit) + 0 Standing FDC</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <button class="btn-modal-secondary" onclick="closeReportModal()">Close</button>
-        <button class="btn-modal-save" onclick="exportReservationsCSV()">
-          <i class="fa-solid fa-download"></i> Download CSV
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL FDC GUEST LIST -->
-  <div id="fdcListModal" class="modal-backdrop">
-    <div class="modal-container">
-      <div class="modal-header">
-        <h3><i class="fa-solid fa-list-check"></i> FDC Standing Ticket List</h3>
-        <button class="btn-x" onclick="closeFDCListModal()"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-
-      <div class="modal-body" style="max-height: 60vh; overflow-y: auto;">
-        <div id="fdcListContent"></div>
-      </div>
-
-      <div class="modal-footer">
-        <button class="btn-modal-secondary" onclick="closeFDCListModal()">Close</button>
-        <button class="btn-modal-save" onclick="closeFDCListModal(); openFDCBookingModal();">
-          + Add FDC Ticket
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- LOADER SPINNER -->
-  <div id="loaderOverlay" class="loader-overlay">
-    <div class="spinner"></div>
-    <div style="color: #ffffff; font-weight: 700; font-size: 0.95rem;">Preparing Floor Plan / Document...</div>
-    <div style="color: #dbeafe; font-size: 0.78rem;">Please wait a moment</div>
-  </div>
+      </section>
+    </main>
+  </section>
 
   <script>
-    const SUPABASE_URL = 'https://hupvhnvztvzqbdhuukpt.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh1cHZobnZ6dHZ6cWJkaHV1a3B0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAyNDY4NTIsImV4cCI6MjEwNTgyMjg1Mn0.E-XiAzngGIe_KAe2Znk201Jy55zwLUMOwL4cHhxQCPQ';
-    const ROOFTOP_EMAIL_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbw_1umMNQyzFDoWhayMYVgTvmYmNPtEM-gg_dCEMVrhtZjhAVfzSWAVgpS3m_suECoF/exec';
+    // 1. KONFIGURASI SUPABASE (ganti dengan milik proyek NYE 2027 Anda)
+    const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    const FDC_DEFAULT_PRICE = 125000;
-
-    const TERRACE_IDS = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'C13'];
-    const LOUNGE_IDS = [
-      'L1', 'L2', 'L3', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13',
-      'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'L21', 'L22', 'L23', 'L24',
-      'L25', 'L26', 'L27', 'L28', 'L29'
-    ];
-    const ALL_TABLE_IDS = [...TERRACE_IDS, ...LOUNGE_IDS];
-
-    const DEFAULT_TABLE_CONFIGS = {
-      'C1': { top: 56.5, left: 9.5, w: 4.5, h: 5.0, type: 'Cockpit Sofa', pax: 3, cat: 'terrace' },
-      'C2': { top: 56.5, left: 15.5, w: 4.5, h: 5.0, type: 'Cockpit Sofa', pax: 3, cat: 'terrace' },
-      'C3': { top: 56.5, left: 21.5, w: 4.5, h: 5.0, type: 'Cockpit Sofa', pax: 3, cat: 'terrace' },
-      'C4': { top: 71.5, left: 6.5, w: 4.5, h: 5.0, type: 'Cockpit Table', pax: 4, cat: 'terrace' },
-      'C5': { top: 71.5, left: 12.5, w: 4.5, h: 5.0, type: 'Cockpit Table', pax: 4, cat: 'terrace' },
-      'C6': { top: 71.5, left: 18.5, w: 4.5, h: 5.0, type: 'Cockpit Table', pax: 4, cat: 'terrace' },
-      'C7': { top: 71.5, left: 24.5, w: 4.5, h: 5.0, type: 'Cockpit Table', pax: 4, cat: 'terrace' },
-      'C8': { top: 71.5, left: 30.5, w: 4.5, h: 5.0, type: 'Cockpit Table', pax: 4, cat: 'terrace' },
-      'C9': { top: 83.5, left: 6.5, w: 4.5, h: 5.0, type: 'Cockpit Table', pax: 4, cat: 'terrace' },
-      'C10': { top: 83.5, left: 12.5, w: 4.5, h: 5.0, type: 'Cockpit Table', pax: 4, cat: 'terrace' },
-      'C11': { top: 83.5, left: 18.5, w: 4.5, h: 5.0, type: 'Cockpit Table', pax: 4, cat: 'terrace' },
-      'C12': { top: 83.5, left: 24.5, w: 4.5, h: 5.0, type: 'Cockpit Table', pax: 4, cat: 'terrace' },
-      'C13': { top: 83.5, left: 30.5, w: 4.5, h: 5.0, type: 'Cockpit Table', pax: 4, cat: 'terrace' },
-
-      'L5': { top: 14.5, left: 49.5, w: 4.5, h: 5.0, type: 'Lower Deck', pax: 4, cat: 'lounge' },
-      'L6': { top: 14.5, left: 56.5, w: 4.5, h: 5.0, type: 'Lower Deck', pax: 4, cat: 'lounge' },
-      'L7': { top: 14.5, left: 63.5, w: 4.5, h: 5.0, type: 'Lower Deck', pax: 4, cat: 'lounge' },
-      'L1': { top: 29.5, left: 47.0, w: 6.0, h: 6.0, type: 'VIP Dining', pax: 8, cat: 'lounge' },
-      'L2': { top: 29.5, left: 58.5, w: 6.0, h: 6.0, type: 'VIP Dining', pax: 8, cat: 'lounge' },
-      'L3': { top: 29.5, left: 69.5, w: 6.0, h: 6.0, type: 'VIP Dining', pax: 8, cat: 'lounge' },
-
-      'L10': { top: 45.0, left: 42.5, w: 4.5, h: 5.0, type: 'Center Table', pax: 4, cat: 'lounge' },
-      'L11': { top: 45.0, left: 49.5, w: 4.5, h: 5.0, type: 'Center Table', pax: 4, cat: 'lounge' },
-      'L12': { top: 45.0, left: 56.5, w: 4.5, h: 5.0, type: 'Center Table', pax: 4, cat: 'lounge' },
-      'L13': { top: 45.0, left: 63.5, w: 4.5, h: 5.0, type: 'Center Table', pax: 4, cat: 'lounge' },
-
-      'L16': { top: 62.0, left: 40.5, w: 4.5, h: 5.0, type: 'Lower Deck', pax: 4, cat: 'lounge' },
-      'L17': { top: 62.0, left: 47.5, w: 4.5, h: 5.0, type: 'Lower Deck', pax: 4, cat: 'lounge' },
-      'L18': { top: 62.0, left: 54.5, w: 4.5, h: 5.0, type: 'Lower Deck', pax: 4, cat: 'lounge' },
-      'L19': { top: 62.0, left: 61.5, w: 4.5, h: 5.0, type: 'Lower Deck', pax: 4, cat: 'lounge' },
-      'L20': { top: 62.0, left: 68.5, w: 4.5, h: 5.0, type: 'Lower Deck', pax: 4, cat: 'lounge' },
-
-      'L21': { top: 82.5, left: 40.5, w: 4.5, h: 5.0, type: 'Frontline', pax: 4, cat: 'lounge' },
-      'L22': { top: 82.5, left: 47.5, w: 4.5, h: 5.0, type: 'Frontline', pax: 4, cat: 'lounge' },
-      'L23': { top: 82.5, left: 54.5, w: 4.5, h: 5.0, type: 'Frontline', pax: 4, cat: 'lounge' },
-      'L24': { top: 82.5, left: 61.5, w: 4.5, h: 5.0, type: 'Frontline', pax: 4, cat: 'lounge' },
-      'L25': { top: 82.5, left: 68.5, w: 4.5, h: 5.0, type: 'Frontline', pax: 4, cat: 'lounge' },
-
-      'L8': { top: 35.0, left: 79.5, w: 4.0, h: 5.0, type: 'Bar Area', pax: 3, cat: 'lounge' },
-      'L9': { top: 43.0, left: 81.5, w: 4.0, h: 5.0, type: 'Bar Area', pax: 3, cat: 'lounge' },
-      'L15': { top: 58.0, left: 76.5, w: 6.0, h: 5.0, type: 'VIP Lounge', pax: 6, cat: 'lounge' },
-      'L26': { top: 82.5, left: 79.5, w: 6.0, h: 5.0, type: 'VIP Lounge', pax: 6, cat: 'lounge' },
-
-      'L27': { top: 44.0, left: 91.0, w: 4.0, h: 4.5, type: 'High Table', pax: 3, cat: 'lounge' },
-      'L28': { top: 53.0, left: 91.5, w: 4.0, h: 4.5, type: 'High Table', pax: 3, cat: 'lounge' },
-      'L29': { top: 62.0, left: 92.0, w: 4.0, h: 4.5, type: 'High Table', pax: 3, cat: 'lounge' }
+    // Fallback posisi meja jika rt_table_positions belum memuat koordinat C13/L25
+    const DEFAULT_POS = {
+      C13: { x: 26.5, y: 74 },
+      L25: { x: 67.5, y: 74 }
     };
 
-    let tableConfigs = {};
-    let bookings = {};
-    let fdcBookings = [];
-    let masterMenu = [];
+    let state = { bookings: [], fdc: [], positions: [], menu: [], locked: true, query: "" };
 
-    let currentCart = [];
-    let regCurrentCart = [];
-    let currentTable = null;
-    let currentCategory = 'lounge';
-    let zoomLevel = 1.0;
+    const fmtRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 
-    let editingTargetCartType = 'booking';
-    let editingItemId = null;
-    let highlightedTableId = null;
+    // Jam WITA
+    setInterval(() => {
+      const now = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Makassar" });
+      const el = document.getElementById("clock-wita");
+      if (el) el.textContent = now + " WITA";
+    }, 1000);
 
-    const possibleImages = ['denah.jpg', 'denah.jpeg', 'Denah.jpg', 'denah.JPG'];
-    let imgAttempt = 0;
-
-    function handleImgFallback(img) {
-      if (imgAttempt < possibleImages.length) {
-        img.src = possibleImages[imgAttempt];
-        imgAttempt++;
-      }
-    }
-
-    function loadLocalImage(e) {
-      const file = e.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(evt) {
-          document.getElementById('mainDenahImg').src = evt.target.result;
-        };
-        reader.readAsDataURL(file);
-      }
-    }
-
-    window.addEventListener('DOMContentLoaded', async () => {
-      await loadTableConfigsFromCloud();
-      renderHotspots();
-      await fetchMasterMenuFromCloud();
-      await fetchAllCloudData();
-      initGestures();
-      subscribeRealtime();
+    // Toggle password visibility
+    document.getElementById("toggle-eye").addEventListener("click", () => {
+      const inp = document.getElementById("password");
+      const btn = document.getElementById("toggle-eye");
+      const isPwd = inp.type === "password";
+      inp.type = isPwd ? "text" : "password";
+      btn.textContent = isPwd ? "Hide" : "Show";
     });
 
-    async function fetchMasterMenuFromCloud() {
-      const { data, error } = await _supabase
-        .from('rt_master_menu')
-        .select('*')
-        .order('id', { ascending: true });
-
-      if (error) {
-        console.error('Error loading rt_master_menu:', error.message);
-        return;
-      }
-
-      masterMenu = (data || []).map(row => ({
-        id: Number(row.id),
-        name: row.name,
-        category: row.category || 'Package Promo',
-        price: Number(row.price)
-      }));
-
-      populateBookingMenuDropdown();
-      populateRegBookingMenuDropdown();
-      if (document.getElementById('masterMenuModal').classList.contains('open')) {
-        renderMasterMenuList();
-      }
-    }
-
-    async function loadTableConfigsFromCloud() {
-      try {
-        const { data, error } = await _supabase.from('rt_table_positions').select('*');
-        if (!error && data && data.length > 0) {
-          data.forEach(row => {
-            const tid = String(row.table_id).trim();
-            tableConfigs[tid] = {
-              id: tid,
-              top: Number(row.top),
-              left: Number(row.left),
-              w: Number(row.w),
-              h: Number(row.h),
-              type: DEFAULT_TABLE_CONFIGS[tid]?.type || 'Table',
-              pax: DEFAULT_TABLE_CONFIGS[tid]?.pax || 4,
-              cat: DEFAULT_TABLE_CONFIGS[tid]?.cat || 'lounge'
-            };
-          });
-        }
-      } catch (err) {
-        console.log('Using default table coordinates.');
-      }
-
-      ALL_TABLE_IDS.forEach(id => {
-        if (!tableConfigs[id] && DEFAULT_TABLE_CONFIGS[id]) {
-          tableConfigs[id] = { id, ...DEFAULT_TABLE_CONFIGS[id] };
-        }
-      });
-    }
-
-    async function saveTableConfigToCloud(id) {
-      const t = tableConfigs[id];
-      if (!t) return;
-      try {
-        await _supabase.from('rt_table_positions').upsert({
-          table_id: String(id),
-          top: t.top,
-          left: t.left,
-          w: t.w,
-          h: t.h
-        }, { onConflict: 'table_id' });
-      } catch (err) {
-        console.error('Error saving table position:', err);
-      }
-    }
-
-    async function resetHotspotsPosition() {
-      if (confirm('Reset all table markers to default 3D coordinates and sync to cloud?')) {
-        try {
-          await _supabase.from('rt_table_positions').delete().neq('table_id', 'XXX');
-        } catch (e) {}
-        tableConfigs = {};
-        ALL_TABLE_IDS.forEach(id => {
-          if (DEFAULT_TABLE_CONFIGS[id]) {
-            tableConfigs[id] = { id, ...DEFAULT_TABLE_CONFIGS[id] };
-            saveTableConfigToCloud(id);
-          }
-        });
-        renderHotspots();
-        refreshMapNodes();
-      }
-    }
-
-    function renderHotspots() {
-      const layer = document.getElementById('hotspotsLayer');
-      let html = '';
-
-      ALL_TABLE_IDS.forEach(id => {
-        const t = tableConfigs[id] || DEFAULT_TABLE_CONFIGS[id];
-        if (!t) return;
-        const isBookedClass = bookings[id] ? 'is-booked' : '';
-        const isHighClass = highlightedTableId === id ? 'is-highlighted' : '';
-        html += `
-          <div id="spot-${id}" class="spot ${isBookedClass} ${isHighClass}"
-               style="top: ${t.top}%; left: ${t.left}%; width: ${t.w}%; height: ${t.h}%;"
-               data-id="${id}"
-               onmousedown="initDrag(event, '${id}')"
-               ontouchstart="initDrag(event, '${id}')"
-               onclick="handleSpotClick(event, '${id}')">
-          </div>
-        `;
-      });
-      layer.innerHTML = html;
-    }
-
-    let draggingId = null;
-    let startX = 0, startY = 0;
-    let origTop = 0, origLeft = 0;
-    let hasDragged = false;
-
-    function initDrag(e, id) {
-      draggingId = id;
-      hasDragged = false;
-      const t = tableConfigs[id] || DEFAULT_TABLE_CONFIGS[id];
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      startX = clientX;
-      startY = clientY;
-      origTop = t.top;
-      origLeft = t.left;
-
-      document.addEventListener('mousemove', onDragging);
-      document.addEventListener('mouseup', stopDragging);
-      document.addEventListener('touchmove', onDragging, { passive: false });
-      document.addEventListener('touchend', stopDragging);
-    }
-
-    function onDragging(e) {
-      if (!draggingId) return;
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      if (Math.abs(clientX - startX) > 4 || Math.abs(clientY - startY) > 4) {
-        hasDragged = true;
-      }
-      if (!hasDragged) return;
-
+    // Auth flow
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const frame = document.getElementById('mapFrame').getBoundingClientRect();
-      const deltaX = ((clientX - startX) / frame.width) * 100;
-      const deltaY = ((clientY - startY) / frame.height) * 100;
-
-      const t = tableConfigs[draggingId] || DEFAULT_TABLE_CONFIGS[draggingId];
-      t.top = Math.max(0, Math.min(95, origTop + deltaY));
-      t.left = Math.max(0, Math.min(95, origLeft + deltaX));
-      tableConfigs[draggingId] = t;
-
-      const el = document.getElementById(`spot-${draggingId}`);
-      if (el) {
-        el.style.top = t.top + '%';
-        el.style.left = t.left + '%';
-      }
-    }
-
-    function stopDragging() {
-      if (draggingId && hasDragged) {
-        saveTableConfigToCloud(draggingId);
-      }
-      draggingId = null;
-      document.removeEventListener('mousemove', onDragging);
-      document.removeEventListener('mouseup', stopDragging);
-      document.removeEventListener('touchmove', onDragging);
-      document.removeEventListener('touchend', stopDragging);
-    }
-
-    function handleSpotClick(e, id) {
-      if (hasDragged) return;
-      const t = tableConfigs[id] || DEFAULT_TABLE_CONFIGS[id];
-      openBooking(id, t.type, t.pax, t.cat);
-    }
-
-    async function fetchAllCloudData() {
-      try {
-        const { data: tableData, error: tErr } = await _supabase.from('rt_table_bookings').select('*');
-        if (!tErr && tableData) {
-          bookings = {};
-          tableData.forEach(row => {
-            const tid = String(row.table_id).trim();
-            let parsedCart = [];
-            try {
-              if (row.cart_items) {
-                parsedCart = typeof row.cart_items === 'string' ? JSON.parse(row.cart_items) : row.cart_items;
-              }
-            } catch (e) { parsedCart = []; }
-
-            bookings[tid] = {
-              name: row.guest_name,
-              phone: row.guest_phone,
-              email: row.guest_email || '',
-              category: row.category,
-              pax: row.pax,
-              dp: Number(row.dp),
-              balance: Number(row.balance || 0),
-              time: row.arrival_time,
-              notes: row.notes,
-              cart_items: parsedCart,
-              created_by: row.created_by || '',
-              timestamp: row.timestamp || '-'
-            };
-          });
-        }
-
-        const { data: fdcData, error: fErr } = await _supabase.from('rt_fdc_bookings').select('*');
-        if (!fErr && fdcData) {
-          fdcBookings = fdcData.map(row => ({
-            id: row.id,
-            name: row.guest_name,
-            phone: row.guest_phone,
-            pax: row.pax,
-            amount: Number(row.amount),
-            notes: row.notes,
-            created_by: row.created_by || ''
-          }));
-        }
-
-        const { data: posData } = await _supabase.from('rt_table_positions').select('*');
-        if (posData && posData.length > 0) {
-          posData.forEach(row => {
-            const tid = String(row.table_id).trim();
-            if (tableConfigs[tid]) {
-              tableConfigs[tid].top = Number(row.top);
-              tableConfigs[tid].left = Number(row.left);
-              const el = document.getElementById(`spot-${tid}`);
-              if (el && draggingId !== tid) {
-                el.style.top = row.top + '%';
-                el.style.left = row.left + '%';
-              }
-            }
-          });
-        }
-
-        refreshMapNodes();
-        updateMetrics();
-        if (document.getElementById('greeterSearchInput').value.trim()) {
-          handleGreeterSearch();
-        }
-      } catch (err) {
-        console.error('Supabase connection failed:', err);
-      }
-    }
-
-    function subscribeRealtime() {
-      _supabase
-        .channel('schema-rt-changes')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'rt_table_bookings' }, () => fetchAllCloudData())
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'rt_fdc_bookings' }, () => fetchAllCloudData())
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'rt_table_positions' }, () => fetchAllCloudData())
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'rt_master_menu' }, () => fetchMasterMenuFromCloud())
-        .subscribe();
-    }
-
-    /* GREETER & CASHIER SEARCH */
-    function getZoneLocationLabel(tableId, cfg) {
-      const zoneName = TERRACE_IDS.includes(tableId) ? 'Cockpit Deck' : 'Lower Deck Lounge';
-      const subType = cfg?.type ? ` · ${cfg.type}` : '';
-      return `${zoneName}${subType}`;
-    }
-
-    function handleGreeterSearch() {
-      const input = document.getElementById('greeterSearchInput');
-      const clearBtn = document.getElementById('btnClearGreeterSearch');
-      const dropdown = document.getElementById('greeterSearchResults');
-      const query = input.value.trim().toLowerCase();
-
-      clearBtn.classList.toggle('visible', query.length > 0);
-
-      if (!query) {
-        dropdown.classList.remove('open');
-        dropdown.innerHTML = '';
-        return;
-      }
-
-      const matches = [];
-      ALL_TABLE_IDS.forEach(tid => {
-        const cfg = tableConfigs[tid] || DEFAULT_TABLE_CONFIGS[tid] || { type: 'Table', pax: 4, cat: 'lounge' };
-        const bk = bookings[tid];
-        const zoneLabel = getZoneLocationLabel(tid, cfg);
-        const guestName = bk?.name || '';
-        const guestPhone = bk?.phone || '';
-
-        const hitTable = tid.toLowerCase().includes(query) || zoneLabel.toLowerCase().includes(query) || cfg.type.toLowerCase().includes(query);
-        const hitGuest = guestName.toLowerCase().includes(query) || guestPhone.toLowerCase().includes(query);
-
-        if (hitTable || hitGuest) {
-          matches.push({
-            tid,
-            cfg,
-            bk,
-            zoneLabel,
-            priority: bk ? 0 : 1
-          });
-        }
-      });
-
-      matches.sort((a, b) => a.priority - b.priority || a.tid.localeCompare(b.tid));
-
-      if (matches.length === 0) {
-        dropdown.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted); padding:8px; text-align:center;">No matching guest or table found for "<strong>${escapeHtml(input.value.trim())}</strong>".</div>`;
-        dropdown.classList.add('open');
-        return;
-      }
-
-      dropdown.innerHTML = matches.slice(0, 12).map(m => {
-        const statusBadge = m.bk
-          ? `<span class="res-pill-booked"><i class="fa-solid fa-user-check"></i> BOOKED · ${escapeHtml(m.bk.pax || m.cfg.pax)} Pax</span>`
-          : `<span class="res-pill-avail"><i class="fa-solid fa-chair"></i> AVAILABLE · ${escapeHtml(String(m.cfg.pax))} Pax</span>`;
-
-        const detailLine = m.bk
-          ? `<strong>${escapeHtml(m.bk.name)}</strong> · ${escapeHtml(m.zoneLabel)} · Arrival: ${escapeHtml(m.bk.time || '21:00 WITA')}`
-          : `<strong>Table #${escapeHtml(m.tid)}</strong> · ${escapeHtml(m.zoneLabel)} (Vacant)`;
-
-        return `
-          <div class="search-result-item" onclick="locateTableFromSearch('${m.tid}')">
-            <div>
-              <div style="font-size:0.82rem; color:var(--text-main);">
-                <strong style="color:var(--navy-dark);">[${escapeHtml(m.tid)}]</strong> ${detailLine}
-              </div>
-              <div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">
-                <i class="fa-solid fa-location-dot" style="color:var(--gold-accent);"></i> Location: ${escapeHtml(m.zoneLabel)} (Table #${escapeHtml(m.tid)}) · Tap to focus &amp; open
-              </div>
-            </div>
-            ${statusBadge}
-          </div>
-        `;
-      }).join('');
-
-      dropdown.classList.add('open');
-    }
-
-    function clearGreeterSearch() {
-      document.getElementById('greeterSearchInput').value = '';
-      document.getElementById('btnClearGreeterSearch').classList.remove('visible');
-      document.getElementById('greeterSearchResults').classList.remove('open');
-      document.getElementById('greeterSearchResults').innerHTML = '';
-      highlightedTableId = null;
-      refreshMapNodes();
-    }
-
-    function locateTableFromSearch(tableId) {
-      highlightedTableId = String(tableId);
-      refreshMapNodes();
-
-      const spotEl = document.getElementById(`spot-${tableId}`);
-      if (spotEl) {
-        spotEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
-      }
-
-      const cfg = tableConfigs[tableId] || DEFAULT_TABLE_CONFIGS[tableId] || { type: 'Table', pax: 4, cat: 'lounge' };
-      openBooking(tableId, cfg.type, cfg.pax, cfg.cat);
-    }
-
-    /* FORMAL ENGLISH CONFIRMATION EMAIL BODY (LOGO LEFT + HOTEL INFO RIGHT) */
-    function buildConfirmationEmailHtml(d) {
-      const itemsRows = d.cart && d.cart.length > 0
-        ? d.cart.map((c, idx) => `
-            <tr>
-              <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;">${idx + 1}</td>
-              <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(c.name)}</td>
-              <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;text-align:center;">${c.qty}</td>
-              <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;text-align:right;">Rp ${Number(c.price).toLocaleString('id-ID')}</td>
-              <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;text-align:right;"><strong>Rp ${(Number(c.price) * Number(c.qty)).toLocaleString('id-ID')}</strong></td>
-            </tr>
-          `).join('')
-        : `<tr><td colspan="5" style="padding:9px;text-align:center;color:#64748b;font-style:italic;">Package / Consumption as agreed upon table reservation</td></tr>`;
-
-      const balanceLine = d.balance > 0
-        ? `Remaining Balance: Rp ${d.balance.toLocaleString('id-ID')}`
-        : d.balance < 0
-          ? `Overpayment / Change: Rp ${Math.abs(d.balance).toLocaleString('id-ID')}`
-          : 'Settled in Full (Rp 0)';
-
-      return `
-        <div style="border:2px solid #0b4f8a;padding:16px 20px;background:#ffffff;color:#0f172a;font-family:'Plus Jakarta Sans',Arial,sans-serif;line-height:1.58;">
-          <table style="width:100%;border-collapse:collapse;border-bottom:2px solid #c59b38;margin-bottom:14px;">
-            <tr>
-              <td style="vertical-align:middle;width:42%;padding-bottom:10px;">
-                <img src="https://nyert27.ghofurapp.site/Logo.png" alt="Platinum Hotel &amp; Convention Hall Balikpapan" style="max-height:56px;max-width:190px;display:block;">
-              </td>
-              <td style="vertical-align:middle;text-align:right;padding-bottom:10px;line-height:1.45;">
-                <div style="font-size:12.5px;font-weight:800;color:#073b69;letter-spacing:0.4px;">PLATINUM HOTEL &amp; CONVENTION HALL BALIKPAPAN</div>
-                <div style="font-size:11px;color:#475569;">Jl. Soekarno Hatta Km. 5, Balikpapan 76125, East Kalimantan</div>
-                <div style="font-size:11px;color:#475569;">Tel: +62 542 883 0228 &bull; Web: platinumhotelindonesia.com</div>
-              </td>
-            </tr>
-          </table>
-
-          <div style="background:#f4f9fe;padding:10px 12px;text-align:center;margin-bottom:14px;border-radius:4px;">
-            <div style="font-size:14px;font-weight:800;color:#073b69;letter-spacing:0.8px;">OFFICIAL RESERVATION CONFIRMATION</div>
-            <div style="font-size:11px;font-weight:700;color:#9a7018;margin-top:2px;">ROOFTOP BAR &amp; LOUNGE &bull; NEW YEAR'S EVE 2027 CELEBRATION</div>
-          </div>
-
-          <p style="font-size:12.5px;margin-bottom:10px;">Dear <strong>${escapeHtml(d.name)}</strong>,</p>
-          <p style="font-size:12.5px;margin-bottom:14px;">Thank you for selecting <strong>Rooftop Bar &amp; Lounge at Platinum Hotel &amp; Convention Hall Balikpapan</strong> to celebrate <strong>New Year's Eve 2027</strong>. We are delighted to confirm your table reservation with the following details:</p>
-
-          <table style="width:100%;border-collapse:collapse;margin-bottom:14px;font-size:12px;">
-            <tr><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;color:#475569;width:36%;"><strong>Reference Number</strong></td><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(d.docRef)}</td></tr>
-            <tr><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;color:#475569;"><strong>Guest Name</strong></td><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;"><strong>${escapeHtml(d.name)}</strong></td></tr>
-            <tr><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;color:#475569;"><strong>WhatsApp / Telephone</strong></td><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(d.phone)}</td></tr>
-            <tr><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;color:#475569;"><strong>Email Address</strong></td><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(d.email)}</td></tr>
-            <tr><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;color:#475569;"><strong>Venue &amp; Table</strong></td><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;"><strong>Rooftop Bar &amp; Lounge — ${escapeHtml(d.tableLabel)}</strong></td></tr>
-            <tr><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;color:#475569;"><strong>Number of Guests (Pax)</strong></td><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(String(d.pax))} Guests</td></tr>
-            <tr><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;color:#475569;"><strong>Arrival Time</strong></td><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(d.time)}</td></tr>
-            <tr><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;color:#475569;"><strong>Special Notes</strong></td><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(d.notes)}</td></tr>
-          </table>
-
-          <table style="width:100%;border-collapse:collapse;margin-bottom:14px;font-size:11.5px;">
-            <thead>
-              <tr style="background:#073b69;color:#ffffff;">
-                <th style="padding:6px 8px;text-align:left;">No</th>
-                <th style="padding:6px 8px;text-align:left;">Menu / Package Item</th>
-                <th style="padding:6px 8px;text-align:center;">Qty</th>
-                <th style="padding:6px 8px;text-align:right;">Unit Price</th>
-                <th style="padding:6px 8px;text-align:right;">Subtotal</th>
-              </tr>
-            </thead>
-            <tbody>${itemsRows}</tbody>
-          </table>
-
-          <div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0b4f8a;padding:10px 12px;margin-bottom:14px;font-size:12px;">
-            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-              <span>Estimated Menu &amp; Package Total</span>
-              <strong>Rp ${Number(d.totalKonsumsi).toLocaleString('id-ID')}</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-              <span>Deposit Received (DP)</span>
-              <strong style="color:#047857;">Rp ${Number(d.dp).toLocaleString('id-ID')}</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;padding-top:4px;border-top:1px dashed #cbd5e1;font-weight:700;">
-              <span>Settlement Status / Balance</span>
-              <span>${escapeHtml(balanceLine)}</span>
-            </div>
-          </div>
-
-          <div style="margin-top:16px;font-size:12px;">
-            <div>Yours sincerely,</div>
-            <div style="height:36px;"></div>
-            <div><strong style="color:#073b69;">Management</strong></div>
-            <div style="font-size:11px;color:#475569;">Rooftop Bar &amp; Lounge &bull; Platinum Hotel &amp; Convention Hall Balikpapan</div>
-          </div>
-        </div>
-      `;
-    }
-
-    async function sendConfirmationEmailToGuest(d, showFeedback = false) {
-      const email = (d.email || '').trim();
-      if (!email || email === '-') {
-        if (showFeedback) {
-          alert('Please enter a valid guest email address first.');
-        }
-        return false;
-      }
-
-      if (!ROOFTOP_EMAIL_WEBHOOK_URL) {
-        if (showFeedback) {
-          alert('Email webhook URL is not configured.');
-        }
-        return false;
-      }
-
-      try {
-        await fetch(ROOFTOP_EMAIL_WEBHOOK_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            doc_ref: d.docRef,
-            table_label: d.tableLabel,
-            guest_name: d.name,
-            guest_phone: d.phone,
-            guest_email: email,
-            pax: d.pax,
-            arrival_time: d.time,
-            total_konsumsi: d.totalKonsumsi,
-            dp: d.dp,
-            balance: d.balance,
-            created_by: d.staff,
-            notes: d.notes,
-            cart_items: d.cart,
-            subject: `Official Reservation Confirmation - Rooftop Bar & Lounge NYE 2027 (${d.tableLabel})`,
-            html_body: buildConfirmationEmailHtml(d)
-          })
-        });
-
-        if (showFeedback) {
-          alert(`Official reservation confirmation has been sent to ${email}.`);
-        }
-        return true;
-      } catch (err) {
-        console.error('Failed to send confirmation email:', err);
-        if (showFeedback) {
-          alert('Unable to send confirmation email right now.');
-        }
-        return false;
-      }
-    }
-
-    async function sendConfirmationEmailAction(mode = 'booking') {
-      const d = collectCurrentModalPDFData(mode);
-      await sendConfirmationEmailToGuest(d, true);
-    }
-
-    function normalizeWhatsAppPhone(rawPhone) {
-      let digits = String(rawPhone || '').replace(/[^0-9]/g, '');
-      if (!digits) return '';
-      if (digits.startsWith('0')) {
-        digits = '62' + digits.slice(1);
-      }
-      return digits;
-    }
-
-    function sendConfirmationWhatsApp(mode = 'booking') {
-      const d = collectCurrentModalPDFData(mode);
-      const waPhone = normalizeWhatsAppPhone(d.phone);
-
-      const itemsText = d.cart && d.cart.length > 0
-        ? d.cart.map((c, idx) => `${idx + 1}. ${c.name} (${c.qty}x) - Rp ${(c.price * c.qty).toLocaleString('id-ID')}`).join('\n')
-        : '- Package / Consumption as agreed upon table reservation';
-
-      const balanceText = d.balance > 0
-        ? `Remaining Balance: Rp ${d.balance.toLocaleString('id-ID')}`
-        : d.balance < 0
-          ? `Overpayment / Change: Rp ${Math.abs(d.balance).toLocaleString('id-ID')}`
-          : 'Settled in Full (Rp 0)';
-
-      const message = [
-        '*OFFICIAL RESERVATION CONFIRMATION*',
-        '*Platinum Hotel & Convention Hall Balikpapan*',
-        '_Rooftop Bar & Lounge — New Year\'s Eve 2027_',
-        '',
-        `Dear *${d.name}*,`,
-        'Thank you for selecting Rooftop Bar & Lounge at Platinum Hotel & Convention Hall Balikpapan to celebrate New Year\'s Eve 2027. We are delighted to confirm your table reservation with the following details:',
-        '',
-        `*Ref:* ${d.docRef}`,
-        `*Table:* ${d.tableLabel}`,
-        `*Guests:* ${d.pax} Pax`,
-        `*Arrival Time:* ${d.time}`,
-        `*Estimated Menu Total:* Rp ${Number(d.totalKonsumsi).toLocaleString('id-ID')}`,
-        `*Deposit Received (DP):* Rp ${Number(d.dp).toLocaleString('id-ID')}`,
-        `*${balanceText}*`,
-        `*Special Notes:* ${d.notes}`,
-        '',
-        '*Selected Menu / Packages:*',
-        itemsText,
-        '',
-        'Kindly present this confirmation upon arrival at Rooftop Bar & Lounge.',
-        '',
-        'Yours sincerely,',
-        '*Management*',
-        'Rooftop Bar & Lounge • Platinum Hotel & Convention Hall Balikpapan'
-      ].join('\n');
-
-      const waUrl = waPhone
-        ? `https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`
-        : `https://wa.me/?text=${encodeURIComponent(message)}`;
-
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-    }
-
-    function openEditCartItemModal(cartType, id) {
-      editingTargetCartType = cartType;
-      editingItemId = String(id);
-      const targetCart = cartType === 'booking' ? currentCart : regCurrentCart;
-      const item = targetCart.find(c => String(c.id) === editingItemId);
-      if (!item) return;
-
-      document.getElementById('editItemName').value = item.name;
-      document.getElementById('editItemPrice').value = item.price.toLocaleString('id-ID');
-      document.getElementById('editItemQty').value = item.qty;
-      document.getElementById('editCartItemModal').classList.add('open');
-    }
-
-    function closeEditCartItemModal() {
-      document.getElementById('editCartItemModal').classList.remove('open');
-      editingItemId = null;
-    }
-
-    function saveEditedCartItem() {
-      const newName = document.getElementById('editItemName').value.trim();
-      const rawPrice = document.getElementById('editItemPrice').value.replace(/[^0-9]/g, '');
-      const newQty = parseInt(document.getElementById('editItemQty').value, 10) || 1;
-
-      if (!newName || !rawPrice) {
-        alert('Item name and price cannot be empty.');
-        return;
-      }
-
-      const targetCart = editingTargetCartType === 'booking' ? currentCart : regCurrentCart;
-      const item = targetCart.find(c => String(c.id) === editingItemId);
-      if (item) {
-        item.name = newName;
-        item.price = parseInt(rawPrice, 10);
-        item.qty = Math.max(1, newQty);
-      }
-
-      closeEditCartItemModal();
-      if (editingTargetCartType === 'booking') renderBookingCart();
-      else renderRegBookingCart();
-    }
-
-    function openRegistrationModal() {
-      const select = document.getElementById('regTableIdSelect');
-      let html = '<option value="">-- Select Available Table --</option>';
-      ALL_TABLE_IDS.forEach(id => {
-        if (!bookings[id]) {
-          const cfg = tableConfigs[id] || DEFAULT_TABLE_CONFIGS[id];
-          html += `<option value="${id}">Table #${id} (${cfg?.type || 'Table'} · ${cfg?.pax || 4} Pax)</option>`;
-        }
-      });
-      select.innerHTML = html;
-
-      populateRegBookingMenuDropdown();
-      regCurrentCart = [];
-      renderRegBookingCart();
-
-      document.getElementById('regGuestName').value = '';
-      document.getElementById('regGuestPhone').value = '';
-      document.getElementById('regGuestEmail').value = '';
-      document.getElementById('regGuestPax').value = '4';
-      document.getElementById('regGuestDP').value = '';
-      document.getElementById('regGuestCreatedBy').value = localStorage.getItem('last_staff_name') || '';
-      document.getElementById('regGuestNotes').value = '';
-      updateRegBalanceDisplay();
-      document.getElementById('registrationModal').classList.add('open');
-    }
-
-    function closeRegistrationModal() {
-      document.getElementById('registrationModal').classList.remove('open');
-    }
-
-    function populateRegBookingMenuDropdown() {
-      const dropdown = document.getElementById('selectRegMasterMenuDropdown');
-      if (!dropdown) return;
-      let html = '<option value="">-- Select Rooftop Menu / Package --</option>';
-      masterMenu.forEach(item => {
-        html += `<option value="${item.id}">${item.name} - Rp ${item.price.toLocaleString('id-ID')}</option>`;
-      });
-      dropdown.innerHTML = html;
-    }
-
-    function addRegCartItemFromDropdown() {
-      const dropdown = document.getElementById('selectRegMasterMenuDropdown');
-      const selectedId = String(dropdown.value);
-      if (!selectedId) return;
-
-      const menuItem = masterMenu.find(m => String(m.id) === selectedId);
-      if (!menuItem) return;
-
-      const existing = regCurrentCart.find(c => String(c.id) === selectedId);
-      if (existing) existing.qty += 1;
-      else regCurrentCart.push({ id: String(menuItem.id), name: menuItem.name, price: menuItem.price, qty: 1 });
-
-      dropdown.value = '';
-      renderRegBookingCart();
-    }
-
-    function addRegCustomCartItem() {
-      const nameInput = document.getElementById('regCustomMenuName');
-      const priceInput = document.getElementById('regCustomMenuPrice');
-      const name = nameInput.value.trim();
-      const rawPrice = priceInput.value.replace(/[^0-9]/g, '');
-
-      if (!name || !rawPrice) {
-        alert('Please enter custom menu item name and price.');
-        return;
-      }
-
-      regCurrentCart.push({ id: 'custom-' + Date.now(), name, price: parseInt(rawPrice, 10), qty: 1 });
-      nameInput.value = '';
-      priceInput.value = '';
-      renderRegBookingCart();
-    }
-
-    function changeRegCartQty(id, delta) {
-      const targetId = String(id);
-      const item = regCurrentCart.find(c => String(c.id) === targetId);
-      if (item) {
-        item.qty += delta;
-        if (item.qty <= 0) regCurrentCart = regCurrentCart.filter(c => String(c.id) !== targetId);
-      }
-      renderRegBookingCart();
-    }
-
-    function renderRegBookingCart() {
-      const container = document.getElementById('regBookingCartItemsContainer');
-      const totalDisplay = document.getElementById('regBookingCartTotalDisplay');
-
-      if (regCurrentCart.length === 0) {
-        container.innerHTML = '<div style="font-size: 0.75rem; color: var(--text-muted); text-align: center; padding: 6px;">No menu items selected yet.</div>';
-        totalDisplay.innerText = 'Rp 0';
-        updateRegBalanceDisplay();
-        return;
-      }
-
-      let html = '';
-      let grandTotal = 0;
-      regCurrentCart.forEach(item => {
-        const subtotal = item.price * item.qty;
-        grandTotal += subtotal;
-        html += `
-          <div class="cart-item-card">
-            <div style="flex: 1;">
-              <strong style="color: #0f172a; font-size: 0.8rem; display: block; line-height: 1.2;">${escapeHtml(item.name)}</strong>
-              <div style="font-size: 0.7rem; color: #047857; margin-top: 2px;">Rp ${item.price.toLocaleString('id-ID')} × ${item.qty} = <strong>Rp ${subtotal.toLocaleString('id-ID')}</strong></div>
-            </div>
-            <div class="cart-qty-controls">
-              <button type="button" class="btn-edit-item" onclick="openEditCartItemModal('reg', '${item.id}')" title="Edit Item"><i class="fa-solid fa-pen" style="font-size: 0.65rem;"></i></button>
-              <button type="button" class="btn-qty" onclick="changeRegCartQty('${item.id}', -1)"><i class="fa-solid fa-minus" style="font-size: 0.65rem;"></i></button>
-              <span style="font-size: 0.82rem; font-weight: 700; min-width: 18px; text-align: center;">${item.qty}</span>
-              <button type="button" class="btn-qty" onclick="changeRegCartQty('${item.id}', 1)"><i class="fa-solid fa-plus" style="font-size: 0.65rem;"></i></button>
-            </div>
-          </div>
-        `;
-      });
-      container.innerHTML = html;
-      totalDisplay.innerText = 'Rp ' + grandTotal.toLocaleString('id-ID');
-      updateRegBalanceDisplay();
-    }
-
-    function calculateCartTotal(cartArray) {
-      return cartArray.reduce((sum, item) => sum + (item.price * item.qty), 0);
-    }
-
-    function formatBalanceText(balance) {
-      if (balance > 0) return `<span style="color: #dc2626; font-weight:800;">Due Rp ${balance.toLocaleString('id-ID')}</span>`;
-      if (balance < 0) return `<span style="color: #059669; font-weight:800;">Change Rp ${Math.abs(balance).toLocaleString('id-ID')}</span>`;
-      return `<span style="color: #059669; font-weight:800;">SETTLED (Rp 0)</span>`;
-    }
-
-    function updateBalanceDisplay() {
-      const totalKonsumsi = calculateCartTotal(currentCart);
-      const rawDP = document.getElementById('guestDP').value.replace(/[^0-9]/g, '');
-      const dp = rawDP ? parseInt(rawDP, 10) : 0;
-      document.getElementById('bookingBalanceDisplay').innerHTML = formatBalanceText(totalKonsumsi - dp);
-    }
-
-    function updateRegBalanceDisplay() {
-      const totalKonsumsi = calculateCartTotal(regCurrentCart);
-      const rawDP = document.getElementById('regGuestDP').value.replace(/[^0-9]/g, '');
-      const dp = rawDP ? parseInt(rawDP, 10) : 0;
-      document.getElementById('regBookingBalanceDisplay').innerHTML = formatBalanceText(totalKonsumsi - dp);
-    }
-
-    async function saveRegistrationBooking() {
-      const tid = document.getElementById('regTableIdSelect').value;
-      const name = document.getElementById('regGuestName').value.trim();
-      const phone = document.getElementById('regGuestPhone').value.trim();
-      const email = document.getElementById('regGuestEmail').value.trim();
-      const pax = parseInt(document.getElementById('regGuestPax').value, 10) || 4;
-      const rawDP = document.getElementById('regGuestDP').value.replace(/[^0-9]/g, '');
-      const dp = rawDP ? parseInt(rawDP, 10) : 0;
-      const totalKonsumsi = calculateCartTotal(regCurrentCart);
-      const balance = totalKonsumsi - dp;
-      const time = document.getElementById('regGuestTime').value;
-      const staff = document.getElementById('regGuestCreatedBy').value.trim();
-      const customNotes = document.getElementById('regGuestNotes').value.trim();
-      const autoPdf = document.getElementById('autoPdfRegistration').checked;
-
-      if (!tid) {
-        alert('Please select a table number.');
-        return;
-      }
-      if (!name) {
-        alert('Please enter the guest name.');
-        return;
-      }
-
-      if (staff) localStorage.setItem('last_staff_name', staff);
-      const now = new Date();
-      const timestamp = `${now.toLocaleDateString('en-GB')} · ${now.toLocaleTimeString('en-GB')} WITA`;
-      const menuSummary = regCurrentCart.map(c => `${c.name} (${c.qty}x)`).join(', ');
-      const finalNotes = menuSummary ? (menuSummary + (customNotes ? ' | ' + customNotes : '')) : (customNotes || 'Rooftop NYE 2027 Table Registration');
-
-      const payload = {
-        table_id: String(tid),
-        guest_name: name,
-        guest_phone: phone,
-        guest_email: email,
-        category: TERRACE_IDS.includes(tid) ? 'terrace' : 'lounge',
-        pax,
-        dp,
-        balance,
-        arrival_time: time,
-        created_by: staff,
-        timestamp,
-        notes: finalNotes,
-        cart_items: JSON.stringify(regCurrentCart)
-      };
-
-      const { error } = await _supabase.from('rt_table_bookings').upsert(payload, { onConflict: 'table_id' });
+      const errEl = document.getElementById("login-err");
+      errEl.textContent = "";
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      const { error } = await sb.auth.signInWithPassword({ email, password });
       if (error) {
-        alert('Failed to save to Supabase: ' + error.message);
+        errEl.textContent = "Login gagal: " + error.message;
         return;
       }
+      await bootApp();
+    });
 
-      const cfg = tableConfigs[tid] || DEFAULT_TABLE_CONFIGS[tid];
-      const docRef = `PHB-RT-NYE27-${tid}-${now.getTime().toString().slice(-4)}`;
-      const tableLabel = `#${tid} (${cfg?.type || 'Rooftop Table'})`;
+    document.getElementById("btn-logout").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      showLogin();
+    });
 
-      const pdfData = {
-        tableLabel,
-        name,
-        phone: phone || '-',
-        email: email || '-',
-        pax,
-        time,
-        totalKonsumsi,
-        dp,
-        balance,
-        staff: staff || '-',
-        timestamp,
-        notes: customNotes || '-',
-        cart: [...regCurrentCart],
-        docRef
-      };
-
-      bookings[tid] = payload;
-      refreshMapNodes();
-      updateMetrics();
-      closeRegistrationModal();
-      await fetchAllCloudData();
-
-      if (autoPdf) {
-        if (email) {
-          await sendConfirmationEmailToGuest(pdfData, false);
-        }
-        openConfirmationPDFWindow(pdfData);
-      }
+    function showLogin() {
+      document.getElementById("app-screen").style.display = "none";
+      document.getElementById("login-screen").style.display = "grid";
     }
 
-    function openMasterMenuModal() {
-      document.getElementById('editMasterMenuId').value = '';
-      document.getElementById('menuItemName').value = '';
-      document.getElementById('menuItemPrice').value = '';
-      document.getElementById('btnSaveMasterMenu').innerHTML = '<i class="fa-solid fa-plus"></i> Save to Cloud Master Menu';
-      renderMasterMenuList();
-      document.getElementById('masterMenuModal').classList.add('open');
+    function showApp(userEmail) {
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("app-screen").style.display = "block";
+      document.getElementById("staff-email").textContent = userEmail || "Staff";
     }
 
-    function closeMasterMenuModal() {
-      document.getElementById('masterMenuModal').classList.remove('open');
-    }
-
-    function editMasterMenuItem(id) {
-      const item = masterMenu.find(m => String(m.id) === String(id));
-      if (!item) return;
-
-      document.getElementById('editMasterMenuId').value = item.id;
-      document.getElementById('menuItemName').value = item.name;
-      document.getElementById('menuItemCategory').value = item.category;
-      document.getElementById('menuItemPrice').value = item.price.toLocaleString('id-ID');
-      document.getElementById('btnSaveMasterMenu').innerHTML = '<i class="fa-solid fa-check"></i> Update Cloud Menu';
-    }
-
-    async function saveMasterMenuItem() {
-      const editId = document.getElementById('editMasterMenuId').value;
-      const name = document.getElementById('menuItemName').value.trim();
-      const category = document.getElementById('menuItemCategory').value;
-      const rawPrice = document.getElementById('menuItemPrice').value.replace(/[^0-9]/g, '');
-
-      if (!name || !rawPrice) {
-        alert('Please enter menu item name and price.');
+    async function bootApp() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) {
+        showLogin();
         return;
       }
-
-      const itemId = editId ? Number(editId) : Date.now();
-      const { error } = await _supabase.from('rt_master_menu').upsert({
-        id: itemId,
-        name,
-        category,
-        price: parseInt(rawPrice, 10)
-      }, { onConflict: 'id' });
-
-      if (error) {
-        alert('Failed to save to Supabase Cloud: ' + error.message);
-        return;
-      }
-
-      document.getElementById('editMasterMenuId').value = '';
-      document.getElementById('menuItemName').value = '';
-      document.getElementById('menuItemPrice').value = '';
-      document.getElementById('btnSaveMasterMenu').innerHTML = '<i class="fa-solid fa-plus"></i> Save to Cloud Master Menu';
-
-      await fetchMasterMenuFromCloud();
-      renderMasterMenuList();
+      showApp(session.user.email);
+      await loadAllData();
     }
 
-    async function deleteMasterMenuItem(id) {
-      if (!confirm('Permanently delete this menu item from Cloud?')) return;
-      const { error } = await _supabase.from('rt_master_menu').delete().eq('id', Number(id));
-      if (error) {
-        alert('Failed to delete menu item: ' + error.message);
-        return;
-      }
-      await fetchMasterMenuFromCloud();
-      renderMasterMenuList();
-    }
+    async function loadAllData() {
+      const statusEl = document.getElementById("sync-status");
+      statusEl.textContent = "Syncing...";
 
-    function renderMasterMenuList() {
-      const container = document.getElementById('masterMenuListContent');
-      if (masterMenu.length === 0) {
-        container.innerHTML = '<div style="color:var(--text-muted); font-size:0.76rem; text-align:center; padding:12px;">No menu items in Cloud yet. Add an item above.</div>';
-        return;
-      }
-      let html = '';
-      masterMenu.forEach(item => {
-        html += `
-          <div style="background:#ffffff; border:1px solid var(--border-subtle); border-radius:8px; padding:8px 10px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; gap: 8px;">
-            <div style="flex: 1;">
-              <strong style="color:#0f172a; font-size:0.82rem;">${escapeHtml(item.name)}</strong>
-              <div style="font-size:0.7rem; color:var(--text-muted);">${escapeHtml(item.category)} · <span style="color:#059669; font-weight:700;">Rp ${item.price.toLocaleString('id-ID')}</span></div>
-            </div>
-            <div style="display:flex; gap: 6px; flex-shrink: 0;">
-              <button onclick="editMasterMenuItem('${item.id}')" style="background:var(--gold-soft); border:1px solid #e6c46d; color:#8c6313; width:28px; height:28px; border-radius:6px; cursor:pointer;" title="Edit Menu">
-                <i class="fa-solid fa-pen" style="font-size:0.7rem;"></i>
-              </button>
-              <button onclick="deleteMasterMenuItem('${item.id}')" style="background:#fee2e2; border:1px solid #fca5a5; color:#991b1b; width:28px; height:28px; border-radius:6px; cursor:pointer;" title="Delete Menu">
-                <i class="fa-solid fa-trash" style="font-size:0.7rem;"></i>
-              </button>
-            </div>
-          </div>
-        `;
-      });
-      container.innerHTML = html;
-    }
+      const [bRes, fRes, pRes, mRes] = await Promise.all([
+        sb.from("rt_table_bookings").select("*"),
+        sb.from("rt_fdc_bookings").select("*"),
+        sb.from("rt_table_positions").select("*"),
+        sb.from("rt_master_menu").select("*").order("id", { ascending: true })
+      ]);
 
-    function populateBookingMenuDropdown() {
-      const dropdown = document.getElementById('selectMasterMenuDropdown');
-      if (!dropdown) return;
-      let html = '<option value="">-- Select Rooftop Menu / Package --</option>';
-      masterMenu.forEach(item => {
-        html += `<option value="${item.id}">${item.name} - Rp ${item.price.toLocaleString('id-ID')}</option>`;
-      });
-      dropdown.innerHTML = html;
-    }
+      state.bookings = bRes.data || [];
+      state.fdc = fRes.data || [];
+      state.positions = pRes.data || [];
+      state.menu = mRes.data || [];
 
-    function addCartItemFromDropdown() {
-      const dropdown = document.getElementById('selectMasterMenuDropdown');
-      const selectedId = String(dropdown.value);
-      if (!selectedId) return;
-
-      const menuItem = masterMenu.find(m => String(m.id) === selectedId);
-      if (!menuItem) return;
-
-      const existing = currentCart.find(c => String(c.id) === selectedId);
-      if (existing) existing.qty += 1;
-      else currentCart.push({ id: String(menuItem.id), name: menuItem.name, price: menuItem.price, qty: 1 });
-
-      dropdown.value = '';
-      renderBookingCart();
-    }
-
-    function addCustomCartItem() {
-      const nameInput = document.getElementById('customMenuName');
-      const priceInput = document.getElementById('customMenuPrice');
-      const name = nameInput.value.trim();
-      const rawPrice = priceInput.value.replace(/[^0-9]/g, '');
-
-      if (!name || !rawPrice) {
-        alert('Please enter custom menu item name and price.');
-        return;
-      }
-
-      currentCart.push({ id: 'custom-' + Date.now(), name, price: parseInt(rawPrice, 10), qty: 1 });
-      nameInput.value = '';
-      priceInput.value = '';
-      renderBookingCart();
-    }
-
-    function changeCartQty(id, delta) {
-      const targetId = String(id);
-      const item = currentCart.find(c => String(c.id) === targetId);
-      if (item) {
-        item.qty += delta;
-        if (item.qty <= 0) currentCart = currentCart.filter(c => String(c.id) !== targetId);
-      }
-      renderBookingCart();
-    }
-
-    function renderBookingCart() {
-      const container = document.getElementById('bookingCartItemsContainer');
-      const totalDisplay = document.getElementById('bookingCartTotalDisplay');
-
-      if (currentCart.length === 0) {
-        container.innerHTML = '<div style="font-size: 0.75rem; color: var(--text-muted); text-align: center; padding: 6px;">No menu items selected yet.</div>';
-        totalDisplay.innerText = 'Rp 0';
-        updateBalanceDisplay();
-        return;
-      }
-
-      let html = '';
-      let grandTotal = 0;
-      currentCart.forEach(item => {
-        const subtotal = item.price * item.qty;
-        grandTotal += subtotal;
-        html += `
-          <div class="cart-item-card">
-            <div style="flex: 1;">
-              <strong style="color: #0f172a; font-size: 0.8rem; display: block; line-height: 1.2;">${escapeHtml(item.name)}</strong>
-              <div style="font-size: 0.7rem; color: #047857; margin-top: 2px;">Rp ${item.price.toLocaleString('id-ID')} × ${item.qty} = <strong>Rp ${subtotal.toLocaleString('id-ID')}</strong></div>
-            </div>
-            <div class="cart-qty-controls">
-              <button type="button" class="btn-edit-item" onclick="openEditCartItemModal('booking', '${item.id}')" title="Edit Item"><i class="fa-solid fa-pen" style="font-size: 0.65rem;"></i></button>
-              <button type="button" class="btn-qty" onclick="changeCartQty('${item.id}', -1)"><i class="fa-solid fa-minus" style="font-size: 0.65rem;"></i></button>
-              <span style="font-size: 0.82rem; font-weight: 700; min-width: 18px; text-align: center;">${item.qty}</span>
-              <button type="button" class="btn-qty" onclick="changeCartQty('${item.id}', 1)"><i class="fa-solid fa-plus" style="font-size: 0.65rem;"></i></button>
-            </div>
-          </div>
-        `;
-      });
-      container.innerHTML = html;
-      totalDisplay.innerText = 'Rp ' + grandTotal.toLocaleString('id-ID');
-      updateBalanceDisplay();
-    }
-
-    function openBooking(tableId, tableType, defaultPax, category) {
-      currentTable = String(tableId);
-      currentCategory = category || (TERRACE_IDS.includes(tableId) ? 'terrace' : 'lounge');
-      document.getElementById('modalTitle').innerText = '#' + tableId + ' (' + tableType + ')';
-
-      populateBookingMenuDropdown();
-      currentCart = [];
-
-      const data = bookings[tableId];
-      const btnDel = document.getElementById('btnRemoveBooking');
-
-      const now = new Date();
-      const dateStr = now.toLocaleDateString('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit' });
-      const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      document.getElementById('guestInputTimestamp').value = `${dateStr} · ${timeStr} WITA`;
-
-      if (data) {
-        document.getElementById('guestName').value = data.name || '';
-        document.getElementById('guestPhone').value = data.phone || '';
-        document.getElementById('guestEmail').value = data.email || '';
-        document.getElementById('guestPax').value = data.pax || defaultPax;
-        document.getElementById('guestDP').value = data.dp ? parseInt(data.dp, 10).toLocaleString('id-ID') : '';
-        document.getElementById('guestTime').value = data.time || '21:00 WITA';
-        document.getElementById('guestCreatedBy').value = data.created_by || '';
-        document.getElementById('guestNotes').value = data.notes || '';
-        if (data.cart_items && Array.isArray(data.cart_items)) {
-          currentCart = JSON.parse(JSON.stringify(data.cart_items));
-        }
-        if (data.timestamp) {
-          document.getElementById('guestInputTimestamp').value = data.timestamp;
-        }
-        btnDel.style.display = 'inline-flex';
+      const banner = document.getElementById("rls-banner");
+      const errs = [bRes.error, fRes.error, pRes.error, mRes.error].filter(Boolean);
+      if (errs.length) {
+        banner.style.display = "block";
+        banner.textContent = "Peringatan query/RLS: " + errs.map(x => x.message).join(" | ");
+      } else if (state.bookings.length === 0 && state.positions.length > 0) {
+        banner.style.display = "block";
+        banner.textContent = "rt_table_bookings kosong (0 baris) atau terblokir policy SELECT.";
       } else {
-        document.getElementById('guestName').value = '';
-        document.getElementById('guestPhone').value = '';
-        document.getElementById('guestEmail').value = '';
-        document.getElementById('guestPax').value = defaultPax;
-        document.getElementById('guestDP').value = '';
-        document.getElementById('guestTime').value = '21:00 WITA';
-        document.getElementById('guestCreatedBy').value = localStorage.getItem('last_staff_name') || '';
-        document.getElementById('guestNotes').value = '';
-        btnDel.style.display = 'none';
+        banner.style.display = "none";
       }
 
-      renderBookingCart();
-      updateBalanceDisplay();
-      document.getElementById('bookingModal').classList.add('open');
+      statusEl.textContent = "Supabase Live";
+      renderAll();
     }
 
-    function closeBookingModal() {
-      document.getElementById('bookingModal').classList.remove('open');
-      currentTable = null;
-    }
+    function renderAll() {
+      const q = state.query.toLowerCase();
+      const filtered = state.bookings.filter(r =>
+        !q ||
+        String(r.table_id || "").toLowerCase().includes(q) ||
+        String(r.guest_name || "").toLowerCase().includes(q)
+      );
 
-    async function saveBooking() {
-      const name = document.getElementById('guestName').value.trim();
-      const phone = document.getElementById('guestPhone').value.trim();
-      const email = document.getElementById('guestEmail').value.trim();
-      const rawDP = document.getElementById('guestDP').value.replace(/[^0-9]/g, '');
-      const dp = rawDP ? parseInt(rawDP, 10) : 0;
-      const totalKonsumsi = calculateCartTotal(currentCart);
-      const balance = totalKonsumsi - dp;
-      const pax = parseInt(document.getElementById('guestPax').value, 10) || 4;
-      const time = document.getElementById('guestTime').value;
-      const staff = document.getElementById('guestCreatedBy').value.trim();
-      const timestamp = document.getElementById('guestInputTimestamp').value;
-      const customNotes = document.getElementById('guestNotes').value.trim();
-      const autoPdf = document.getElementById('autoPdfBooking').checked;
+      const totalDp = state.bookings.reduce((s, r) => s + Number(r.dp || 0), 0)
+                    + state.fdc.reduce((s, r) => s + Number(r.amount || r.dp || 0), 0);
+      const totalPax = state.bookings.reduce((s, r) => s + Number(r.pax || 0), 0)
+                     + state.fdc.reduce((s, r) => s + Number(r.pax || 0), 0);
+      const loungeCnt = new Set(state.bookings.filter(r => String(r.table_id || "").toUpperCase().startsWith("L")).map(r => r.table_id)).size;
+      const cockpitCnt = new Set(state.bookings.filter(r => String(r.table_id || "").toUpperCase().startsWith("C")).map(r => r.table_id)).size;
 
-      if (!name) {
-        alert('Please enter the guest name.');
-        return;
-      }
+      document.getElementById("kpi-rev").textContent = fmtRp(totalDp);
+      document.getElementById("kpi-pax").textContent = totalPax + " Pax";
+      document.getElementById("kpi-lounge").textContent = loungeCnt + " / 25";
+      document.getElementById("kpi-cockpit").textContent = cockpitCnt + " / 13";
 
-      if (staff) localStorage.setItem('last_staff_name', staff);
-      const menuSummary = currentCart.map(c => `${c.name} (${c.qty}x)`).join(', ');
-      const finalNotes = menuSummary ? (menuSummary + (customNotes ? ' | ' + customNotes : '')) : customNotes;
+      document.getElementById("cnt-manifest").textContent = state.bookings.length;
+      document.getElementById("cnt-fdc").textContent = state.fdc.length;
+      document.getElementById("cnt-menu").textContent = state.menu.length;
 
-      const payload = {
-        table_id: String(currentTable),
-        guest_name: name,
-        guest_phone: phone,
-        guest_email: email,
-        category: currentCategory,
-        pax,
-        dp,
-        balance,
-        arrival_time: time,
-        created_by: staff,
-        timestamp,
-        notes: finalNotes,
-        cart_items: JSON.stringify(currentCart)
-      };
+      // Floor overlay
+      const overlay = document.getElementById("table-overlay");
+      overlay.innerHTML = "";
+      const bookingMap = new Map(state.bookings.map(b => [String(b.table_id || "").trim().toUpperCase(), b]));
 
-      const { error } = await _supabase.from('rt_table_bookings').upsert(payload, { onConflict: 'table_id' });
-      if (error) {
-        alert('Failed to save to Supabase: ' + error.message);
-        return;
-      }
+      const posMap = new Map();
+      Object.entries(DEFAULT_POS).forEach(([k, v]) => posMap.set(k, v));
+      state.positions.forEach(p => {
+        const key = String(p.table_id || "").trim().toUpperCase();
+        if (key && p.x != null && p.y != null) posMap.set(key, { x: p.x, y: p.y });
+      });
 
-      const tableLabel = document.getElementById('modalTitle').innerText;
-      const docRef = `PHB-RT-NYE27-${currentTable}-${Date.now().toString().slice(-4)}`;
-
-      const pdfData = {
-        tableLabel,
-        name,
-        phone: phone || '-',
-        email: email || '-',
-        pax,
-        time,
-        totalKonsumsi,
-        dp,
-        balance,
-        staff: staff || '-',
-        timestamp,
-        notes: customNotes || '-',
-        cart: [...currentCart],
-        docRef
-      };
-
-      bookings[currentTable] = payload;
-      refreshMapNodes();
-      updateMetrics();
-      closeBookingModal();
-      await fetchAllCloudData();
-
-      if (autoPdf) {
-        if (email) {
-          await sendConfirmationEmailToGuest(pdfData, false);
-        }
-        openConfirmationPDFWindow(pdfData);
-      }
-    }
-
-    async function deleteBooking() {
-      if (confirm('Cancel reservation #' + currentTable + '? The table will return to available status.')) {
-        const { error } = await _supabase.from('rt_table_bookings').delete().eq('table_id', String(currentTable));
-        if (!error) {
-          delete bookings[currentTable];
-          refreshMapNodes();
-          updateMetrics();
-          closeBookingModal();
-          await fetchAllCloudData();
-        } else {
-          alert('Failed to delete reservation: ' + error.message);
-        }
-      }
-    }
-
-    function collectCurrentModalPDFData(mode) {
-      if (mode === 'reg') {
-        const tid = document.getElementById('regTableIdSelect').value || 'PENDING';
-        const cfg = tableConfigs[tid] || DEFAULT_TABLE_CONFIGS[tid];
-        const totalKonsumsi = calculateCartTotal(regCurrentCart);
-        const rawDP = document.getElementById('regGuestDP').value.replace(/[^0-9]/g, '');
-        const dp = rawDP ? parseInt(rawDP, 10) : 0;
-        const now = new Date();
-        return {
-          tableLabel: tid === 'PENDING' ? 'Not Assigned Yet' : `#${tid} (${cfg?.type || 'Rooftop Table'})`,
-          name: document.getElementById('regGuestName').value.trim() || '-',
-          phone: document.getElementById('regGuestPhone').value.trim() || '-',
-          email: document.getElementById('regGuestEmail').value.trim() || '-',
-          pax: document.getElementById('regGuestPax').value || '4',
-          time: document.getElementById('regGuestTime').value || '21:00 WITA',
-          totalKonsumsi,
-          dp,
-          balance: totalKonsumsi - dp,
-          staff: document.getElementById('regGuestCreatedBy').value.trim() || '-',
-          timestamp: `${now.toLocaleDateString('en-GB')} · ${now.toLocaleTimeString('en-GB')} WITA`,
-          notes: document.getElementById('regGuestNotes').value.trim() || '-',
-          cart: [...regCurrentCart],
-          docRef: `PHB-RT-NYE27-${tid}-${now.getTime().toString().slice(-4)}`
+      posMap.forEach((pos, tableId) => {
+        const b = bookingMap.get(tableId);
+        const div = document.createElement("div");
+        div.className = "t-node" + (b ? (Number(b.dp || 0) > 0 ? " booked" : " partial") : "");
+        div.style.left = pos.x + "%";
+        div.style.top = pos.y + "%";
+        div.textContent = tableId;
+        div.onclick = () => {
+          document.getElementById("selected-info").textContent = b
+            ? `${tableId} — ${b.guest_name} (${b.pax} pax) • DP ${fmtRp(b.dp)} • Bal ${fmtRp(b.balance)} • ${b.arrival_time || "-"}`
+            : `${tableId} — Available`;
         };
-      }
-
-      const totalKonsumsi = calculateCartTotal(currentCart);
-      const rawDP = document.getElementById('guestDP').value.replace(/[^0-9]/g, '');
-      const dp = rawDP ? parseInt(rawDP, 10) : 0;
-      return {
-        tableLabel: document.getElementById('modalTitle').innerText || '-',
-        name: document.getElementById('guestName').value.trim() || '-',
-        phone: document.getElementById('guestPhone').value.trim() || '-',
-        email: document.getElementById('guestEmail').value.trim() || '-',
-        pax: document.getElementById('guestPax').value || '4',
-        time: document.getElementById('guestTime').value || '21:00 WITA',
-        totalKonsumsi,
-        dp,
-        balance: totalKonsumsi - dp,
-        staff: document.getElementById('guestCreatedBy').value.trim() || '-',
-        timestamp: document.getElementById('guestInputTimestamp').value || '-',
-        notes: document.getElementById('guestNotes').value.trim() || '-',
-        cart: [...currentCart],
-        docRef: `PHB-RT-NYE27-${(currentTable || 'TBL')}-${Date.now().toString().slice(-4)}`
-      };
-    }
-
-    function generateGuestBookingPDF(mode = 'booking') {
-      openConfirmationPDFWindow(collectCurrentModalPDFData(mode));
-    }
-
-    function openConfirmationPDFWindow(d) {
-      const itemsRows = d.cart && d.cart.length > 0
-        ? d.cart.map((c, idx) => `
-            <tr>
-              <td>${idx + 1}</td>
-              <td>${escapeHtml(c.name)}</td>
-              <td style="text-align:center;">${c.qty}</td>
-              <td style="text-align:right;">Rp ${Number(c.price).toLocaleString('id-ID')}</td>
-              <td style="text-align:right;"><strong>Rp ${(Number(c.price) * Number(c.qty)).toLocaleString('id-ID')}</strong></td>
-            </tr>
-          `).join('')
-        : `<tr><td colspan="5" style="text-align:center; color:#64748b; font-style:italic;">Package / Consumption as agreed upon table reservation</td></tr>`;
-
-      const balanceStatusText = d.balance > 0
-        ? `Remaining Balance: Rp ${d.balance.toLocaleString('id-ID')}`
-        : d.balance < 0
-          ? `Overpayment / Change: Rp ${Math.abs(d.balance).toLocaleString('id-ID')}`
-          : 'Settled in Full (Rp 0)';
-
-      const printWindow = window.open('', '_blank');
-      if (!printWindow) {
-        alert('Please allow pop-ups in your browser so the confirmation letter PDF can open automatically.');
-        return;
-      }
-
-      printWindow.document.write(`
-        <!DOCTYPE html>
-        <html lang="en">
-        <head>
-          <meta charset="UTF-8">
-          <title>Official Reservation Confirmation - ${escapeHtml(d.name)}</title>
-          <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-          <style>
-            * { box-sizing: border-box; }
-            body {
-              font-family: 'Plus Jakarta Sans', Arial, sans-serif;
-              color: #0f172a;
-              background: #ffffff;
-              padding: 24px 30px;
-              max-width: 780px;
-              margin: 0 auto;
-              line-height: 1.56;
-            }
-            .letterhead {
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-              gap: 16px;
-              border-bottom: 2.5px solid #c59b38;
-              padding-bottom: 12px;
-              margin-bottom: 14px;
-            }
-            .letterhead-left img {
-              max-height: 58px;
-              max-width: 195px;
-              display: block;
-            }
-            .hotel-name {
-              font-size: 12.5px;
-              font-weight: 800;
-              color: #073b69;
-              letter-spacing: 0.4px;
-            }
-            .hotel-addr {
-              font-size: 11px;
-              color: #475569;
-              margin-top: 2px;
-            }
-            .doc-meta {
-              text-align: right;
-              font-size: 11px;
-              color: #334155;
-            }
-            .doc-banner {
-              background: #f4f9fe;
-              padding: 10px 12px;
-              text-align: center;
-              border-radius: 4px;
-              margin-bottom: 14px;
-            }
-            .doc-title {
-              font-family: 'Cinzel', serif;
-              font-size: 14.5px;
-              font-weight: 800;
-              color: #073b69;
-              letter-spacing: 0.9px;
-            }
-            .doc-sub {
-              font-size: 11px;
-              font-weight: 700;
-              color: #9a7018;
-              letter-spacing: 0.5px;
-              margin-top: 2px;
-            }
-            .greeting {
-              font-size: 12.5px;
-              margin-bottom: 12px;
-            }
-            .info-grid {
-              width: 100%;
-              border-collapse: collapse;
-              margin-bottom: 14px;
-              font-size: 12px;
-            }
-            .info-grid td {
-              padding: 6px 8px;
-              border-bottom: 1px solid #e2e8f0;
-              vertical-align: top;
-            }
-            .info-label {
-              width: 34%;
-              font-weight: 700;
-              color: #334155;
-            }
-            .info-val {
-              color: #0f172a;
-            }
-            .items-table {
-              width: 100%;
-              border-collapse: collapse;
-              margin: 10px 0 14px;
-              font-size: 11.5px;
-            }
-            .items-table th {
-              background: #073b69;
-              color: #ffffff;
-              padding: 7px 8px;
-              text-align: left;
-              font-weight: 700;
-            }
-            .items-table td {
-              padding: 7px 8px;
-              border-bottom: 1px solid #e2e8f0;
-            }
-            .summary-box {
-              background: #f8fafc;
-              border: 1px solid #cbd5e1;
-              border-left: 4px solid #0b4f8a;
-              border-radius: 6px;
-              padding: 10px 14px;
-              margin-bottom: 14px;
-              font-size: 12px;
-            }
-            .summary-line {
-              display: flex;
-              justify-content: space-between;
-              margin-bottom: 4px;
-            }
-            .summary-line:last-child {
-              margin-bottom: 0;
-              padding-top: 5px;
-              border-top: 1px dashed #cbd5e1;
-              font-weight: 700;
-            }
-            .terms-box {
-              font-size: 11px;
-              color: #334155;
-              background: #f4f9fe;
-              border: 1px solid #c9dff3;
-              border-radius: 6px;
-              padding: 10px 14px;
-              margin-bottom: 16px;
-            }
-            .terms-box ul {
-              margin-left: 16px;
-              margin-top: 4px;
-            }
-            .terms-box li {
-              margin-bottom: 3px;
-            }
-            .sign-block {
-              margin-top: 16px;
-              font-size: 12px;
-              color: #0f172a;
-            }
-            .sign-space {
-              height: 44px;
-            }
-            .footer-note {
-              margin-top: 20px;
-              padding-top: 10px;
-              border-top: 1px solid #e2e8f0;
-              text-align: center;
-              font-family: 'Cormorant Garamond', serif;
-              font-style: italic;
-              font-size: 13px;
-              color: #475569;
-            }
-            @page {
-              size: A4 portrait;
-              margin: 14mm;
-            }
-            @media print {
-              body { padding: 0; }
-            }
-          </style>
-        </head>
-        <body onload="setTimeout(() => { window.print(); }, 250);">
-          <div class="letterhead">
-            <div class="letterhead-left">
-              <img src="Logo.png" alt="Platinum Hotel &amp; Convention Hall Balikpapan"
-                   onerror="this.onerror=null; this.src='logo.png';">
-            </div>
-            <div class="doc-meta">
-              <div class="hotel-name">PLATINUM HOTEL &amp; CONVENTION HALL BALIKPAPAN</div>
-              <div class="hotel-addr">Jl. Soekarno Hatta Km. 5, Balikpapan 76125, East Kalimantan</div>
-              <div class="hotel-addr">Tel: +62 542 883 0228 &bull; Web: platinumhotelindonesia.com</div>
-              <div style="margin-top:4px;"><strong>Ref:</strong> ${escapeHtml(d.docRef)} &bull; <strong>Issued:</strong> ${escapeHtml(d.timestamp)}</div>
-            </div>
-          </div>
-
-          <div class="doc-banner">
-            <div class="doc-title">OFFICIAL RESERVATION CONFIRMATION</div>
-            <div class="doc-sub">ROOFTOP BAR &amp; LOUNGE &bull; NEW YEAR'S EVE 2027 CELEBRATION</div>
-          </div>
-
-          <div class="greeting">
-            Dear <strong>${escapeHtml(d.name)}</strong>,<br>
-            Thank you for selecting <strong>Rooftop Bar &amp; Lounge at Platinum Hotel &amp; Convention Hall Balikpapan</strong> to celebrate <strong>New Year's Eve 2027</strong>. We are delighted to confirm your table reservation with the following details:
-          </div>
-
-          <table class="info-grid">
-            <tr>
-              <td class="info-label">Guest Name</td>
-              <td class="info-val"><strong>${escapeHtml(d.name)}</strong></td>
-            </tr>
-            <tr>
-              <td class="info-label">WhatsApp / Telephone</td>
-              <td class="info-val">${escapeHtml(d.phone)}</td>
-            </tr>
-            <tr>
-              <td class="info-label">Email Address</td>
-              <td class="info-val">${escapeHtml(d.email)}</td>
-            </tr>
-            <tr>
-              <td class="info-label">Venue &amp; Table</td>
-              <td class="info-val"><strong>Rooftop Bar &amp; Lounge — ${escapeHtml(d.tableLabel)}</strong></td>
-            </tr>
-            <tr>
-              <td class="info-label">Number of Guests (Pax)</td>
-              <td class="info-val">${escapeHtml(String(d.pax))} Guests</td>
-            </tr>
-            <tr>
-              <td class="info-label">Arrival Time</td>
-              <td class="info-val">${escapeHtml(d.time)}</td>
-            </tr>
-            <tr>
-              <td class="info-label">Special Notes</td>
-              <td class="info-val">${escapeHtml(d.notes)}</td>
-            </tr>
-          </table>
-
-          <table class="items-table">
-            <thead>
-              <tr>
-                <th style="width:36px;">No</th>
-                <th>Menu / Package Item</th>
-                <th style="width:52px; text-align:center;">Qty</th>
-                <th style="width:120px; text-align:right;">Unit Price</th>
-                <th style="width:130px; text-align:right;">Subtotal</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${itemsRows}
-            </tbody>
-          </table>
-
-          <div class="summary-box">
-            <div class="summary-line">
-              <span>Estimated Menu &amp; Package Total</span>
-              <strong>Rp ${Number(d.totalKonsumsi).toLocaleString('id-ID')}</strong>
-            </div>
-            <div class="summary-line">
-              <span>Deposit Received (DP)</span>
-              <strong style="color:#047857;">Rp ${Number(d.dp).toLocaleString('id-ID')}</strong>
-            </div>
-            <div class="summary-line">
-              <span>Settlement Status / Balance</span>
-              <span>${escapeHtml(balanceStatusText)}</span>
-            </div>
-          </div>
-
-          <div class="terms-box">
-            <strong>Reservation Terms &amp; Conditions:</strong>
-            <ul>
-              <li>Please present this confirmation letter (printed or digital) to our greeter upon arrival at Rooftop Bar &amp; Lounge.</li>
-              <li>Tables will be held for the scheduled arrival time; please inform our team in advance should your arrival time change.</li>
-              <li>Any remaining balance or applicable charges shall be settled in accordance with outlet policies.</li>
-            </ul>
-          </div>
-
-          <div class="sign-block">
-            <div>Yours sincerely,</div>
-            <div class="sign-space"></div>
-            <div><strong style="font-size:13px; color:#073b69;">Management</strong></div>
-            <div style="font-size:11.5px; color:#475569;">Rooftop Bar &amp; Lounge · Platinum Hotel &amp; Convention Hall Balikpapan</div>
-          </div>
-
-          <div class="footer-note">
-            Platinum Hotel &amp; Convention Hall Balikpapan — Delivering Memorable Moments for New Year's Eve 2027.
-          </div>
-        </body>
-        </html>
-      `);
-      printWindow.document.close();
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function openFDCBookingModal() {
-      document.getElementById('fdcName').value = '';
-      document.getElementById('fdcPhone').value = '';
-      document.getElementById('fdcPax').value = '1';
-      document.getElementById('fdcAmount').value = (1 * FDC_DEFAULT_PRICE).toLocaleString('id-ID');
-      document.getElementById('fdcCreatedBy').value = localStorage.getItem('last_staff_name') || '';
-      document.getElementById('fdcNotes').value = '';
-      document.getElementById('fdcModal').classList.add('open');
-    }
-
-    function closeFDCModal() {
-      document.getElementById('fdcModal').classList.remove('open');
-    }
-
-    function calculateFDCAmount() {
-      const pax = parseInt(document.getElementById('fdcPax').value, 10) || 1;
-      document.getElementById('fdcAmount').value = (pax * FDC_DEFAULT_PRICE).toLocaleString('id-ID');
-    }
-
-    async function saveFDCBooking() {
-      const name = document.getElementById('fdcName').value.trim();
-      const phone = document.getElementById('fdcPhone').value.trim();
-      const pax = parseInt(document.getElementById('fdcPax').value, 10) || 1;
-      const rawAmt = document.getElementById('fdcAmount').value.replace(/[^0-9]/g, '');
-      const staff = document.getElementById('fdcCreatedBy').value.trim();
-
-      if (!name) {
-        alert('Please enter the FDC guest name.');
-        return;
-      }
-
-      if (staff) localStorage.setItem('last_staff_name', staff);
-
-      const payload = {
-        id: 'RT-FDC-' + Date.now().toString().slice(-6),
-        guest_name: name,
-        guest_phone: phone,
-        pax,
-        amount: rawAmt ? parseInt(rawAmt, 10) : (pax * FDC_DEFAULT_PRICE),
-        created_by: staff,
-        notes: document.getElementById('fdcNotes').value
-      };
-
-      const { error } = await _supabase.from('rt_fdc_bookings').insert([payload]);
-      if (error) {
-        alert('Failed to save FDC ticket to Supabase: ' + error.message);
-        return;
-      }
-
-      closeFDCModal();
-      await fetchAllCloudData();
-    }
-
-    function openFDCListModal() {
-      const container = document.getElementById('fdcListContent');
-      if (fdcBookings.length === 0) {
-        container.innerHTML = '<div style="text-align:center; padding: 25px; color:var(--text-muted); font-size:0.85rem;">No standing FDC ticket bookings yet.</div>';
-      } else {
-        let html = '';
-        fdcBookings.forEach((item) => {
-          html += `
-            <div style="background:#ffffff; border:1px solid var(--border-subtle); border-radius:8px; padding:10px 12px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
-              <div>
-                <strong style="color:var(--navy-dark); font-size:0.86rem;">${escapeHtml(item.name)}</strong>
-                <span style="background:#e6eff8; color:var(--navy-dark); font-size:0.66rem; padding:2px 6px; border-radius:4px; margin-left:6px; font-weight:700;">${item.pax} Pax</span>
-                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">
-                  WA: ${escapeHtml(item.phone || '-')} · Total: <strong style="color:#059669;">Rp ${(item.amount || 0).toLocaleString('id-ID')}</strong>
-                </div>
-                <div style="font-size:0.7rem; color:#8c6313; margin-top:2px;">
-                  <i class="fa-solid fa-user-pen"></i> By: <strong>${escapeHtml(item.created_by || '-')}</strong>
-                </div>
-              </div>
-              <button onclick="deleteFDC('${item.id}')" style="background:#fee2e2; border:1px solid #fca5a5; color:#991b1b; width:30px; height:30px; border-radius:6px; cursor:pointer;" title="Delete FDC Ticket">
-                <i class="fa-solid fa-trash" style="font-size:0.75rem;"></i>
-              </button>
-            </div>
-          `;
-        });
-        container.innerHTML = html;
-      }
-      document.getElementById('fdcListModal').classList.add('open');
-    }
-
-    function closeFDCListModal() {
-      document.getElementById('fdcListModal').classList.remove('open');
-    }
-
-    async function deleteFDC(id) {
-      if (confirm('Delete this standing FDC ticket record from database?')) {
-        const { error } = await _supabase.from('rt_fdc_bookings').delete().eq('id', id);
-        if (!error) {
-          await fetchAllCloudData();
-          openFDCListModal();
-        } else {
-          alert('Failed to delete FDC ticket: ' + error.message);
-        }
-      }
-    }
-
-    function openReportModal() {
-      const bookedKeys = Object.keys(bookings);
-      let loungeBooked = 0, loungeRev = 0, loungePax = 0;
-      let terraceBooked = 0, terraceRev = 0, terracePax = 0;
-
-      bookedKeys.forEach(k => {
-        const item = bookings[k];
-        const isTerrace = TERRACE_IDS.includes(k);
-        const dp = item.dp || 0;
-        const pax = parseInt(item.pax || 0, 10);
-
-        if (isTerrace) {
-          terraceBooked++;
-          terraceRev += dp;
-          terracePax += pax;
-        } else {
-          loungeBooked++;
-          loungeRev += dp;
-          loungePax += pax;
-        }
+        overlay.appendChild(div);
       });
 
-      const totalLounge = 25;
-      const totalTerrace = 13;
-      const loungeLeft = totalLounge - loungeBooked;
-      const terraceLeft = totalTerrace - terraceBooked;
+      // Manifest table
+      document.getElementById("manifest-tbody").innerHTML = filtered.map(r => `
+        <tr>
+          <td><strong>${r.table_id || ""}</strong></td>
+          <td>${r.guest_name || ""}</td>
+          <td>${r.guest_phone || ""}</td>
+          <td>${r.category || ""}</td>
+          <td>${r.pax ?? 0}</td>
+          <td>${fmtRp(r.dp)}</td>
+          <td>${fmtRp(r.balance)}</td>
+          <td>${r.arrival_time || "-"}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="8">Tidak ada data.</td></tr>`;
 
-      let fdcPax = 0, fdcTotalRev = 0;
-      fdcBookings.forEach(item => {
-        fdcPax += (item.pax || 0);
-        fdcTotalRev += (item.amount || 0);
+      // Menu table
+      document.getElementById("menu-tbody").innerHTML = state.menu.map(m => `
+        <tr>
+          <td>${m.id ?? ""}</td>
+          <td>${m.name || ""}</td>
+          <td>${m.category || ""}</td>
+          <td>${fmtRp(m.price)}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="4">Menu kosong.</td></tr>`;
+    }
+
+    // Tabs & search
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".view-box").forEach(v => v.classList.remove("active"));
+        document.getElementById("view-" + tab).classList.add("active");
       });
+    });
 
-      const tableGrossRev = loungeRev + terraceRev;
-      const grandGross = tableGrossRev + fdcTotalRev;
-      const seatingPax = loungePax + terracePax;
-      const totalCrowd = seatingPax + fdcPax;
+    document.getElementById("search-box").addEventListener("input", (e) => {
+      state.query = e.target.value;
+      renderAll();
+    });
 
-      document.getElementById('repTotalGross').innerText = 'Rp ' + grandGross.toLocaleString('id-ID');
-      document.getElementById('repLoungeBooked').innerText = loungeBooked;
-      document.getElementById('repLoungeLeft').innerText = loungeLeft;
-      document.getElementById('repLoungeRev').innerText = 'Rp ' + loungeRev.toLocaleString('id-ID');
-      document.getElementById('repLoungeBar').style.width = Math.round((loungeBooked / totalLounge) * 100) + '%';
+    document.getElementById("btn-sync").addEventListener("click", loadAllData);
+    document.getElementById("btn-lock").addEventListener("click", (e) => {
+      state.locked = !state.locked;
+      e.target.textContent = state.locked ? "Precision Locked Layout" : "Unlock Layout (Preview)";
+    });
 
-      document.getElementById('repTerraceBooked').innerText = terraceBooked;
-      document.getElementById('repTerraceLeft').innerText = terraceLeft;
-      document.getElementById('repTerraceRev').innerText = 'Rp ' + terraceRev.toLocaleString('id-ID');
-      document.getElementById('repTerraceBar').style.width = Math.round((terraceBooked / totalTerrace) * 100) + '%';
-
-      document.getElementById('repTableGrossRev').innerText = 'Rp ' + tableGrossRev.toLocaleString('id-ID');
-      document.getElementById('repTablePaxDetail').innerText = `${seatingPax} Pax across ${loungeBooked + terraceBooked} occupied tables (${loungeBooked} Lower Deck + ${terraceBooked} Cockpit)`;
-
-      document.getElementById('repFDCPax').innerText = `${fdcPax} Pax`;
-      document.getElementById('repFDCTotalRev').innerText = `Rp ${fdcTotalRev.toLocaleString('id-ID')} Total FDC Revenue`;
-
-      document.getElementById('repTotalPax').innerText = `${totalCrowd} Total Guests`;
-      document.getElementById('repCrowdBreakdown').innerText = `${seatingPax} Seating (${loungePax} Lower Deck + ${terracePax} Cockpit) + ${fdcPax} Standing FDC`;
-
-      document.getElementById('reportModal').classList.add('open');
-    }
-
-    function closeReportModal() {
-      document.getElementById('reportModal').classList.remove('open');
-    }
-
-    function refreshMapNodes() {
-      document.querySelectorAll('.spot').forEach(spot => {
-        const id = spot.dataset.id;
-        spot.classList.toggle('is-booked', Boolean(bookings[id]));
-        spot.classList.toggle('is-highlighted', highlightedTableId === id);
-      });
-    }
-
-    function updateMetrics() {
-      const bookedKeys = Object.keys(bookings);
-      let loungeCount = 0, terraceCount = 0, tableDP = 0;
-
-      bookedKeys.forEach(k => {
-        if (TERRACE_IDS.includes(k)) terraceCount++;
-        else loungeCount++;
-        tableDP += (bookings[k].dp || 0);
-      });
-
-      document.getElementById('statLoungeBooked').innerText = loungeCount;
-      document.getElementById('statTerraceBooked').innerText = terraceCount;
-
-      let fdcPaxTotal = 0, fdcAmountTotal = 0;
-      fdcBookings.forEach(item => {
-        fdcPaxTotal += (item.pax || 0);
-        fdcAmountTotal += (item.amount || 0);
-      });
-
-      document.getElementById('statFDCPaxTotal').innerText = fdcPaxTotal;
-      document.getElementById('statDPTotal').innerText = 'Rp ' + (tableDP + fdcAmountTotal).toLocaleString('id-ID');
-      document.getElementById('legendAvailText').innerText = `Available Lounge: ${25 - loungeCount} | Cockpit: ${13 - terraceCount}`;
-      document.getElementById('legendBookedText').innerText = `${bookedKeys.length} Booked`;
-    }
-
-    function formatCurrencyInput(el) {
-      const val = el.value.replace(/[^0-9]/g, '');
-      el.value = val ? parseInt(val, 10).toLocaleString('id-ID') : '';
-    }
-
-    async function downloadLayoutJPG() {
-      const loader = document.getElementById('loaderOverlay');
-      loader.style.display = 'flex';
-
-      const mapEl = document.getElementById('mapFrame');
-      const savedTransform = mapEl.style.transform;
-      mapEl.style.transform = 'scale(1)';
-
-      try {
-        const canvas = await html2canvas(mapEl, {
-          scale: 2,
-          useCORS: true,
-          allowTaint: true,
-          backgroundColor: '#ffffff'
-        });
-
-        const link = document.createElement('a');
-        const dateStr = new Date().toISOString().slice(0, 10);
-        link.download = `Rooftop_NYE2027_${dateStr}.jpg`;
-        link.href = canvas.toDataURL('image/jpeg', 0.92);
-        link.click();
-      } catch (err) {
-        console.error('Failed to export JPG:', err);
-        alert('Failed to export floor plan image.');
-      } finally {
-        mapEl.style.transform = savedTransform;
-        loader.style.display = 'none';
-      }
-    }
-
-    function exportReservationsCSV() {
-      const tableKeys = Object.keys(bookings);
-      if (tableKeys.length === 0 && fdcBookings.length === 0) {
-        alert('No reservation data available to export.');
-        return;
-      }
-
-      let csv = 'Area Category,Table/ID,Guest Name,WhatsApp,Email,Pax,DP (IDR),Menu Total (IDR),Balance (IDR),Arrival Time,Created By,Entry Timestamp,Menu & Notes\n';
-      tableKeys.forEach(k => {
-        const b = bookings[k];
-        const catLabel = TERRACE_IDS.includes(k) ? 'COCKPIT DECK (C)' : 'LOWER DECK LOUNGE (L)';
-        let menuTotal = 0;
-        if (b.cart_items && Array.isArray(b.cart_items)) {
-          menuTotal = b.cart_items.reduce((s, i) => s + (i.price * i.qty), 0);
-        }
-        csv += `"${catLabel}","${k}","${b.name}","${b.phone}","${b.email || ''}","${b.pax}","${b.dp}","${menuTotal}","${b.balance || 0}","${b.time}","${b.created_by || ''}","${b.timestamp || ''}","${(b.notes || '').replace(/"/g, '""')}"\n`;
-      });
-
-      fdcBookings.forEach(f => {
-        csv += `"FDC STANDING TICKET","${f.id}","${f.name}","${f.phone}","","${f.pax}","${f.amount}","${f.amount}","0","-","${f.created_by || ''}","-","${(f.notes || '').replace(/"/g, '""')}"\n`;
-      });
-
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `Rooftop_NYE2027_Report_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-    }
-
-    function zoomMap(delta) {
-      zoomLevel = Math.max(0.6, Math.min(2.2, zoomLevel + delta));
-      applyTransform();
-    }
-
-    function resetZoom() {
-      zoomLevel = 1.0;
-      applyTransform();
-    }
-
-    function applyTransform() {
-      document.getElementById('mapFrame').style.transform = `scale(${zoomLevel})`;
-    }
-
-    function initGestures() {
-      const area = document.getElementById('mapTouchArea');
-      let startDist = 0;
-
-      area.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 2) {
-          startDist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
-        }
-      }, { passive: true });
-
-      area.addEventListener('touchmove', (e) => {
-        if (e.touches.length === 2) {
-          const dist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
-          if (startDist > 0) {
-            const diff = dist - startDist;
-            if (Math.abs(diff) > 10) {
-              zoomMap(diff > 0 ? 0.03 : -0.03);
-              startDist = diff;
-            }
-          }
-        }
-      }, { passive: true });
-    }
+    bootApp();
   </script>
 </body>
 </html>
