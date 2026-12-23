@@ -50,7 +50,7 @@
       background: var(--navy); color: #fff; font-weight: 600; font-size: 14px; cursor: pointer;
     }
     .btn-primary:hover { background: var(--navy-2); }
-    .login-err { margin-top: 10px; font-size: 13px; color: var(--red); min-height: 18px; }
+    .login-err { margin-top: 10px; font-size: 13px; color: var(--red); min-height: 18px; word-break: break-word; }
 
     /* TOPBAR */
     #app-screen { display: none; }
@@ -148,8 +148,8 @@
     }
     .t-node.partial { background: rgba(217, 119, 6, .88); border-color: #fde68a; }
 
-    /* TABLES & MODAL */
-    .view-box { padding: 16px; display: none; }
+    /* TABLES */
+    .view-box { padding: 16px; display: none; overflow-x: auto; }
     .view-box.active { display: block; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
@@ -169,13 +169,13 @@
         <div>
           <span class="login-badge">STAFF ONLY • NYE 2027</span>
           <h2 style="margin:6px 0 2px;font-size:19px;">Platinum Hotel Balikpapan</h2>
-          <div style="font-size:12px;color:var(--muted);">Rooftop Bar & Lounge — Login Staf</div>
+          <div style="font-size:12px;color:var(--muted);">Rooftop Bar &amp; Lounge — Login Staf</div>
         </div>
       </div>
       <div class="field">
         <label for="email">Email Staf</label>
         <div class="input-wrap">
-          <input id="email" type="email" autocomplete="username" placeholder="staff@platinum-bpp.local" required />
+          <input id="email" type="email" autocomplete="username" placeholder="nye27@ghofurapp.site" required />
         </div>
       </div>
       <div class="field">
@@ -213,7 +213,7 @@
     <main class="container">
       <div class="alert-warn" id="rls-banner"></div>
 
-      <!-- 4 KPI CARDS (Gaya King & Queen) -->
+      <!-- 4 KPI CARDS -->
       <section class="kpi-grid">
         <div class="kpi blue">
           <div class="kpi-label">Total Rev / DP</div>
@@ -273,7 +273,6 @@
         <!-- TAB 1: FLOOR MAP -->
         <div class="view-box active" id="view-floor">
           <div class="floor-wrap">
-            <!-- Ganti src di bawah dengan gambar denah rooftop Anda jika di-host terpisah -->
             <img id="floor-img" src="rooftop-nye-2027.jpg" alt="Rooftop NYE 2027 Floor Plan" onerror="this.style.minHeight='420px';this.style.background='#1e293b';" />
             <div class="table-overlay" id="table-overlay"></div>
           </div>
@@ -309,29 +308,24 @@
   </section>
 
   <script>
-    // 1. KONFIGURASI SUPABASE (ganti dengan milik proyek NYE 2027 Anda)
-    const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
-    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const SUPABASE_URL = "https://hupvhnvztvzqbdhuukpt.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_AvLLrrZ0-7F2_AXjC1LQhg_H_bolEmB";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-    // Fallback posisi meja jika rt_table_positions belum memuat koordinat C13/L25
     const DEFAULT_POS = {
       C13: { x: 26.5, y: 74 },
       L25: { x: 67.5, y: 74 }
     };
 
     let state = { bookings: [], fdc: [], positions: [], menu: [], locked: true, query: "" };
-
     const fmtRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 
-    // Jam WITA
     setInterval(() => {
       const now = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Makassar" });
       const el = document.getElementById("clock-wita");
       if (el) el.textContent = now + " WITA";
     }, 1000);
 
-    // Toggle password visibility
     document.getElementById("toggle-eye").addEventListener("click", () => {
       const inp = document.getElementById("password");
       const btn = document.getElementById("toggle-eye");
@@ -340,7 +334,38 @@
       btn.textContent = isPwd ? "Hide" : "Show";
     });
 
-    // Auth flow
+    async function signInWithFallback(email, password) {
+      const res = await sb.auth.signInWithPassword({ email, password });
+      if (!res.error) return res;
+
+      // Fallback REST Auth jika SDK v2 menolak publishable key
+      const resp = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_PUBLISHABLE_KEY
+        },
+        body: JSON.stringify({ email, password })
+      });
+      const json = await resp.json().catch(() => ({}));
+      if (!resp.ok || !json.access_token) {
+        return { error: { message: json.error_description || json.msg || res.error.message || "Failed to fetch" } };
+      }
+      sessionStorage.setItem("sb_nye27_session", JSON.stringify(json));
+      return { data: { session: json }, error: null };
+    }
+
+    function getActiveToken() {
+      try {
+        const raw = sessionStorage.getItem("sb_nye27_session");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.access_token) return { token: parsed.access_token, email: parsed.user?.email };
+        }
+      } catch (_) {}
+      return { token: null, email: null };
+    }
+
     document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const errEl = document.getElementById("login-err");
@@ -348,7 +373,7 @@
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
 
-      const { error } = await sb.auth.signInWithPassword({ email, password });
+      const { error } = await signInWithFallback(email, password);
       if (error) {
         errEl.textContent = "Login gagal: " + error.message;
         return;
@@ -357,7 +382,8 @@
     });
 
     document.getElementById("btn-logout").addEventListener("click", async () => {
-      await sb.auth.signOut();
+      sessionStorage.removeItem("sb_nye27_session");
+      await sb.auth.signOut().catch(() => {});
       showLogin();
     });
 
@@ -373,24 +399,42 @@
     }
 
     async function bootApp() {
-      const { data: { session } } = await sb.auth.getSession();
-      if (!session) {
+      const { data: { session } } = await sb.auth.getSession().catch(() => ({ data: { session: null } }));
+      if (session?.user) {
+        showApp(session.user.email);
+        await loadAllData(session.access_token);
+        return;
+      }
+      const saved = getActiveToken();
+      if (!saved.token) {
         showLogin();
         return;
       }
-      showApp(session.user.email);
-      await loadAllData();
+      showApp(saved.email);
+      await loadAllData(saved.token);
     }
 
-    async function loadAllData() {
+    async function fetchTableRest(table, token, orderBy = "") {
+      const headers = {
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Authorization": `Bearer ${token || SUPABASE_PUBLISHABLE_KEY}`
+      };
+      const url = `${SUPABASE_URL}/rest/v1/${table}?select=*${orderBy ? `&order=${orderBy}` : ""}`;
+      const r = await fetch(url, { headers });
+      const data = await r.json().catch(() => []);
+      if (!r.ok) return { data: [], error: { message: data.message || `HTTP ${r.status}` } };
+      return { data: Array.isArray(data) ? data : [], error: null };
+    }
+
+    async function loadAllData(token) {
       const statusEl = document.getElementById("sync-status");
       statusEl.textContent = "Syncing...";
 
       const [bRes, fRes, pRes, mRes] = await Promise.all([
-        sb.from("rt_table_bookings").select("*"),
-        sb.from("rt_fdc_bookings").select("*"),
-        sb.from("rt_table_positions").select("*"),
-        sb.from("rt_master_menu").select("*").order("id", { ascending: true })
+        fetchTableRest("rt_table_bookings", token),
+        fetchTableRest("rt_fdc_bookings", token),
+        fetchTableRest("rt_table_positions", token),
+        fetchTableRest("rt_master_menu", token, "id.asc")
       ]);
 
       state.bookings = bRes.data || [];
@@ -438,7 +482,6 @@
       document.getElementById("cnt-fdc").textContent = state.fdc.length;
       document.getElementById("cnt-menu").textContent = state.menu.length;
 
-      // Floor overlay
       const overlay = document.getElementById("table-overlay");
       overlay.innerHTML = "";
       const bookingMap = new Map(state.bookings.map(b => [String(b.table_id || "").trim().toUpperCase(), b]));
@@ -465,7 +508,6 @@
         overlay.appendChild(div);
       });
 
-      // Manifest table
       document.getElementById("manifest-tbody").innerHTML = filtered.map(r => `
         <tr>
           <td><strong>${r.table_id || ""}</strong></td>
@@ -479,7 +521,16 @@
         </tr>
       `).join("") || `<tr><td colspan="8">Tidak ada data.</td></tr>`;
 
-      // Menu table
+      document.getElementById("fdc-tbody").innerHTML = state.fdc.map(r => `
+        <tr>
+          <td>${r.ticket_code || r.id || ""}</td>
+          <td>${r.guest_name || ""}</td>
+          <td>${r.pax ?? 0}</td>
+          <td>${fmtRp(r.amount || r.dp)}</td>
+          <td>${r.status || "-"}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="5">Tidak ada data FDC.</td></tr>`;
+
       document.getElementById("menu-tbody").innerHTML = state.menu.map(m => `
         <tr>
           <td>${m.id ?? ""}</td>
@@ -490,7 +541,6 @@
       `).join("") || `<tr><td colspan="4">Menu kosong.</td></tr>`;
     }
 
-    // Tabs & search
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -506,7 +556,7 @@
       renderAll();
     });
 
-    document.getElementById("btn-sync").addEventListener("click", loadAllData);
+    document.getElementById("btn-sync").addEventListener("click", () => bootApp());
     document.getElementById("btn-lock").addEventListener("click", (e) => {
       state.locked = !state.locked;
       e.target.textContent = state.locked ? "Precision Locked Layout" : "Unlock Layout (Preview)";
