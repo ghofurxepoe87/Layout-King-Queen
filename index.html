@@ -11,7 +11,7 @@
     :root {
       --navy: #092c54; --navy-2: #0f4c81; --bg: #eef2f7; --card: #ffffff;
       --text: #0f172a; --muted: #64748b; --border: #dce3ec; --blue: #1d4ed8;
-      --green: #059669; --amber: #d97706; --red: #e11d48; --gold: #f59e0b;
+      --green: #059669; --amber: #d97706; --red: #e11d48; --gold: #c6923a;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
@@ -30,8 +30,9 @@
     .eye-btn { position: absolute; right: 8px; background: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 700; padding: 5px 8px; }
     .btn-primary { width: 100%; padding: 11px 14px; border: none; border-radius: 9px; background: var(--navy); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
     .btn-primary:hover { background: var(--navy-2); }
-    .btn-emerald { background: #059669; color: #fff; border: none; border-radius: 9px; padding: 10px 14px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .btn-emerald { background: #059669; color: #fff; border: none; border-radius: 9px; padding: 9px 13px; font-weight: 700; font-size: 12.5px; cursor: pointer; }
     .btn-emerald:hover { background: #047857; }
+    .btn-rose { background: #e11d48; color: #fff; border: none; border-radius: 9px; padding: 9px 13px; font-weight: 700; font-size: 12.5px; cursor: pointer; }
     .login-err { margin-top: 10px; font-size: 12.5px; color: var(--red); min-height: 18px; }
 
     /* TOPBAR */
@@ -40,7 +41,7 @@
     .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .header-logo { height: 36px; width: auto; max-width: 120px; background: #fff; padding: 3px 7px; border-radius: 7px; object-fit: contain; flex: 0 0 auto; }
     .brand-title { font-weight: 800; font-size: clamp(13px, 2vw, 15px); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .pill-gold { background: var(--gold); color: #111827; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 5px; }
+    .pill-gold { background: #f59e0b; color: #111827; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 5px; }
     .brand-sub { font-size: 11.5px; opacity: .88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 65vw; }
     .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .chip { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.22); color: #fff; padding: 6px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
@@ -75,7 +76,7 @@
     .panel-head { background: linear-gradient(90deg, var(--navy), var(--navy-2)); color: #fff; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
     .panel-head-actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
     .btn-sm { border: 1px solid rgba(255,255,255,.25); border-radius: 7px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; background: rgba(255,255,255,.14); color: #fff; }
-    .btn-sm.gold { background: var(--gold); color: #111827; border-color: var(--gold); }
+    .btn-sm.gold { background: #f59e0b; color: #111827; border-color: #f59e0b; }
     .subbar { padding: 9px 16px; border-bottom: 1px solid var(--border); background: #f8fafc; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-size: 12px; }
     .legend { display: flex; gap: 14px; flex-wrap: wrap; }
     .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 5px; }
@@ -116,15 +117,15 @@
     .chart-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
     .chart-box h4 { margin: 0 0 10px; font-size: 13px; color: var(--navy); }
 
-    /* MODAL & LETTER */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.58); display: none; place-items: center; z-index: 50; padding: 12px; overflow-y: auto; }
+    /* MODAL */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.62); display: none; place-items: center; z-index: 50; padding: 12px; overflow-y: auto; }
     .modal-backdrop.open { display: grid; }
-    .modal-card { width: 100%; max-width: 600px; background: #fff; border-radius: 14px; padding: 18px; margin: 12px 0; }
+    .modal-card { width: 100%; max-width: 620px; background: #fff; border-radius: 14px; padding: 18px; margin: 12px 0; }
     .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 560px) { .modal-grid { grid-template-columns: 1fr; } }
     .modal-grid .full { grid-column: 1 / -1; }
     .modal-card input, .modal-card select { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #fff; }
-    .menu-picker { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #f8fafc; margin-top: 6px; max-height: 200px; overflow-y: auto; }
+    .menu-picker { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #f8fafc; margin-top: 6px; max-height: 190px; overflow-y: auto; }
     .menu-row { display: grid; grid-template-columns: 1fr 74px 96px 28px; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 12.5px; }
     .summary-box { margin-top: 10px; padding: 10px 12px; border-radius: 9px; background: #eff6ff; border: 1px solid #bfdbfe; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 12px; }
     .summary-box strong { display: block; font-size: 13.5px; color: var(--navy); }
@@ -133,16 +134,39 @@
     .btn-sec { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 600; cursor: pointer; font-size: 12px; }
     .btn-mini { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; font-size: 11.5px; }
 
-    .letter-paper { border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; background: #fff; font-size: 13px; line-height: 1.6; }
-    .letter-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--navy); padding-bottom: 10px; margin-bottom: 14px; gap: 10px; }
-    .letter-table { width: 100%; border-collapse: collapse; margin: 10px 0; min-width: 0; }
-    .letter-table th, .letter-table td { border: 1px solid #cbd5e1; padding: 6px 8px; font-size: 12px; }
+    /* CONFIRMATION LETTER (SINGLE PAGE, NO QR/BARCODE, MATCHING REFERENCE) */
+    .letter-shell { background: #fff; border-radius: 14px; overflow: hidden; max-width: 720px; width: 100%; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+    .letter-topbar { background: var(--navy); color: #fff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; }
+    .letter-sheet { padding: 24px 28px; background: #fff; color: #1e293b; }
+    .letter-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+    .letter-brand { display: flex; align-items: center; gap: 12px; }
+    .letter-brand img { height: 52px; width: auto; object-fit: contain; }
+    .letter-hotel-name { font-weight: 900; font-size: 14px; color: var(--navy); letter-spacing: .2px; }
+    .letter-hotel-meta { font-size: 11px; color: #64748b; line-height: 1.45; }
+    .letter-title-right { text-align: right; }
+    .letter-title-right .cl-heading { font-weight: 900; font-size: 15px; color: var(--navy); letter-spacing: .4px; }
+    .letter-title-right .cl-sub { font-size: 10.5px; font-weight: 800; color: var(--gold); text-transform: uppercase; margin-top: 2px; }
+    .letter-title-right .cl-ref { font-size: 10.5px; color: #475569; margin-top: 4px; font-weight: 700; }
+    .letter-meta-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
+    .letter-greeting { font-size: 12.5px; color: #334155; line-height: 1.55; margin-bottom: 14px; }
+    .cl-grid { width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; margin-bottom: 14px; min-width: 0; }
+    .cl-grid th, .cl-grid td { border: 1px solid #cbd5e1; padding: 8px 11px; font-size: 12px; vertical-align: top; }
+    .cl-grid th { width: 34%; background: #f8fafc; color: #334155; font-weight: 700; text-align: left; }
+    .cl-grid td { color: #0f172a; font-weight: 600; }
+    .cl-notes { font-size: 11.5px; color: #475569; line-height: 1.55; margin-bottom: 16px; }
+    .cl-sign { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 16px; font-size: 12px; flex-wrap: wrap; }
+    .letter-footer-bar { padding: 14px 20px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .letter-email-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%; margin-bottom: 8px; }
+    .letter-email-row input { flex: 1 1 220px; padding: 8px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; }
 
     @media print {
+      @page { size: A4 portrait; margin: 10mm; }
       body * { visibility: hidden; }
-      #letter-modal.open, #letter-modal.open * { visibility: visible; }
-      #letter-modal.open { position: static; background: none; padding: 0; }
-      #letter-actions { display: none !important; }
+      #letter-modal.open, #letter-modal.open .letter-shell, #letter-modal.open .letter-sheet, #letter-modal.open .letter-sheet * { visibility: visible; }
+      #letter-modal.open { position: static; background: none; padding: 0; display: block; }
+      .letter-shell { box-shadow: none; max-width: none; }
+      .letter-topbar, .letter-footer-bar { display: none !important; }
+      .letter-sheet { padding: 0; }
     }
   </style>
 </head>
@@ -315,14 +339,28 @@
     </form>
   </div>
 
-  <!-- MODAL CONFIRMATION LETTER -->
+  <!-- MODAL CONFIRMATION LETTER (SINGLE SHEET, NO QR/BARCODE, DIRECT SEND EMAIL) -->
   <div class="modal-backdrop" id="letter-modal">
-    <div class="modal-card" style="max-width:680px;">
-      <div class="letter-paper" id="letter-content"></div>
-      <div class="modal-actions" id="letter-actions">
-        <button type="button" class="btn-sec" id="btn-copy-letter">Copy Text</button>
-        <button type="button" class="btn-primary" style="width:auto;padding:8px 14px;" id="btn-print-letter">Print / Save PDF</button>
-        <button type="button" class="btn-sec" id="btn-close-letter">Tutup</button>
+    <div class="letter-shell">
+      <div class="letter-topbar">
+        <span>Official Event Confirmation Letter</span>
+        <button type="button" id="btn-close-letter-x" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button>
+      </div>
+      <div class="letter-sheet" id="letter-content"></div>
+      <div class="letter-footer-bar">
+        <div class="letter-email-row">
+          <input id="letter-to-email" type="email" placeholder="Kirim ke email tamu (otomatis terisi / opsional)..." />
+          <button type="button" class="btn-emerald" id="btn-letter-send-email">Send Email</button>
+          <button type="button" class="btn-rose" id="btn-letter-gmail">Open Gmail</button>
+          <button type="button" class="btn-sec" id="btn-copy-letter">Copy Email</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;width:100%;justify-content:space-between;align-items:center;">
+          <span id="letter-status" style="font-size:12px;color:#065f46;font-weight:600;"></span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-primary" style="width:auto;padding:8px 14px;" id="btn-print-letter">Print / Save PDF</button>
+            <button type="button" class="btn-sec" id="btn-close-letter">Close</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -366,7 +404,7 @@
       `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="44"><rect width="96" height="44" rx="8" fill="#092c54"/><text x="48" y="27" text-anchor="middle" fill="#f59e0b" font-family="Arial,sans-serif" font-size="14" font-weight="800">PLATINUM</text></svg>`
     );
 
-    let state = { bookings: [], fdc: [], positions: [], menu: [], locked: true, query: "", token: null, customPos: loadCustomPos(), draggingId: null };
+    let state = { bookings: [], fdc: [], positions: [], menu: [], locked: true, query: "", token: null, customPos: loadCustomPos(), draggingId: null, activeLetterPayload: null };
     let chartRev = null, chartZone = null;
     const fmtRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 
@@ -553,7 +591,10 @@
         <tr>
           <td><strong>${r.table_id || ""}</strong></td><td>${r.guest_name || ""}</td><td>${r.guest_email || "-"}</td><td>${r.guest_phone || ""}</td><td>${r.category || ""}</td>
           <td>${r.pax ?? 0}</td><td>${fmtRp(r.total_amount ?? r.dp)}</td><td>${fmtRp(r.dp)}</td><td>${fmtRp(r.balance)}</td><td>${r.arrival_time || "-"}</td>
-          <td><button class="btn-sec" onclick='openBookingModal(${JSON.stringify(r).replace(/'/g, "&#39;")})'>Edit</button></td>
+          <td style="white-space:nowrap;">
+            <button class="btn-sec" onclick='openBookingModal(${JSON.stringify(r).replace(/'/g, "&#39;")})'>Edit</button>
+            <button class="btn-mini" onclick='renderConfirmationLetter(${JSON.stringify(r).replace(/'/g, "&#39;")})'>CL</button>
+          </td>
         </tr>
       `).join("") || `<tr><td colspan="11">Tidak ada data booking.</td></tr>`;
 
@@ -679,70 +720,124 @@
       };
     }
 
-    /* CONFIRMATION LETTER MODAL */
+    /* CONFIRMATION LETTER (SINGLE SHEET, NO BARCODE/QR) */
     const letterModal = document.getElementById("letter-modal");
-    function renderConfirmationLetter(p) {
-      const rows = (p.cart_items || []).length
-        ? p.cart_items.map(i => `<tr><td>${i.name}</td><td>${i.qty}</td><td>${fmtRp(i.subtotal)}</td></tr>`).join("")
-        : `<tr><td colspan="3">Deposit / Table Reservation</td></tr>`;
+    function renderConfirmationLetter(raw) {
+      const p = { ...raw, cart_items: parseItems(raw) };
+      state.activeLetterPayload = p;
+      const refCode = `PHB-NYE27-${p.table_id}-${String(Date.now()).slice(-6)}`;
+      const issuedDate = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Makassar" });
+      const menuList = (p.cart_items || []).length
+        ? p.cart_items.map(i => `${i.name} (${i.qty}x — ${fmtRp(i.subtotal)})`).join(", ")
+        : "Table Reservation / Deposit";
+
       document.getElementById("letter-content").innerHTML = `
-        <div class="letter-head">
-          <div>
-            <div style="font-weight:900;color:var(--navy);font-size:15px;">PLATINUM HOTEL &amp; CONVENTION HALL BALIKPAPAN</div>
-            <div style="font-size:11.5px;color:var(--muted);">Official Reservation Confirmation Letter — NYE 2027 (31 Dec 2026)</div>
+        <div class="letter-header">
+          <div class="letter-brand">
+            <img src="./Logo.png" onerror="this.onerror=null;this.src='${FALLBACK_LOGO_SVG}';" alt="Platinum Hotel" />
+            <div>
+              <div class="letter-hotel-name">PLATINUM HOTEL &amp; CONVENTION HALL BALIKPAPAN</div>
+              <div class="letter-hotel-meta">Jl. Soekarno Hatta Km. 5, Balikpapan 76125, East Kalimantan<br/>Tel: +62 542 883 0228 • Web: platinumhotelindonesia.com</div>
+            </div>
           </div>
-          <span class="pill-gold">CONFIRMED</span>
+          <div class="letter-title-right">
+            <div class="cl-heading">CONFIRMATION LETTER</div>
+            <div class="cl-sub">ROOFTOP NYE 2027 • NEW YEAR'S EVE GALA</div>
+            <div class="cl-ref">Ref: ${refCode}</div>
+          </div>
         </div>
-        <p>Dear <strong>${p.guest_name || "Valued Guest"}</strong>,</p>
-        <p>Thank you for your reservation at <strong>Rooftop Bar &amp; Lounge</strong>. Here are your booking details:</p>
-        <table class="letter-table">
-          <tr><th>Table</th><td><strong>${p.table_id}</strong> (${p.category || "-"})</td><th>Pax</th><td>${p.pax} Guests</td></tr>
-          <tr><th>Email</th><td>${p.guest_email || "-"}</td><th>Arrival</th><td>${p.arrival_time || "20:00 WITA"}</td></tr>
+
+        <div class="letter-meta-row">
+          <div>Dear,<br/><strong style="font-size:14px;color:#0f172a;">${p.guest_name || "Valued Guest"}</strong></div>
+          <div style="text-align:right;color:#475569;">Date Issued: <strong>${issuedDate}</strong></div>
+        </div>
+
+        <p class="letter-greeting">
+          Warmest greetings from Platinum Hotel &amp; Convention Hall Balikpapan. Thank you for choosing to celebrate the New Year with us. We are delighted to formally confirm your table reservation for <strong>Rooftop NYE 2027</strong> at <strong>Rooftop Bar &amp; Lounge</strong>, as detailed below:
+        </p>
+
+        <table class="cl-grid">
+          <tr><th>Guest Full Name</th><td>${p.guest_name || "-"}</td></tr>
+          <tr><th>Assigned Rooftop Table</th><td style="color:var(--navy);">TABLE ${p.table_id || "-"}</td></tr>
+          <tr><th>Reservation Category</th><td>${p.category || "-"}</td></tr>
+          <tr><th>Email &amp; Contact Phone</th><td>${p.guest_email || "-"} • ${p.guest_phone || "-"}</td></tr>
+          <tr><th>Party Size Breakdown</th><td>${p.pax || 0} Pax</td></tr>
+          <tr><th>Event Date &amp; Arrival Time</th><td>31 December 2026 • ${p.arrival_time || "20:00 WITA"}</td></tr>
+          <tr><th>Selected Menu / Package</th><td>${menuList}</td></tr>
+          <tr><th>Total / DP / Balance</th><td>Total: ${fmtRp(p.total_amount ?? p.dp)} | DP: ${fmtRp(p.dp)} | Balance: ${fmtRp(p.balance)}</td></tr>
+          <tr><th>Event Venue</th><td>Rooftop Bar &amp; Lounge – Platinum Hotel Balikpapan</td></tr>
         </table>
-        <table class="letter-table">
-          <thead><tr><th>Selected Menu / Package</th><th>Qty</th><th>Subtotal</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-        <p><strong>Total Menu:</strong> ${fmtRp(p.total_amount)} &nbsp;|&nbsp; <strong>DP Paid:</strong> ${fmtRp(p.dp)} &nbsp;|&nbsp; <strong>Balance:</strong> ${fmtRp(p.balance)}</p>
-        <p style="font-size:11.5px;color:var(--muted);margin-bottom:0;">Please present this confirmation letter upon arrival at Platinum Hotel Balikpapan.</p>
+
+        <div class="cl-notes">
+          1. Kindly present this Confirmation Letter at Rooftop Bar &amp; Lounge entrance upon arrival.<br/>
+          2. Any remaining balance can be settled prior to or during check-in at the venue.
+        </div>
+
+        <div class="cl-sign">
+          <div>Sincerely yours,<br/><br/><strong style="color:var(--navy);">Management</strong><br/><span style="color:#64748b;font-size:11px;">Platinum Hotel Balikpapan</span></div>
+          <div style="text-align:right;">Prepared &amp; Verified By,<br/><br/><strong>F&amp;B Reservation Team</strong><br/><span style="color:#64748b;font-size:11px;">Banquet &amp; Hospitality Team</span></div>
+        </div>
       `;
+      document.getElementById("letter-to-email").value = p.guest_email || "";
+      document.getElementById("letter-status").textContent = "";
       letterModal.classList.add("open");
     }
 
     document.getElementById("btn-open-letter").addEventListener("click", () => renderConfirmationLetter(buildCurrentPayload()));
     document.getElementById("btn-close-letter").addEventListener("click", () => letterModal.classList.remove("open"));
+    document.getElementById("btn-close-letter-x").addEventListener("click", () => letterModal.classList.remove("open"));
     document.getElementById("btn-print-letter").addEventListener("click", () => window.print());
-    document.getElementById("btn-copy-letter").addEventListener("click", async () => {
-      const txt = document.getElementById("letter-content").innerText;
-      await navigator.clipboard?.writeText(txt).catch(() => {});
-      alert("Confirmation letter disalin ke clipboard.");
-    });
 
-    async function sendConfirmationEmail(payload) {
-      const toEmail = (payload.guest_email || "").trim();
-      if (!toEmail) { emailStatus.textContent = "Email tamu belum diisi."; return false; }
+    async function sendConfirmationEmail(payload, overrideEmail = "", targetStatusEl = emailStatus) {
+      const toEmail = (overrideEmail || payload.guest_email || "").trim();
+      if (!toEmail) { targetStatusEl.textContent = "Isi alamat email tamu terlebih dahulu."; return false; }
+
+      const subject = `NYE 2027 Confirmation Letter — Table ${payload.table_id} (${payload.guest_name})`;
+      const textBody =
+        `PLATINUM HOTEL & CONVENTION HALL BALIKPAPAN\n` +
+        `Confirmation Letter — Rooftop NYE 2027 (31 December 2026)\n\n` +
+        `Guest: ${payload.guest_name}\n` +
+        `Table: ${payload.table_id} (${payload.category || "-"})\n` +
+        `Pax: ${payload.pax}\n` +
+        `Arrival: ${payload.arrival_time || "20:00 WITA"}\n` +
+        `Total Menu: ${fmtRp(payload.total_amount ?? payload.dp)}\n` +
+        `DP Paid: ${fmtRp(payload.dp)}\n` +
+        `Balance: ${fmtRp(payload.balance)}`;
+
       if (ROOFTOP_EMAIL_WEBHOOK_URL) {
-        emailStatus.textContent = `Mengirim email ke ${toEmail}...`;
+        targetStatusEl.textContent = `Mengirim email ke ${toEmail}...`;
         try {
           await fetch(ROOFTOP_EMAIL_WEBHOOK_URL, {
             method: "POST", mode: "no-cors",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
+            body: JSON.stringify({ ...payload, to: toEmail, subject, textBody, html: document.getElementById("letter-content")?.innerHTML || "" })
           });
-          emailStatus.textContent = `Email konfirmasi terkirim ke ${toEmail}.`;
+          targetStatusEl.textContent = `Email konfirmasi terkirim ke ${toEmail}.`;
           return true;
-        } catch (_) { emailStatus.textContent = "Webhook gagal, memakai mailto fallback..."; }
+        } catch (_) {}
       }
-      const subject = encodeURIComponent(`NYE 2027 Confirmation Letter - Table ${payload.table_id}`);
-      const body = encodeURIComponent(
-        `PLATINUM HOTEL & CONVENTION HALL BALIKPAPAN\nNYE 2027 Confirmation Letter\n\nGuest: ${payload.guest_name}\nTable: ${payload.table_id} (${payload.pax} pax)\nTotal Menu: ${fmtRp(payload.total_amount)}\nDP Paid: ${fmtRp(payload.dp)}\nBalance: ${fmtRp(payload.balance)}\nArrival: ${payload.arrival_time || "-"}`
-      );
-      window.open(`mailto:${toEmail}?subject=${subject}&body=${body}`, "_blank");
-      emailStatus.textContent = `Draft email disiapkan untuk ${toEmail}.`;
+      window.open(`mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(textBody)}`, "_blank");
+      targetStatusEl.textContent = `Email siap dikirim ke ${toEmail} (atur ROOFTOP_EMAIL_WEBHOOK_URL untuk kirim otomatis tanpa buka mail client).`;
       return true;
     }
 
-    document.getElementById("btn-send-email").addEventListener("click", () => sendConfirmationEmail(buildCurrentPayload()));
+    document.getElementById("btn-send-email").addEventListener("click", () => sendConfirmationEmail(buildCurrentPayload(), "", emailStatus));
+    document.getElementById("btn-letter-send-email").addEventListener("click", () => {
+      const p = state.activeLetterPayload || buildCurrentPayload();
+      sendConfirmationEmail(p, document.getElementById("letter-to-email").value, document.getElementById("letter-status"));
+    });
+    document.getElementById("btn-letter-gmail").addEventListener("click", () => {
+      const p = state.activeLetterPayload || buildCurrentPayload();
+      const to = encodeURIComponent((document.getElementById("letter-to-email").value || p.guest_email || "").trim());
+      const su = encodeURIComponent(`NYE 2027 Confirmation Letter — Table ${p.table_id}`);
+      const body = encodeURIComponent(`Dear ${p.guest_name},\nTable ${p.table_id} (${p.pax} Pax) confirmed for 31 December 2026.`);
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}&body=${body}`, "_blank");
+    });
+    document.getElementById("btn-copy-letter").addEventListener("click", async () => {
+      await navigator.clipboard?.writeText(document.getElementById("letter-content").innerText).catch(() => {});
+      document.getElementById("letter-status").textContent = "Isi Confirmation Letter disalin.";
+    });
+
     document.getElementById("btn-reg").addEventListener("click", () => openBookingModal());
     document.getElementById("m-cancel").addEventListener("click", () => bookingModal.classList.remove("open"));
 
@@ -760,13 +855,8 @@
       const err = await r.json().catch(() => ({}));
       if (/schema cache|column/i.test(err.message || "")) {
         const safePayload = {
-          table_id: payload.table_id,
-          guest_name: payload.guest_name,
-          guest_phone: payload.guest_phone,
-          category: payload.category,
-          pax: payload.pax,
-          dp: payload.dp,
-          balance: payload.balance,
+          table_id: payload.table_id, guest_name: payload.guest_name, guest_phone: payload.guest_phone,
+          category: payload.category, pax: payload.pax, dp: payload.dp, balance: payload.balance,
           arrival_time: payload.arrival_time
         };
         r = await fetch(`${SUPABASE_URL}/rest/v1/rt_table_bookings?on_conflict=table_id`, {
@@ -783,9 +873,9 @@
       const res = await upsertBookingWithFallback(payload);
       if (!res.ok) { alert("Gagal simpan: " + res.message); return; }
       if (res.fallback) {
-        alert("Tersimpan dengan kolom dasar. Jalankan SQL migrasi (total_amount, cart_items, guest_email) agar data menu ikut tersimpan penuh.");
+        alert("Tersimpan dengan kolom dasar. Jalankan SQL migrasi (guest_email, total_amount, cart_items) agar data menu & email ikut tersimpan penuh.");
       }
-      if (payload.guest_email) await sendConfirmationEmail(payload);
+      if (payload.guest_email) await sendConfirmationEmail(payload, "", emailStatus);
       await loadAllData(state.token);
       setTimeout(() => bookingModal.classList.remove("open"), 900);
     });
