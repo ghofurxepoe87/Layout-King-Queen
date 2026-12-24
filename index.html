@@ -106,6 +106,10 @@
     table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 680px; }
     th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
     th { background: #f8fafc; font-size: 12px; color: var(--muted); }
+    .badge-over { color: #065f46; background: #d1fae5; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .badge-kurang { color: #991b1b; background: #fee2e2; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .badge-lunas { color: #1e40af; background: #dbeafe; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+
     .alert-warn { margin-bottom: 12px; padding: 10px 14px; border-radius: 9px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 13px; display: none; }
     .exec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
     @media (max-width: 900px) { .exec-grid { grid-template-columns: 1fr; } }
@@ -129,27 +133,27 @@
     .menu-row { display: grid; grid-template-columns: 1fr 74px 96px 28px; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 12.5px; }
     .summary-box { margin-top: 10px; padding: 10px 12px; border-radius: 9px; background: #eff6ff; border: 1px solid #bfdbfe; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 12px; }
     .summary-box strong { display: block; font-size: 13.5px; color: var(--navy); }
-    .email-status { margin-top: 8px; font-size: 12px; color: #065f46; min-height: 16px; }
+    .email-status { margin-top: 8px; font-size: 12px; color: #92400e; min-height: 16px; }
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
     .btn-sec { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 600; cursor: pointer; font-size: 12px; }
     .btn-mini { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; font-size: 11.5px; }
 
-    /* CONFIRMATION LETTER (SINGLE PAGE, NO QR/BARCODE, MATCHING REFERENCE) */
+    /* CONFIRMATION LETTER */
     .letter-shell { background: #fff; border-radius: 14px; overflow: hidden; max-width: 720px; width: 100%; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
     .letter-topbar { background: var(--navy); color: #fff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; }
     .letter-sheet { padding: 24px 28px; background: #fff; color: #1e293b; }
     .letter-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 16px; flex-wrap: wrap; }
     .letter-brand { display: flex; align-items: center; gap: 12px; }
     .letter-brand img { height: 52px; width: auto; object-fit: contain; }
-    .letter-hotel-name { font-weight: 900; font-size: 14px; color: var(--navy); letter-spacing: .2px; }
+    .letter-hotel-name { font-weight: 900; font-size: 14px; color: var(--navy); }
     .letter-hotel-meta { font-size: 11px; color: #64748b; line-height: 1.45; }
     .letter-title-right { text-align: right; }
-    .letter-title-right .cl-heading { font-weight: 900; font-size: 15px; color: var(--navy); letter-spacing: .4px; }
+    .letter-title-right .cl-heading { font-weight: 900; font-size: 15px; color: var(--navy); }
     .letter-title-right .cl-sub { font-size: 10.5px; font-weight: 800; color: var(--gold); text-transform: uppercase; margin-top: 2px; }
     .letter-title-right .cl-ref { font-size: 10.5px; color: #475569; margin-top: 4px; font-weight: 700; }
     .letter-meta-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
     .letter-greeting { font-size: 12.5px; color: #334155; line-height: 1.55; margin-bottom: 14px; }
-    .cl-grid { width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; margin-bottom: 14px; min-width: 0; }
+    .cl-grid { width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1; margin-bottom: 14px; min-width: 0; }
     .cl-grid th, .cl-grid td { border: 1px solid #cbd5e1; padding: 8px 11px; font-size: 12px; vertical-align: top; }
     .cl-grid th { width: 34%; background: #f8fafc; color: #334155; font-weight: 700; text-align: left; }
     .cl-grid td { color: #0f172a; font-weight: 600; }
@@ -288,7 +292,7 @@
           <div class="exec-grid">
             <div class="exec-card"><div class="lbl">Gross Menu / Consumption</div><div class="val" id="exec-gross">Rp 0</div></div>
             <div class="exec-card"><div class="lbl">Total Collected DP + FDC</div><div class="val" id="exec-dp">Rp 0</div></div>
-            <div class="exec-card"><div class="lbl">Outstanding Balance</div><div class="val" id="exec-bal">Rp 0</div></div>
+            <div class="exec-card"><div class="lbl">Net Kurang (Remaining)</div><div class="val" id="exec-bal">Rp 0</div></div>
           </div>
           <div class="charts-grid">
             <div class="chart-box"><h4>Revenue &amp; DP Breakdown</h4><canvas id="chart-rev" height="190"></canvas></div>
@@ -325,7 +329,7 @@
       <div class="summary-box">
         <div><span>Total Menu</span><strong id="calc-total">Rp 0</strong></div>
         <div><span>DP Masuk</span><strong id="calc-dp">Rp 0</strong></div>
-        <div><span>Balance (Auto)</span><strong id="calc-bal">Rp 0</strong></div>
+        <div><span id="calc-bal-label">Balance (Auto)</span><strong id="calc-bal">Rp 0</strong></div>
       </div>
 
       <div class="email-status" id="email-status"></div>
@@ -339,7 +343,7 @@
     </form>
   </div>
 
-  <!-- MODAL CONFIRMATION LETTER (SINGLE SHEET, NO QR/BARCODE, DIRECT SEND EMAIL) -->
+  <!-- MODAL CONFIRMATION LETTER -->
   <div class="modal-backdrop" id="letter-modal">
     <div class="letter-shell">
       <div class="letter-topbar">
@@ -355,7 +359,7 @@
           <button type="button" class="btn-sec" id="btn-copy-letter">Copy Email</button>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;width:100%;justify-content:space-between;align-items:center;">
-          <span id="letter-status" style="font-size:12px;color:#065f46;font-weight:600;"></span>
+          <span id="letter-status" style="font-size:12px;color:#92400e;font-weight:600;"></span>
           <div style="display:flex;gap:8px;">
             <button type="button" class="btn-primary" style="width:auto;padding:8px 14px;" id="btn-print-letter">Print / Save PDF</button>
             <button type="button" class="btn-sec" id="btn-close-letter">Close</button>
@@ -383,6 +387,7 @@
   <script>
     const SUPABASE_URL = "https://hupvhnvztvzqbdhuukpt.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_AvLLrrZ0-7F2_AXjC1LQhg_H_bolEmB";
+    // WAJIB diisi URL Google Apps Script / Edge Function agar auto-kirim tanpa buka mail client
     const ROOFTOP_EMAIL_WEBHOOK_URL = window.ROOFTOP_EMAIL_WEBHOOK_URL || "";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
     const POS_STORAGE_KEY = "rt_nye27_pos_v5";
@@ -407,6 +412,15 @@
     let state = { bookings: [], fdc: [], positions: [], menu: [], locked: true, query: "", token: null, customPos: loadCustomPos(), draggingId: null, activeLetterPayload: null };
     let chartRev = null, chartZone = null;
     const fmtRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+
+    function getBalanceInfo(total, dp) {
+      const t = Number(total || 0);
+      const d = Number(dp || 0);
+      const diff = d - t; // positif = OVER, negatif = KURANG
+      if (diff > 0) return { balance: diff, status: "OVER", label: `Over ${fmtRp(diff)}`, badge: `<span class="badge-over">Over ${fmtRp(diff)}</span>` };
+      if (diff < 0) return { balance: Math.abs(diff), status: "KURANG", label: `Kurang ${fmtRp(Math.abs(diff))}`, badge: `<span class="badge-kurang">Kurang ${fmtRp(Math.abs(diff))}</span>` };
+      return { balance: 0, status: "LUNAS", label: "Rp 0 (Lunas)", badge: `<span class="badge-lunas">Rp 0 (Lunas)</span>` };
+    }
 
     function loadCustomPos() { try { return JSON.parse(localStorage.getItem(POS_STORAGE_KEY) || "{}"); } catch (_) { return {}; } }
     function saveCustomPos(o) { try { localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(o)); } catch (_) {} }
@@ -533,7 +547,10 @@
       const fdcAmt = state.fdc.reduce((s, r) => s + Number(r.amount || r.dp || 0), 0);
       const totalDp = bookingDp + fdcAmt;
       const totalGross = state.bookings.reduce((s, r) => s + Number(r.total_amount ?? r.dp ?? 0), 0) + fdcAmt;
-      const totalBalance = state.bookings.reduce((s, r) => s + Number(r.balance || 0), 0);
+      const netKurang = state.bookings.reduce((s, r) => {
+        const info = getBalanceInfo(r.total_amount ?? r.dp ?? 0, r.dp ?? 0);
+        return s + (info.status === "KURANG" ? info.balance : 0);
+      }, 0);
       const tablePax = state.bookings.reduce((s, r) => s + Number(r.pax || 0), 0);
       const fdcPax = state.fdc.reduce((s, r) => s + Number(r.pax || 0), 0);
       const loungeBookings = state.bookings.filter(r => String(r.table_id || "").toUpperCase().startsWith("L"));
@@ -579,24 +596,28 @@
         };
         div.onclick = () => {
           if (!state.locked) return;
+          const info = b ? getBalanceInfo(b.total_amount ?? b.dp ?? 0, b.dp ?? 0) : null;
           document.getElementById("selected-info").textContent = b
-            ? `${tableId} — ${b.guest_name} (${b.pax} pax) • DP ${fmtRp(b.dp)} • Bal ${fmtRp(b.balance)}`
+            ? `${tableId} — ${b.guest_name} (${b.pax} pax) • DP ${fmtRp(b.dp)} • ${info.label}`
             : `${tableId} — Available`;
           openBookingModal(b || { table_id: tableId });
         };
         overlay.appendChild(div);
       });
 
-      document.getElementById("manifest-tbody").innerHTML = filteredBookings.map(r => `
-        <tr>
-          <td><strong>${r.table_id || ""}</strong></td><td>${r.guest_name || ""}</td><td>${r.guest_email || "-"}</td><td>${r.guest_phone || ""}</td><td>${r.category || ""}</td>
-          <td>${r.pax ?? 0}</td><td>${fmtRp(r.total_amount ?? r.dp)}</td><td>${fmtRp(r.dp)}</td><td>${fmtRp(r.balance)}</td><td>${r.arrival_time || "-"}</td>
-          <td style="white-space:nowrap;">
-            <button class="btn-sec" onclick='openBookingModal(${JSON.stringify(r).replace(/'/g, "&#39;")})'>Edit</button>
-            <button class="btn-mini" onclick='renderConfirmationLetter(${JSON.stringify(r).replace(/'/g, "&#39;")})'>CL</button>
-          </td>
-        </tr>
-      `).join("") || `<tr><td colspan="11">Tidak ada data booking.</td></tr>`;
+      document.getElementById("manifest-tbody").innerHTML = filteredBookings.map(r => {
+        const info = getBalanceInfo(r.total_amount ?? r.dp ?? 0, r.dp ?? 0);
+        return `
+          <tr>
+            <td><strong>${r.table_id || ""}</strong></td><td>${r.guest_name || ""}</td><td>${r.guest_email || "-"}</td><td>${r.guest_phone || ""}</td><td>${r.category || ""}</td>
+            <td>${r.pax ?? 0}</td><td>${fmtRp(r.total_amount ?? r.dp)}</td><td>${fmtRp(r.dp)}</td><td>${info.badge}</td><td>${r.arrival_time || "-"}</td>
+            <td style="white-space:nowrap;">
+              <button class="btn-sec" onclick='openBookingModal(${JSON.stringify(r).replace(/'/g, "&#39;")})'>Edit</button>
+              <button class="btn-mini" onclick='renderConfirmationLetter(${JSON.stringify(r).replace(/'/g, "&#39;")})'>CL</button>
+            </td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="11">Tidak ada data booking.</td></tr>`;
 
       document.getElementById("fdc-tbody").innerHTML = state.fdc.map(r => `
         <tr><td>${r.ticket_code || r.id || ""}</td><td>${r.guest_name || ""}</td><td>${r.pax ?? 0}</td><td>${fmtRp(r.amount || r.dp)}</td><td>${r.status || "-"}</td></tr>
@@ -613,21 +634,21 @@
 
       document.getElementById("exec-gross").textContent = fmtRp(totalGross);
       document.getElementById("exec-dp").textContent = fmtRp(totalDp);
-      document.getElementById("exec-bal").textContent = fmtRp(totalBalance);
+      document.getElementById("exec-bal").textContent = fmtRp(netKurang);
       document.getElementById("exec-tbody").innerHTML = `
-        <tr><td>Cockpit Deck (C)</td><td>${cockpitCnt} meja / ${cockpitPax} pax</td><td>${fmtRp(cockpitGross)}</td><td>${fmtRp(cockpitBookings.reduce((s, r) => s + Number(r.dp || 0), 0))}</td><td>${fmtRp(cockpitBookings.reduce((s, r) => s + Number(r.balance || 0), 0))}</td></tr>
-        <tr><td>Lounge Deck (L)</td><td>${loungeCnt} meja / ${loungePax} pax</td><td>${fmtRp(loungeGross)}</td><td>${fmtRp(loungeBookings.reduce((s, r) => s + Number(r.dp || 0), 0))}</td><td>${fmtRp(loungeBookings.reduce((s, r) => s + Number(r.balance || 0), 0))}</td></tr>
+        <tr><td>Cockpit Deck (C)</td><td>${cockpitCnt} meja / ${cockpitPax} pax</td><td>${fmtRp(cockpitGross)}</td><td>${fmtRp(cockpitBookings.reduce((s, r) => s + Number(r.dp || 0), 0))}</td><td>${fmtRp(cockpitBookings.reduce((s, r) => { const i = getBalanceInfo(r.total_amount ?? r.dp ?? 0, r.dp ?? 0); return s + (i.status === "KURANG" ? i.balance : 0); }, 0))}</td></tr>
+        <tr><td>Lounge Deck (L)</td><td>${loungeCnt} meja / ${loungePax} pax</td><td>${fmtRp(loungeGross)}</td><td>${fmtRp(loungeBookings.reduce((s, r) => s + Number(r.dp || 0), 0))}</td><td>${fmtRp(loungeBookings.reduce((s, r) => { const i = getBalanceInfo(r.total_amount ?? r.dp ?? 0, r.dp ?? 0); return s + (i.status === "KURANG" ? i.balance : 0); }, 0))}</td></tr>
         <tr><td>FDC Tickets</td><td>${state.fdc.length} tiket / ${fdcPax} pax</td><td>${fmtRp(fdcAmt)}</td><td>${fmtRp(fdcAmt)}</td><td>Rp 0</td></tr>
       `;
-      renderCharts({ bookingDp, fdcAmt, totalBalance, cockpitPax, loungePax, fdcPax });
+      renderCharts({ bookingDp, fdcAmt, netKurang, cockpitPax, loungePax, fdcPax });
     }
 
-    function renderCharts({ bookingDp, fdcAmt, totalBalance, cockpitPax, loungePax, fdcPax }) {
+    function renderCharts({ bookingDp, fdcAmt, netKurang, cockpitPax, loungePax, fdcPax }) {
       if (typeof Chart === "undefined") return;
       if (chartRev) chartRev.destroy();
       if (chartZone) chartZone.destroy();
       chartRev = new Chart(document.getElementById("chart-rev"), {
-        type: "bar", data: { labels: ["Table DP", "FDC Revenue", "Balance"], datasets: [{ data: [bookingDp, fdcAmt, totalBalance], backgroundColor: ["#092c54", "#059669", "#d97706"] }] },
+        type: "bar", data: { labels: ["Table DP", "FDC Revenue", "Kurang"], datasets: [{ data: [bookingDp, fdcAmt, netKurang], backgroundColor: ["#092c54", "#059669", "#d97706"] }] },
         options: { responsive: true, plugins: { legend: { display: false } } }
       });
       chartZone = new Chart(document.getElementById("chart-zone"), {
@@ -678,11 +699,13 @@
     function recalcBooking() {
       const { total } = collectOrderItems();
       const dp = Number(document.getElementById("m-dp").value || 0);
-      const bal = Math.max(0, total - dp);
+      const info = getBalanceInfo(total, dp);
       document.getElementById("calc-total").textContent = fmtRp(total);
       document.getElementById("calc-dp").textContent = fmtRp(dp);
-      document.getElementById("calc-bal").textContent = fmtRp(bal);
-      return { total, dp, bal };
+      document.getElementById("calc-bal-label").textContent = info.status === "OVER" ? "Balance (Over)" : info.status === "KURANG" ? "Balance (Kurang)" : "Balance (Lunas)";
+      document.getElementById("calc-bal").textContent = info.label;
+      document.getElementById("calc-bal").style.color = info.status === "OVER" ? "#059669" : info.status === "KURANG" ? "#e11d48" : "#092c54";
+      return { total, dp, balance: info.balance, status: info.status, label: info.label };
     }
 
     document.getElementById("btn-add-order-row").addEventListener("click", () => addOrderRow());
@@ -707,7 +730,7 @@
 
     function buildCurrentPayload() {
       const { items, total } = collectOrderItems();
-      const { dp, bal } = recalcBooking();
+      const { dp, balance, status, label } = recalcBooking();
       return {
         table_id: tableSelect.value,
         guest_name: document.getElementById("m-guest").value.trim(),
@@ -715,21 +738,24 @@
         guest_phone: document.getElementById("m-phone").value.trim(),
         category: document.getElementById("m-cat").value.trim(),
         pax: Number(document.getElementById("m-pax").value || 0),
-        total_amount: total, dp, balance: bal, cart_items: items,
+        total_amount: total, dp, balance, balance_status: status, balance_label: label, cart_items: items,
         arrival_time: document.getElementById("m-arrival").value.trim()
       };
     }
 
-    /* CONFIRMATION LETTER (SINGLE SHEET, NO BARCODE/QR) */
+    /* CONFIRMATION LETTER */
     const letterModal = document.getElementById("letter-modal");
     function renderConfirmationLetter(raw) {
-      const p = { ...raw, cart_items: parseItems(raw) };
+      const items = parseItems(raw);
+      const total = Number(raw.total_amount ?? raw.dp ?? 0);
+      const dp = Number(raw.dp ?? 0);
+      const info = getBalanceInfo(total, dp);
+      const p = { ...raw, cart_items: items, total_amount: total, dp, balance: info.balance, balance_status: info.status, balance_label: info.label };
       state.activeLetterPayload = p;
+
       const refCode = `PHB-NYE27-${p.table_id}-${String(Date.now()).slice(-6)}`;
       const issuedDate = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Makassar" });
-      const menuList = (p.cart_items || []).length
-        ? p.cart_items.map(i => `${i.name} (${i.qty}x — ${fmtRp(i.subtotal)})`).join(", ")
-        : "Table Reservation / Deposit";
+      const menuList = items.length ? items.map(i => `${i.name} (${i.qty}x — ${fmtRp(i.subtotal)})`).join(", ") : "Table Reservation / Deposit";
 
       document.getElementById("letter-content").innerHTML = `
         <div class="letter-header">
@@ -753,7 +779,7 @@
         </div>
 
         <p class="letter-greeting">
-          Warmest greetings from Platinum Hotel &amp; Convention Hall Balikpapan. Thank you for choosing to celebrate the New Year with us. We are delighted to formally confirm your table reservation for <strong>Rooftop NYE 2027</strong> at <strong>Rooftop Bar &amp; Lounge</strong>, as detailed below:
+          Warmest greetings from Platinum Hotel &amp; Convention Hall Balikpapan. We are delighted to formally confirm your table reservation for <strong>Rooftop NYE 2027</strong> at <strong>Rooftop Bar &amp; Lounge</strong>:
         </p>
 
         <table class="cl-grid">
@@ -764,13 +790,13 @@
           <tr><th>Party Size Breakdown</th><td>${p.pax || 0} Pax</td></tr>
           <tr><th>Event Date &amp; Arrival Time</th><td>31 December 2026 • ${p.arrival_time || "20:00 WITA"}</td></tr>
           <tr><th>Selected Menu / Package</th><td>${menuList}</td></tr>
-          <tr><th>Total / DP / Balance</th><td>Total: ${fmtRp(p.total_amount ?? p.dp)} | DP: ${fmtRp(p.dp)} | Balance: ${fmtRp(p.balance)}</td></tr>
+          <tr><th>Total / DP / Balance</th><td>Total: ${fmtRp(total)} | DP: ${fmtRp(dp)} | Balance: <strong>${info.label}</strong></td></tr>
           <tr><th>Event Venue</th><td>Rooftop Bar &amp; Lounge – Platinum Hotel Balikpapan</td></tr>
         </table>
 
         <div class="cl-notes">
           1. Kindly present this Confirmation Letter at Rooftop Bar &amp; Lounge entrance upon arrival.<br/>
-          2. Any remaining balance can be settled prior to or during check-in at the venue.
+          2. ${info.status === "KURANG" ? `Remaining balance (${fmtRp(info.balance)}) can be settled upon arrival.` : info.status === "OVER" ? `Overpayment (${fmtRp(info.balance)}) is noted as credit/voucher.` : "Reservation payment is settled."}
         </div>
 
         <div class="cl-sign">
@@ -792,6 +818,9 @@
       const toEmail = (overrideEmail || payload.guest_email || "").trim();
       if (!toEmail) { targetStatusEl.textContent = "Isi alamat email tamu terlebih dahulu."; return false; }
 
+      const total = Number(payload.total_amount ?? payload.dp ?? 0);
+      const dp = Number(payload.dp ?? 0);
+      const info = getBalanceInfo(total, dp);
       const subject = `NYE 2027 Confirmation Letter — Table ${payload.table_id} (${payload.guest_name})`;
       const textBody =
         `PLATINUM HOTEL & CONVENTION HALL BALIKPAPAN\n` +
@@ -800,25 +829,32 @@
         `Table: ${payload.table_id} (${payload.category || "-"})\n` +
         `Pax: ${payload.pax}\n` +
         `Arrival: ${payload.arrival_time || "20:00 WITA"}\n` +
-        `Total Menu: ${fmtRp(payload.total_amount ?? payload.dp)}\n` +
-        `DP Paid: ${fmtRp(payload.dp)}\n` +
-        `Balance: ${fmtRp(payload.balance)}`;
+        `Total Menu: ${fmtRp(total)}\n` +
+        `DP Paid: ${fmtRp(dp)}\n` +
+        `Balance: ${info.label}`;
 
-      if (ROOFTOP_EMAIL_WEBHOOK_URL) {
-        targetStatusEl.textContent = `Mengirim email ke ${toEmail}...`;
-        try {
-          await fetch(ROOFTOP_EMAIL_WEBHOOK_URL, {
-            method: "POST", mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ ...payload, to: toEmail, subject, textBody, html: document.getElementById("letter-content")?.innerHTML || "" })
-          });
-          targetStatusEl.textContent = `Email konfirmasi terkirim ke ${toEmail}.`;
-          return true;
-        } catch (_) {}
+      if (!ROOFTOP_EMAIL_WEBHOOK_URL) {
+        targetStatusEl.style.color = "#991b1b";
+        targetStatusEl.textContent = `Auto-kirim belum aktif (ROOFTOP_EMAIL_WEBHOOK_URL kosong). Klik Open Gmail untuk mengirim ke ${toEmail}.`;
+        return false;
       }
-      window.open(`mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(textBody)}`, "_blank");
-      targetStatusEl.textContent = `Email siap dikirim ke ${toEmail} (atur ROOFTOP_EMAIL_WEBHOOK_URL untuk kirim otomatis tanpa buka mail client).`;
-      return true;
+
+      targetStatusEl.style.color = "#065f46";
+      targetStatusEl.textContent = `Mengirim email ke ${toEmail}...`;
+      try {
+        const resp = await fetch(ROOFTOP_EMAIL_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...payload, to: toEmail, subject, textBody, balance_label: info.label })
+        });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        targetStatusEl.textContent = `Email konfirmasi terkirim ke ${toEmail}.`;
+        return true;
+      } catch (err) {
+        targetStatusEl.style.color = "#991b1b";
+        targetStatusEl.textContent = `Gagal auto-kirim ke ${toEmail}: ${err.message}.`;
+        return false;
+      }
     }
 
     document.getElementById("btn-send-email").addEventListener("click", () => sendConfirmationEmail(buildCurrentPayload(), "", emailStatus));
@@ -829,12 +865,14 @@
     document.getElementById("btn-letter-gmail").addEventListener("click", () => {
       const p = state.activeLetterPayload || buildCurrentPayload();
       const to = encodeURIComponent((document.getElementById("letter-to-email").value || p.guest_email || "").trim());
+      const info = getBalanceInfo(p.total_amount ?? p.dp ?? 0, p.dp ?? 0);
       const su = encodeURIComponent(`NYE 2027 Confirmation Letter — Table ${p.table_id}`);
-      const body = encodeURIComponent(`Dear ${p.guest_name},\nTable ${p.table_id} (${p.pax} Pax) confirmed for 31 December 2026.`);
+      const body = encodeURIComponent(`Dear ${p.guest_name},\nTable ${p.table_id} (${p.pax} Pax) confirmed for 31 December 2026.\nTotal: ${fmtRp(p.total_amount ?? p.dp)} | DP: ${fmtRp(p.dp)} | Balance: ${info.label}`);
       window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}&body=${body}`, "_blank");
     });
     document.getElementById("btn-copy-letter").addEventListener("click", async () => {
       await navigator.clipboard?.writeText(document.getElementById("letter-content").innerText).catch(() => {});
+      document.getElementById("letter-status").style.color = "#065f46";
       document.getElementById("letter-status").textContent = "Isi Confirmation Letter disalin.";
     });
 
@@ -848,8 +886,14 @@
         "Authorization": `Bearer ${state.token || SUPABASE_PUBLISHABLE_KEY}`,
         "Prefer": "resolution=merge-duplicates,return=representation"
       };
+      const dbPayload = {
+        table_id: payload.table_id, guest_name: payload.guest_name, guest_email: payload.guest_email,
+        guest_phone: payload.guest_phone, category: payload.category, pax: payload.pax,
+        total_amount: payload.total_amount, dp: payload.dp, balance: payload.balance,
+        cart_items: payload.cart_items, arrival_time: payload.arrival_time
+      };
       let r = await fetch(`${SUPABASE_URL}/rest/v1/rt_table_bookings?on_conflict=table_id`, {
-        method: "POST", headers, body: JSON.stringify(payload)
+        method: "POST", headers, body: JSON.stringify(dbPayload)
       });
       if (r.ok) return { ok: true, fallback: false };
       const err = await r.json().catch(() => ({}));
@@ -877,7 +921,9 @@
       }
       if (payload.guest_email) await sendConfirmationEmail(payload, "", emailStatus);
       await loadAllData(state.token);
-      setTimeout(() => bookingModal.classList.remove("open"), 900);
+      if (!payload.guest_email || ROOFTOP_EMAIL_WEBHOOK_URL) {
+        setTimeout(() => bookingModal.classList.remove("open"), 900);
+      }
     });
 
     const menuModal = document.getElementById("menu-modal");
@@ -906,8 +952,11 @@
     });
 
     document.getElementById("btn-export-csv").addEventListener("click", () => {
-      const rows = [["table_id", "guest_name", "guest_email", "guest_phone", "category", "pax", "total_amount", "dp", "balance", "arrival_time"]];
-      state.bookings.forEach(r => rows.push([r.table_id, r.guest_name, r.guest_email, r.guest_phone, r.category, r.pax, r.total_amount ?? r.dp, r.dp, r.balance, r.arrival_time]));
+      const rows = [["table_id", "guest_name", "guest_email", "guest_phone", "category", "pax", "total_amount", "dp", "balance_status", "balance", "arrival_time"]];
+      state.bookings.forEach(r => {
+        const info = getBalanceInfo(r.total_amount ?? r.dp ?? 0, r.dp ?? 0);
+        rows.push([r.table_id, r.guest_name, r.guest_email, r.guest_phone, r.category, r.pax, r.total_amount ?? r.dp, r.dp, info.status, info.balance, r.arrival_time]);
+      });
       const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = "nye-2027-manifest.csv"; a.click();
     });
