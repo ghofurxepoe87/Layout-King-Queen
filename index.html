@@ -133,7 +133,7 @@
     .menu-row { display: grid; grid-template-columns: 1fr 74px 96px 28px; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 12.5px; }
     .summary-box { margin-top: 10px; padding: 10px 12px; border-radius: 9px; background: #eff6ff; border: 1px solid #bfdbfe; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 12px; }
     .summary-box strong { display: block; font-size: 13.5px; color: var(--navy); }
-    .email-status { margin-top: 8px; font-size: 12px; color: #92400e; min-height: 16px; }
+    .email-status { margin-top: 8px; font-size: 12px; color: #065f46; min-height: 16px; }
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
     .btn-sec { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 600; cursor: pointer; font-size: 12px; }
     .btn-mini { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; font-size: 11.5px; }
@@ -359,7 +359,7 @@
           <button type="button" class="btn-sec" id="btn-copy-letter">Copy Email</button>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;width:100%;justify-content:space-between;align-items:center;">
-          <span id="letter-status" style="font-size:12px;color:#92400e;font-weight:600;"></span>
+          <span id="letter-status" style="font-size:12px;color:#065f46;font-weight:600;"></span>
           <div style="display:flex;gap:8px;">
             <button type="button" class="btn-primary" style="width:auto;padding:8px 14px;" id="btn-print-letter">Print / Save PDF</button>
             <button type="button" class="btn-sec" id="btn-close-letter">Close</button>
@@ -387,8 +387,7 @@
   <script>
     const SUPABASE_URL = "https://hupvhnvztvzqbdhuukpt.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_AvLLrrZ0-7F2_AXjC1LQhg_H_bolEmB";
-    // WAJIB diisi URL Google Apps Script / Edge Function agar auto-kirim tanpa buka mail client
-    const ROOFTOP_EMAIL_WEBHOOK_URL = window.ROOFTOP_EMAIL_WEBHOOK_URL || "";
+    const ROOFTOP_EMAIL_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz96cvkVo03EmezWJS7c1MHkiE8EO5FEJa69vu2xZX_whownt0sGdn06Vm337Pb5sL0/exec";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
     const POS_STORAGE_KEY = "rt_nye27_pos_v5";
 
@@ -416,7 +415,7 @@
     function getBalanceInfo(total, dp) {
       const t = Number(total || 0);
       const d = Number(dp || 0);
-      const diff = d - t; // positif = OVER, negatif = KURANG
+      const diff = d - t;
       if (diff > 0) return { balance: diff, status: "OVER", label: `Over ${fmtRp(diff)}`, badge: `<span class="badge-over">Over ${fmtRp(diff)}</span>` };
       if (diff < 0) return { balance: Math.abs(diff), status: "KURANG", label: `Kurang ${fmtRp(Math.abs(diff))}`, badge: `<span class="badge-kurang">Kurang ${fmtRp(Math.abs(diff))}</span>` };
       return { balance: 0, status: "LUNAS", label: "Rp 0 (Lunas)", badge: `<span class="badge-lunas">Rp 0 (Lunas)</span>` };
@@ -733,12 +732,13 @@
       const { dp, balance, status, label } = recalcBooking();
       return {
         table_id: tableSelect.value,
+        table_label: `Table ${tableSelect.value}`,
         guest_name: document.getElementById("m-guest").value.trim(),
         guest_email: document.getElementById("m-email").value.trim(),
         guest_phone: document.getElementById("m-phone").value.trim(),
         category: document.getElementById("m-cat").value.trim(),
         pax: Number(document.getElementById("m-pax").value || 0),
-        total_amount: total, dp, balance, balance_status: status, balance_label: label, cart_items: items,
+        total_amount: total, total_konsumsi: total, dp, balance, balance_status: status, balance_label: label, cart_items: items,
         arrival_time: document.getElementById("m-arrival").value.trim()
       };
     }
@@ -747,13 +747,13 @@
     const letterModal = document.getElementById("letter-modal");
     function renderConfirmationLetter(raw) {
       const items = parseItems(raw);
-      const total = Number(raw.total_amount ?? raw.dp ?? 0);
+      const total = Number(raw.total_amount ?? raw.total_konsumsi ?? raw.dp ?? 0);
       const dp = Number(raw.dp ?? 0);
       const info = getBalanceInfo(total, dp);
-      const p = { ...raw, cart_items: items, total_amount: total, dp, balance: info.balance, balance_status: info.status, balance_label: info.label };
+      const docRef = raw.doc_ref || `PHB-RT-NYE27-${raw.table_id}-${String(Date.now()).slice(-6)}`;
+      const p = { ...raw, doc_ref: docRef, cart_items: items, total_amount: total, total_konsumsi: total, dp, balance: info.balance, balance_status: info.status, balance_label: info.label };
       state.activeLetterPayload = p;
 
-      const refCode = `PHB-NYE27-${p.table_id}-${String(Date.now()).slice(-6)}`;
       const issuedDate = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Makassar" });
       const menuList = items.length ? items.map(i => `${i.name} (${i.qty}x — ${fmtRp(i.subtotal)})`).join(", ") : "Table Reservation / Deposit";
 
@@ -769,7 +769,7 @@
           <div class="letter-title-right">
             <div class="cl-heading">CONFIRMATION LETTER</div>
             <div class="cl-sub">ROOFTOP NYE 2027 • NEW YEAR'S EVE GALA</div>
-            <div class="cl-ref">Ref: ${refCode}</div>
+            <div class="cl-ref">Ref: ${docRef}</div>
           </div>
         </div>
 
@@ -816,43 +816,38 @@
 
     async function sendConfirmationEmail(payload, overrideEmail = "", targetStatusEl = emailStatus) {
       const toEmail = (overrideEmail || payload.guest_email || "").trim();
-      if (!toEmail) { targetStatusEl.textContent = "Isi alamat email tamu terlebih dahulu."; return false; }
+      if (!toEmail) { targetStatusEl.style.color = "#991b1b"; targetStatusEl.textContent = "Isi alamat email tamu terlebih dahulu."; return false; }
 
-      const total = Number(payload.total_amount ?? payload.dp ?? 0);
+      const total = Number(payload.total_amount ?? payload.total_konsumsi ?? payload.dp ?? 0);
       const dp = Number(payload.dp ?? 0);
       const info = getBalanceInfo(total, dp);
-      const subject = `NYE 2027 Confirmation Letter — Table ${payload.table_id} (${payload.guest_name})`;
-      const textBody =
-        `PLATINUM HOTEL & CONVENTION HALL BALIKPAPAN\n` +
-        `Confirmation Letter — Rooftop NYE 2027 (31 December 2026)\n\n` +
-        `Guest: ${payload.guest_name}\n` +
-        `Table: ${payload.table_id} (${payload.category || "-"})\n` +
-        `Pax: ${payload.pax}\n` +
-        `Arrival: ${payload.arrival_time || "20:00 WITA"}\n` +
-        `Total Menu: ${fmtRp(total)}\n` +
-        `DP Paid: ${fmtRp(dp)}\n` +
-        `Balance: ${info.label}`;
-
-      if (!ROOFTOP_EMAIL_WEBHOOK_URL) {
-        targetStatusEl.style.color = "#991b1b";
-        targetStatusEl.textContent = `Auto-kirim belum aktif (ROOFTOP_EMAIL_WEBHOOK_URL kosong). Klik Open Gmail untuk mengirim ke ${toEmail}.`;
-        return false;
-      }
+      const docRef = payload.doc_ref || `PHB-RT-NYE27-${payload.table_id}-${String(Date.now()).slice(-6)}`;
+      const subject = `Official Reservation Confirmation - Rooftop Bar & Lounge NYE 2027 (${payload.table_id})`;
 
       targetStatusEl.style.color = "#065f46";
-      targetStatusEl.textContent = `Mengirim email ke ${toEmail}...`;
+      targetStatusEl.textContent = `Mengirim email + PDF ke ${toEmail}...`;
       try {
-        const resp = await fetch(ROOFTOP_EMAIL_WEBHOOK_URL, {
+        await fetch(ROOFTOP_EMAIL_WEBHOOK_URL, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...payload, to: toEmail, subject, textBody, balance_label: info.label })
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            ...payload,
+            to: toEmail,
+            guest_email: toEmail,
+            doc_ref: docRef,
+            total_konsumsi: total,
+            balance: info.status === "OVER" ? info.balance : info.status === "KURANG" ? -info.balance : 0,
+            balance_status: info.status,
+            balance_label: info.label,
+            subject
+          })
         });
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        targetStatusEl.textContent = `Email konfirmasi terkirim ke ${toEmail}.`;
+        targetStatusEl.textContent = `Permintaan kirim email + PDF terkirim ke ${toEmail}.`;
         return true;
       } catch (err) {
         targetStatusEl.style.color = "#991b1b";
-        targetStatusEl.textContent = `Gagal auto-kirim ke ${toEmail}: ${err.message}.`;
+        targetStatusEl.textContent = `Gagal kirim ke ${toEmail}: ${err.message}.`;
         return false;
       }
     }
@@ -921,9 +916,7 @@
       }
       if (payload.guest_email) await sendConfirmationEmail(payload, "", emailStatus);
       await loadAllData(state.token);
-      if (!payload.guest_email || ROOFTOP_EMAIL_WEBHOOK_URL) {
-        setTimeout(() => bookingModal.classList.remove("open"), 900);
-      }
+      setTimeout(() => bookingModal.classList.remove("open"), 900);
     });
 
     const menuModal = document.getElementById("menu-modal");
