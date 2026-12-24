@@ -79,33 +79,28 @@
     .btn-sm { border: 1px solid rgba(255,255,255,.28); border-radius: 9px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; background: rgba(255,255,255,.15); color: #fff; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-sm:hover { background: rgba(255,255,255,.26); }
     .btn-sm.cyan { background: #0284c7; border-color: #38bdf8; color: #fff; }
-    .btn-sm.cyan:hover { background: #0369a1; }
     .btn-sm.gold { background: #f59e0b; color: #111827; border-color: #f59e0b; font-weight: 800; }
-    .btn-sm.gold:hover { background: #eab308; }
     .subbar { padding: 10px 18px; border-bottom: 1px solid var(--border); background: #f8fafc; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-size: 12.5px; }
     .legend { display: flex; gap: 14px; flex-wrap: wrap; }
     .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 5px; }
 
-    /* FLOOR MAP */
-    .floor-wrap { position: relative; background: #0b1424; width: 100%; overflow: hidden; touch-action: none; }
-    .floor-wrap img { width: 100%; height: auto; display: block; user-select: none; -webkit-user-drag: none; }
+    /* FLOOR MAP: LOCKED RATIO ACROSS PC, ANDROID & iOS */
+    .floor-wrap { position: relative; background: #0b1424; width: 100%; aspect-ratio: 1024 / 764; overflow: hidden; }
+    .floor-wrap img { width: 100%; height: 100%; object-fit: fill; display: block; user-select: none; -webkit-user-drag: none; }
     .floor-fallback { display: none; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 4; padding: 8px 14px; border-radius: 8px; font-size: 12px; color: #fef3c7; background: rgba(15,23,42,.9); border: 1px solid rgba(251,191,36,.45); }
     .table-overlay { position: absolute; inset: 0; }
     .t-pin {
       position: absolute; transform: translate(-50%, -50%);
-      width: clamp(22px, 2.6vw, 32px); height: clamp(22px, 2.6vw, 32px); border-radius: 999px;
-      display: grid; place-items: center; font-size: clamp(9px, 1vw, 11.5px); font-weight: 900;
-      color: #fff; background: rgba(9, 44, 84, .68); border: 2px solid rgba(255,255,255,.92);
-      cursor: pointer; user-select: none; z-index: 3; box-shadow: 0 2px 8px rgba(0,0,0,.45);
+      width: clamp(18px, 2.55vw, 31px); height: clamp(18px, 2.55vw, 31px); border-radius: 999px;
+      display: grid; place-items: center; font-size: clamp(7.5px, 0.95vw, 11px); font-weight: 900;
+      color: #fff; background: rgba(9, 44, 84, .88); border: 2px solid rgba(255,255,255,.95);
+      cursor: pointer; user-select: none; z-index: 3; box-shadow: 0 2px 7px rgba(0,0,0,.45);
     }
-    .t-pin:hover { transform: translate(-50%, -50%) scale(1.2); z-index: 8; }
-    .t-pin.booked { background: rgba(225, 29, 72, .94); border-color: #ffe4e6; box-shadow: 0 0 16px rgba(244,63,94,.95); z-index: 5; }
-    .t-pin.partial { background: rgba(217, 119, 6, .94); border-color: #fef3c7; z-index: 5; }
-    .t-pin.editable { outline: 2px dashed #38bdf8; cursor: grab; }
-    .t-pin.dragging { cursor: grabbing; z-index: 14; }
+    .t-pin:hover { transform: translate(-50%, -50%) scale(1.16); z-index: 8; }
+    .t-pin.booked { background: rgba(225, 29, 72, .96); border-color: #ffe4e6; box-shadow: 0 0 14px rgba(244,63,94,.95); z-index: 5; }
+    .t-pin.partial { background: rgba(217, 119, 6, .96); border-color: #fef3c7; z-index: 5; }
     .disclaimer { padding: 9px 14px; font-size: 12px; color: var(--muted); background: #f8fafc; border-top: 1px solid var(--border); text-align: center; }
 
-    /* MOBILE RESPONSIVE TOOLBAR & ACTION BUTTONS */
     @media (max-width: 768px) {
       .container { padding: 10px; }
       .panel-head { padding: 12px 14px; }
@@ -260,13 +255,11 @@
         <div class="panel-head">
           <div>
             <div style="font-weight:800;font-size:15px;">Interactive Rooftop Seating Layout (rt_table_bookings)</div>
-            <div style="font-size:12px;opacity:.9;">Pin di atas meja • Klik untuk booking, confirmation letter &amp; email</div>
+            <div style="font-size:12px;opacity:.9;">Posisi terkunci lintas PC, Android &amp; iOS • Klik pin untuk booking &amp; email</div>
           </div>
           <div class="panel-head-actions">
             <label class="btn-sm" style="cursor:pointer;">Ganti Denah<input type="file" id="floor-upload" accept="image/*" style="display:none;" /></label>
             <button class="btn-sm cyan" id="btn-download-jpg" type="button">Download JPG</button>
-            <button class="btn-sm" id="btn-lock" type="button">Precision Locked Layout</button>
-            <button class="btn-sm" id="btn-reset-pos" type="button">Reset Posisi</button>
             <button class="btn-sm gold" id="btn-reg" type="button">+ Register New Guest</button>
           </div>
         </div>
@@ -286,7 +279,7 @@
             <div class="floor-fallback" id="floor-fallback">denah.jpg belum termuat otomatis — klik <b>Ganti Denah</b>.</div>
             <div class="table-overlay" id="table-overlay"></div>
           </div>
-          <div class="disclaimer">*Pin marker ditempatkan di atas meja tanpa menutupi angka asli denah.jpg.</div>
+          <div class="disclaimer">*Pin terkunci presisi di atas meja untuk semua perangkat (PC, Android, iOS).</div>
         </div>
 
         <div class="view-box" id="view-manifest">
@@ -406,26 +399,28 @@
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_AvLLrrZ0-7F2_AXjC1LQhg_H_bolEmB";
     const ROOFTOP_EMAIL_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz96cvkVo03EmezWJS7c1MHkiE8EO5FEJa69vu2xZX_whownt0sGdn06Vm337Pb5sL0/exec";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-    const POS_STORAGE_KEY = "rt_nye27_pos_v5";
 
+    // Koordinat terkunci persis sesuai rooftop-nye-2027-denah.jpg (1024x764)
     const DEFAULT_POS = {
-      C1:  { x: 12.2, y: 51.0 }, C2:  { x: 17.8, y: 51.0 }, C3:  { x: 23.3, y: 51.0 },
-      C4:  { x: 7.5,  y: 66.0 }, C5:  { x: 12.5, y: 66.0 }, C6:  { x: 17.8, y: 66.0 }, C7:  { x: 23.2, y: 66.0 }, C8:  { x: 28.5, y: 66.0 },
-      C9:  { x: 7.5,  y: 78.2 }, C10: { x: 12.5, y: 78.2 }, C11: { x: 17.8, y: 78.2 }, C12: { x: 23.2, y: 78.2 }, C13: { x: 28.5, y: 78.2 },
-      L5:  { x: 50.5, y: 12.5 }, L6:  { x: 56.2, y: 12.5 }, L7:  { x: 62.2, y: 12.5 },
-      L1:  { x: 50.5, y: 27.2 }, L2:  { x: 59.5, y: 27.2 }, L3:  { x: 68.5, y: 27.2 },
-      L10: { x: 45.8, y: 40.8 }, L11: { x: 51.5, y: 40.8 }, L12: { x: 57.2, y: 40.8 }, L13: { x: 62.8, y: 40.8 },
-      L16: { x: 42.8, y: 58.8 }, L17: { x: 48.5, y: 58.8 }, L18: { x: 54.2, y: 58.8 }, L19: { x: 60.0, y: 58.8 }, L20: { x: 65.5, y: 58.8 },
-      L21: { x: 42.8, y: 75.8 }, L22: { x: 48.5, y: 75.8 }, L23: { x: 54.2, y: 75.8 }, L24: { x: 60.0, y: 75.8 }, L25: { x: 65.5, y: 75.8 },
-      L15: { x: 76.2, y: 53.5 }, L26: { x: 79.2, y: 75.8 }, L8:  { x: 78.2, y: 33.8 }, L9:  { x: 79.5, y: 40.8 },
-      L27: { x: 87.5, y: 40.8 }, L28: { x: 88.5, y: 48.8 }, L29: { x: 89.5, y: 56.8 }
+      L5:  { x: 51.6, y: 11.9 }, L6:  { x: 57.7, y: 11.9 }, L7:  { x: 65.0, y: 12.0 },
+      L1:  { x: 50.8, y: 27.9 }, L2:  { x: 60.7, y: 27.9 }, L3:  { x: 70.7, y: 27.9 },
+      L8:  { x: 80.5, y: 35.9 }, L9:  { x: 81.0, y: 42.4 },
+      L10: { x: 45.6, y: 42.8 }, L11: { x: 52.0, y: 42.7 }, L12: { x: 58.0, y: 42.2 }, L13: { x: 64.5, y: 42.7 },
+      L27: { x: 93.3, y: 41.5 }, L28: { x: 94.1, y: 50.5 }, L29: { x: 95.2, y: 60.2 },
+      C1:  { x: 10.7, y: 53.8 }, C2:  { x: 17.1, y: 54.2 }, C3:  { x: 23.4, y: 53.9 },
+      L15: { x: 78.0, y: 56.0 },
+      L16: { x: 42.9, y: 63.0 }, L17: { x: 49.4, y: 63.0 }, L18: { x: 55.6, y: 63.0 }, L19: { x: 61.7, y: 63.2 }, L20: { x: 68.3, y: 62.7 },
+      C4:  { x: 8.3,  y: 70.2 }, C5:  { x: 14.2, y: 70.3 }, C6:  { x: 20.2, y: 70.3 }, C7:  { x: 26.0, y: 70.5 }, C8:  { x: 32.0, y: 70.4 },
+      L21: { x: 42.7, y: 81.7 }, L22: { x: 49.7, y: 81.6 }, L23: { x: 56.4, y: 82.2 }, L24: { x: 62.3, y: 82.0 }, L25: { x: 69.3, y: 81.6 },
+      L26: { x: 82.1, y: 80.6 },
+      C9:  { x: 7.3,  y: 83.6 }, C10: { x: 20.0, y: 83.8 }, C11: { x: 32.2, y: 83.9 }, C12: { x: 37.6, y: 83.8 }, C13: { x: 37.6, y: 83.8 }
     };
 
     const FALLBACK_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="44"><rect width="96" height="44" rx="8" fill="#092c54"/><text x="48" y="27" text-anchor="middle" fill="#f59e0b" font-family="Arial,sans-serif" font-size="14" font-weight="800">PLATINUM</text></svg>`
     );
 
-    let state = { bookings: [], fdc: [], positions: [], menu: [], locked: true, query: "", token: null, customPos: loadCustomPos(), draggingId: null, activeLetterPayload: null };
+    let state = { bookings: [], fdc: [], positions: [], menu: [], query: "", token: null, activeLetterPayload: null };
     let chartRev = null, chartZone = null;
     const fmtRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 
@@ -437,9 +432,6 @@
       if (diff < 0) return { balance: Math.abs(diff), status: "KURANG", label: `Kurang ${fmtRp(Math.abs(diff))}`, badge: `<span class="badge-kurang">Kurang ${fmtRp(Math.abs(diff))}</span>` };
       return { balance: 0, status: "LUNAS", label: "Rp 0 (Lunas)", badge: `<span class="badge-lunas">Rp 0 (Lunas)</span>` };
     }
-
-    function loadCustomPos() { try { return JSON.parse(localStorage.getItem(POS_STORAGE_KEY) || "{}"); } catch (_) { return {}; } }
-    function saveCustomPos(o) { try { localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(o)); } catch (_) {} }
 
     document.querySelectorAll(".js-logo").forEach((img) => {
       img.onerror = () => { img.onerror = null; img.src = FALLBACK_LOGO_SVG; };
@@ -455,7 +447,7 @@
       if (f) { floorImg.src = URL.createObjectURL(f); floorImg.style.display = "block"; floorFallback.style.display = "none"; }
     });
 
-    /* DOWNLOAD DENAH JPG (TERMASUK PIN STATUS JIKA BISA DI-RENDER CANVAS) */
+    /* DOWNLOAD DENAH JPG */
     document.getElementById("btn-download-jpg").addEventListener("click", async () => {
       const src = floorImg.currentSrc || floorImg.src;
       if (!src) return;
@@ -463,36 +455,29 @@
       try {
         const img = new Image();
         img.crossOrigin = "anonymous";
-        await new Promise((resolve, reject) => {
-          img.onload = resolve;
-          img.onerror = reject;
-          img.src = src;
-        });
+        await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = src; });
 
         const canvas = document.createElement("canvas");
-        canvas.width = img.naturalWidth || 1280;
-        canvas.height = img.naturalHeight || 720;
+        canvas.width = 1024;
+        canvas.height = 764;
         const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
         const bookingMap = new Map(state.bookings.map(b => [String(b.table_id || "").trim().toUpperCase(), b]));
-        const posMap = getMergedPositions();
-        const r = Math.max(14, Math.round(canvas.width * 0.017));
-
-        posMap.forEach((pos, tableId) => {
+        Object.entries(DEFAULT_POS).forEach(([tableId, pos]) => {
           const b = bookingMap.get(tableId);
           const cx = (pos.x / 100) * canvas.width;
           const cy = (pos.y / 100) * canvas.height;
           ctx.beginPath();
-          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.arc(cx, cy, 16, 0, Math.PI * 2);
           ctx.fillStyle = b ? (Number(b.dp || 0) > 0 ? "#e11d48" : "#d97706") : "#092c54";
           ctx.fill();
-          ctx.lineWidth = Math.max(2, Math.round(r * 0.14));
+          ctx.lineWidth = 2.5;
           ctx.strokeStyle = "#ffffff";
           ctx.stroke();
 
           ctx.fillStyle = "#ffffff";
-          ctx.font = `800 ${Math.max(9, Math.round(r * 0.62))}px Arial, sans-serif`;
+          ctx.font = "900 10px Arial, sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillText(tableId, cx, cy);
@@ -502,21 +487,12 @@
           if (!blob) return;
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
-          a.href = url;
-          a.download = fileName;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
+          a.href = url; a.download = fileName; document.body.appendChild(a); a.click(); a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1500);
         }, "image/jpeg", 0.92);
       } catch (_) {
         const a = document.createElement("a");
-        a.href = src;
-        a.download = fileName;
-        a.target = "_blank";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        a.href = src; a.download = fileName; a.target = "_blank"; document.body.appendChild(a); a.click(); a.remove();
       }
     });
 
@@ -605,14 +581,6 @@
       renderAll();
     }
 
-    function getMergedPositions() {
-      const posMap = new Map(Object.entries(DEFAULT_POS));
-      Object.entries(state.customPos || {}).forEach(([k, v]) => {
-        if (DEFAULT_POS[k] && v?.x != null && v?.y != null) posMap.set(k, { x: Number(v.x), y: Number(v.y) });
-      });
-      return posMap;
-    }
-
     function parseItems(row) {
       if (Array.isArray(row?.cart_items)) return row.cart_items;
       if (typeof row?.cart_items === "string") { try { return JSON.parse(row.cart_items) || []; } catch (_) { return []; } }
@@ -650,33 +618,13 @@
       const overlay = document.getElementById("table-overlay");
       overlay.innerHTML = "";
       const bookingMap = new Map(state.bookings.map(b => [String(b.table_id || "").trim().toUpperCase(), b]));
-      const posMap = getMergedPositions();
 
-      posMap.forEach((pos, tableId) => {
+      Object.entries(DEFAULT_POS).forEach(([tableId, pos]) => {
         const b = bookingMap.get(tableId);
         const div = document.createElement("div");
-        div.className = "t-pin" + (b ? (Number(b.dp || 0) > 0 ? " booked" : " partial") : "") + (!state.locked ? " editable" : "");
+        div.className = "t-pin" + (b ? (Number(b.dp || 0) > 0 ? " booked" : " partial") : "");
         div.style.left = pos.x + "%"; div.style.top = pos.y + "%"; div.textContent = tableId;
-
-        div.onpointerdown = (ev) => {
-          if (state.locked) return;
-          ev.preventDefault(); state.draggingId = tableId; div.classList.add("dragging"); div.setPointerCapture(ev.pointerId);
-        };
-        div.onpointermove = (ev) => {
-          if (state.locked || state.draggingId !== tableId) return;
-          const rect = overlay.getBoundingClientRect();
-          const x = Math.max(1, Math.min(99, ((ev.clientX - rect.left) / rect.width) * 100));
-          const y = Math.max(1, Math.min(99, ((ev.clientY - rect.top) / rect.height) * 100));
-          div.style.left = x.toFixed(1) + "%"; div.style.top = y.toFixed(1) + "%";
-          state.customPos[tableId] = { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) };
-          document.getElementById("selected-info").textContent = `Kalibrasi ${tableId}: x=${x.toFixed(1)}%, y=${y.toFixed(1)}%`;
-        };
-        div.onpointerup = () => {
-          if (state.locked || state.draggingId !== tableId) return;
-          state.draggingId = null; div.classList.remove("dragging"); saveCustomPos(state.customPos);
-        };
         div.onclick = () => {
-          if (!state.locked) return;
           const info = b ? getBalanceInfo(b.total_amount ?? b.dp ?? 0, b.dp ?? 0) : null;
           document.getElementById("selected-info").textContent = b
             ? `${tableId} — ${b.guest_name} (${b.pax} pax) • DP ${fmtRp(b.dp)} • ${info.label}`
@@ -1056,8 +1004,6 @@
     });
     document.getElementById("search-box").addEventListener("input", (e) => { state.query = e.target.value; renderAll(); });
     document.getElementById("btn-sync").addEventListener("click", () => bootApp());
-    document.getElementById("btn-lock").addEventListener("click", (e) => { state.locked = !state.locked; e.target.textContent = state.locked ? "Precision Locked Layout" : "Unlock Layout (Drag Mode)"; renderAll(); });
-    document.getElementById("btn-reset-pos").addEventListener("click", () => { state.customPos = {}; saveCustomPos({}); document.getElementById("selected-info").textContent = "Posisi meja direset ke DEFAULT_POS"; renderAll(); });
 
     bootApp();
   </script>
