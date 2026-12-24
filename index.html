@@ -90,7 +90,7 @@
     .floor-fallback { display: none; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 4; padding: 8px 14px; border-radius: 8px; font-size: 12px; color: #fef3c7; background: rgba(15,23,42,.9); border: 1px solid rgba(251,191,36,.45); }
     .table-overlay { position: absolute; inset: 0; }
 
-    /* LARGER PIN BADGES OFFSET ABOVE TABLE LABELS SO ORIGINAL NUMBERS STAY CLEAR */
+    /* CALLOUT PIN BADGES OFFSET ABOVE TABLE LABELS */
     .t-pin {
       position: absolute; transform: translate(-50%, -125%);
       min-width: clamp(24px, 3vw, 36px); height: clamp(20px, 2.5vw, 28px); padding: 0 6px; border-radius: 999px;
@@ -228,9 +228,9 @@
       </div>
       <div class="top-actions">
         <span class="chip live" id="sync-status">Supabase Live</span>
-        <button class="chip" id="btn-sync">Sync</button>
+        <button class="chip" id="btn-sync" type="button">Sync</button>
         <span class="chip" id="clock-wita">--:--:-- WITA</span>
-        <button class="chip logout" id="btn-logout">Logout</button>
+        <button class="chip logout" id="btn-logout" type="button">Logout</button>
       </div>
     </header>
 
@@ -246,15 +246,15 @@
 
       <section class="toolbar">
         <div class="tabs">
-          <button class="tab-btn active" data-tab="floor">Rooftop Floor Map</button>
-          <button class="tab-btn" data-tab="manifest">Guest Manifest (<span id="cnt-manifest">0</span>)</button>
-          <button class="tab-btn" data-tab="fdc">FDC Tickets (<span id="cnt-fdc">0</span>)</button>
-          <button class="tab-btn menu-btn" data-tab="menu">Master Menu (<span id="cnt-menu">0</span>)</button>
-          <button class="tab-btn exec-btn" data-tab="exec">Executive Summary</button>
+          <button class="tab-btn active" data-tab="floor" type="button">Rooftop Floor Map</button>
+          <button class="tab-btn" data-tab="manifest" type="button">Guest Manifest (<span id="cnt-manifest">0</span>)</button>
+          <button class="tab-btn" data-tab="fdc" type="button">FDC Tickets (<span id="cnt-fdc">0</span>)</button>
+          <button class="tab-btn menu-btn" data-tab="menu" type="button">Master Menu (<span id="cnt-menu">0</span>)</button>
+          <button class="tab-btn exec-btn" data-tab="exec" type="button">Executive Summary</button>
         </div>
         <div class="toolbar-right">
           <input class="search-input" id="search-box" type="search" placeholder="Search guest / table / menu..." />
-          <button class="tab-btn" id="btn-export-csv">Export CSV</button>
+          <button class="tab-btn" id="btn-export-csv" type="button">Export CSV</button>
         </div>
       </section>
 
@@ -403,6 +403,7 @@
     const SUPABASE_URL = "https://hupvhnvztvzqbdhuukpt.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_AvLLrrZ0-7F2_AXjC1LQhg_H_bolEmB";
     const ROOFTOP_EMAIL_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz96cvkVo03EmezWJS7c1MHkiE8EO5FEJa69vu2xZX_whownt0sGdn06Vm337Pb5sL0/exec";
+    const ROOFTOP_WEBHOOK_SECRET = "PHB-NYE27-9941"; // Match VALID_WEBHOOK_SECRET in Code.gs
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
     // Locked coordinates aligned to rooftop-nye-2027-denah.jpg (1024x764) with C9-C13 evenly spaced above each table
@@ -433,15 +434,26 @@
     );
 
     let state = { bookings: [], fdc: [], positions: [], menu: [], query: "", token: null, activeLetterPayload: null };
+    const bookingById = new Map();
+    const menuById = new Map();
     let chartRev = null, chartZone = null;
     const fmtRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     function getBalanceInfo(total, dp) {
       const t = Number(total || 0);
       const d = Number(dp || 0);
       const diff = d - t;
-      if (diff > 0) return { balance: diff, status: "OVER", label: `Over ${fmtRp(diff)}`, badge: `<span class="badge-over">Over ${fmtRp(diff)}</span>` };
-      if (diff < 0) return { balance: Math.abs(diff), status: "KURANG", label: `Kurang ${fmtRp(Math.abs(diff))}`, badge: `<span class="badge-kurang">Kurang ${fmtRp(Math.abs(diff))}</span>` };
+      if (diff > 0) return { balance: diff, status: "OVER", label: `Over ${fmtRp(diff)}`, badge: `<span class="badge-over">Over ${esc(fmtRp(diff))}</span>` };
+      if (diff < 0) return { balance: Math.abs(diff), status: "KURANG", label: `Kurang ${fmtRp(Math.abs(diff))}`, badge: `<span class="badge-kurang">Kurang ${esc(fmtRp(Math.abs(diff)))}</span>` };
       return { balance: 0, status: "LUNAS", label: "Rp 0 (Settled)", badge: `<span class="badge-lunas">Rp 0 (Settled)</span>` };
     }
 
@@ -646,27 +658,55 @@
         overlay.appendChild(div);
       });
 
+      bookingById.clear();
       document.getElementById("manifest-tbody").innerHTML = filteredBookings.map(r => {
+        const key = String(r.table_id || "").trim().toUpperCase();
+        bookingById.set(key, r);
         const info = getBalanceInfo(r.total_amount ?? r.dp ?? 0, r.dp ?? 0);
         return `
           <tr>
-            <td><strong>${r.table_id || ""}</strong></td><td>${r.guest_name || ""}</td><td>${r.guest_email || "-"}</td><td>${r.guest_phone || ""}</td><td>${r.category || ""}</td>
-            <td>${r.pax ?? 0}</td><td>${fmtRp(r.total_amount ?? r.dp)}</td><td>${fmtRp(r.dp)}</td><td>${info.badge}</td><td>${r.arrival_time || "-"}</td>
+            <td><strong>${esc(r.table_id || "")}</strong></td>
+            <td>${esc(r.guest_name || "")}</td>
+            <td>${esc(r.guest_email || "-")}</td>
+            <td>${esc(r.guest_phone || "")}</td>
+            <td>${esc(r.category || "")}</td>
+            <td>${esc(r.pax ?? 0)}</td>
+            <td>${esc(fmtRp(r.total_amount ?? r.dp))}</td>
+            <td>${esc(fmtRp(r.dp))}</td>
+            <td>${info.badge}</td>
+            <td>${esc(r.arrival_time || "-")}</td>
             <td style="white-space:nowrap;">
-              <button class="btn-sec" onclick='openBookingModal(${JSON.stringify(r).replace(/'/g, "&#39;")})'>Edit</button>
-              <button class="btn-mini" onclick='renderConfirmationLetter(${JSON.stringify(r).replace(/'/g, "&#39;")})'>CL</button>
+              <button class="btn-sec js-edit-booking" data-key="${esc(key)}" type="button">Edit</button>
+              <button class="btn-mini js-open-cl" data-key="${esc(key)}" type="button">CL</button>
             </td>
           </tr>
         `;
       }).join("") || `<tr><td colspan="11">No booking records found.</td></tr>`;
 
       document.getElementById("fdc-tbody").innerHTML = state.fdc.map(r => `
-        <tr><td>${r.ticket_code || r.id || ""}</td><td>${r.guest_name || ""}</td><td>${r.pax ?? 0}</td><td>${fmtRp(r.amount || r.dp)}</td><td>${r.status || "-"}</td></tr>
+        <tr>
+          <td>${esc(r.ticket_code || r.id || "")}</td>
+          <td>${esc(r.guest_name || "")}</td>
+          <td>${esc(r.pax ?? 0)}</td>
+          <td>${esc(fmtRp(r.amount || r.dp))}</td>
+          <td>${esc(r.status || "-")}</td>
+        </tr>
       `).join("") || `<tr><td colspan="5">No FDC records found.</td></tr>`;
 
-      document.getElementById("menu-tbody").innerHTML = filteredMenu.map(m => `
-        <tr><td>${m.id ?? ""}</td><td>${m.name || ""}</td><td>${m.category || ""}</td><td>${fmtRp(m.price)}</td><td><button class="btn-sec" onclick='openMenuModal(${JSON.stringify(m).replace(/'/g, "&#39;")})'>Edit</button></td></tr>
-      `).join("") || `<tr><td colspan="5">No menu items found.</td></tr>`;
+      menuById.clear();
+      document.getElementById("menu-tbody").innerHTML = filteredMenu.map(m => {
+        const mKey = String(m.id ?? "");
+        menuById.set(mKey, m);
+        return `
+          <tr>
+            <td>${esc(m.id ?? "")}</td>
+            <td>${esc(m.name || "")}</td>
+            <td>${esc(m.category || "")}</td>
+            <td>${esc(fmtRp(m.price))}</td>
+            <td><button class="btn-sec js-edit-menu" data-key="${esc(mKey)}" type="button">Edit</button></td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="5">No menu items found.</td></tr>`;
 
       const loungePax = loungeBookings.reduce((s, r) => s + Number(r.pax || 0), 0);
       const cockpitPax = cockpitBookings.reduce((s, r) => s + Number(r.pax || 0), 0);
@@ -683,6 +723,27 @@
       `;
       renderCharts({ bookingDp, fdcAmt, netKurang, cockpitPax, loungePax, fdcPax });
     }
+
+    document.getElementById("manifest-tbody").addEventListener("click", (e) => {
+      const editBtn = e.target.closest(".js-edit-booking");
+      if (editBtn) {
+        const row = bookingById.get(editBtn.dataset.key);
+        if (row) openBookingModal(row);
+        return;
+      }
+      const clBtn = e.target.closest(".js-open-cl");
+      if (clBtn) {
+        const row = bookingById.get(clBtn.dataset.key);
+        if (row) renderConfirmationLetter(row);
+      }
+    });
+
+    document.getElementById("menu-tbody").addEventListener("click", (e) => {
+      const btn = e.target.closest(".js-edit-menu");
+      if (!btn) return;
+      const item = menuById.get(btn.dataset.key);
+      if (item) openMenuModal(item);
+    });
 
     function renderCharts({ bookingDp, fdcAmt, netKurang, cockpitPax, loungePax, fdcPax }) {
       if (typeof Chart === "undefined") return;
@@ -706,7 +767,7 @@
 
     function populateTableOptions(selectedId) {
       const ids = Object.keys(DEFAULT_POS);
-      tableSelect.innerHTML = ids.map(id => `<option value="${id}">${id}</option>`).join("");
+      tableSelect.innerHTML = ids.map(id => `<option value="${esc(id)}">${esc(id)}</option>`).join("");
       if (selectedId && ids.includes(selectedId.toUpperCase())) tableSelect.value = selectedId.toUpperCase();
     }
 
@@ -714,9 +775,9 @@
       const row = document.createElement("div");
       row.className = "menu-row";
       const opts = `<option value="" data-price="0" data-name="">-- Select Menu --</option>` + state.menu.map(m =>
-        `<option value="${m.id}" data-price="${Number(m.price || 0)}" data-name="${m.name || ""}">${m.name}</option>`
+        `<option value="${esc(m.id)}" data-price="${Number(m.price || 0)}" data-name="${esc(m.name || "")}">${esc(m.name)}</option>`
       ).join("");
-      row.innerHTML = `<select class="o-menu">${opts}</select><input type="number" min="1" class="o-qty" value="${item.qty || 1}" /><span class="o-sub" style="font-weight:700;text-align:right;">Rp 0</span><button type="button" class="btn-mini o-del">x</button>`;
+      row.innerHTML = `<select class="o-menu">${opts}</select><input type="number" min="1" class="o-qty" value="${Number(item.qty || 1)}" /><span class="o-sub" style="font-weight:700;text-align:right;">Rp 0</span><button type="button" class="btn-mini o-del">x</button>`;
       const sel = row.querySelector(".o-menu");
       if (item.menu_id) sel.value = String(item.menu_id);
       row.querySelector(".o-del").onclick = () => { row.remove(); recalcBooking(); };
@@ -797,7 +858,7 @@
       state.activeLetterPayload = p;
 
       const issuedDate = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Makassar" });
-      const menuList = items.length ? items.map(i => `${i.name} (${i.qty}x — ${fmtRp(i.subtotal)})`).join(", ") : "Table Reservation / Deposit";
+      const menuList = items.length ? items.map(i => `${esc(i.name)} (${Number(i.qty || 1)}x — ${esc(fmtRp(i.subtotal))})`).join(", ") : "Table Reservation / Deposit";
 
       document.getElementById("letter-content").innerHTML = `
         <div class="letter-header">
@@ -811,13 +872,13 @@
           <div class="letter-title-right">
             <div class="cl-heading">CONFIRMATION LETTER</div>
             <div class="cl-sub">ROOFTOP NYE 2027 • NEW YEAR'S EVE GALA</div>
-            <div class="cl-ref">Ref: ${docRef}</div>
+            <div class="cl-ref">Ref: ${esc(docRef)}</div>
           </div>
         </div>
 
         <div class="letter-meta-row">
-          <div>Dear,<br/><strong style="font-size:14px;color:#0f172a;">${p.guest_name || "Valued Guest"}</strong></div>
-          <div style="text-align:right;color:#475569;">Date Issued: <strong>${issuedDate}</strong></div>
+          <div>Dear,<br/><strong style="font-size:14px;color:#0f172a;">${esc(p.guest_name || "Valued Guest")}</strong></div>
+          <div style="text-align:right;color:#475569;">Date Issued: <strong>${esc(issuedDate)}</strong></div>
         </div>
 
         <p class="letter-greeting">
@@ -825,20 +886,20 @@
         </p>
 
         <table class="cl-grid">
-          <tr><th>Guest Full Name</th><td>${p.guest_name || "-"}</td></tr>
-          <tr><th>Assigned Rooftop Table</th><td style="color:var(--navy);">TABLE ${p.table_id || "-"}</td></tr>
-          <tr><th>Reservation Category</th><td>${p.category || "-"}</td></tr>
-          <tr><th>Email &amp; Contact Phone</th><td>${p.guest_email || "-"} • ${p.guest_phone || "-"}</td></tr>
-          <tr><th>Party Size Breakdown</th><td>${p.pax || 0} Pax</td></tr>
-          <tr><th>Event Date &amp; Arrival Time</th><td>31 December 2026 • ${p.arrival_time || "20:00 WITA"}</td></tr>
+          <tr><th>Guest Full Name</th><td>${esc(p.guest_name || "-")}</td></tr>
+          <tr><th>Assigned Rooftop Table</th><td style="color:var(--navy);">TABLE ${esc(p.table_id || "-")}</td></tr>
+          <tr><th>Reservation Category</th><td>${esc(p.category || "-")}</td></tr>
+          <tr><th>Email &amp; Contact Phone</th><td>${esc(p.guest_email || "-")} • ${esc(p.guest_phone || "-")}</td></tr>
+          <tr><th>Party Size Breakdown</th><td>${esc(p.pax || 0)} Pax</td></tr>
+          <tr><th>Event Date &amp; Arrival Time</th><td>31 December 2026 • ${esc(p.arrival_time || "20:00 WITA")}</td></tr>
           <tr><th>Selected Menu / Package</th><td>${menuList}</td></tr>
-          <tr><th>Total / DP / Balance</th><td>Total: ${fmtRp(total)} | DP: ${fmtRp(dp)} | Balance: <strong>${info.label}</strong></td></tr>
+          <tr><th>Total / DP / Balance</th><td>Total: ${esc(fmtRp(total))} | DP: ${esc(fmtRp(dp))} | Balance: <strong>${esc(info.label)}</strong></td></tr>
           <tr><th>Event Venue</th><td>Rooftop Bar &amp; Lounge – Platinum Hotel Balikpapan</td></tr>
         </table>
 
         <div class="cl-notes">
           1. Kindly present this Confirmation Letter at Rooftop Bar &amp; Lounge entrance upon arrival.<br/>
-          2. ${info.status === "KURANG" ? `Remaining balance (${fmtRp(info.balance)}) can be settled upon arrival.` : info.status === "OVER" ? `Overpayment (${fmtRp(info.balance)}) is noted as credit/voucher.` : "Reservation payment is settled."}
+          2. ${info.status === "KURANG" ? `Remaining balance (${esc(fmtRp(info.balance))}) can be settled upon arrival.` : info.status === "OVER" ? `Overpayment (${esc(fmtRp(info.balance))}) is noted as credit/voucher.` : "Reservation payment is settled."}
         </div>
 
         <div class="cl-sign">
@@ -874,6 +935,7 @@
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
+            secret: ROOFTOP_WEBHOOK_SECRET,
             table_id: payload.table_id,
             table_label: payload.table_label || `Table ${payload.table_id}`,
             guest_name: payload.guest_name,
