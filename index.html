@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -35,73 +35,80 @@
     .btn-rose { background: #e11d48; color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; font-size: 13px; cursor: pointer; min-height: 42px; }
     .login-err { margin-top: 10px; font-size: 12.5px; color: var(--red); min-height: 18px; }
 
-    /* TOPBAR */
+    /* TOPBAR (WIDER / FULL-BLEED) */
     #app-screen { display: none; }
-    .topbar { background: linear-gradient(90deg, #071f3d, #0c3b6e); color: #fff; padding: calc(11px + env(safe-area-inset-top)) 18px 11px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 30; }
-    .brand-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .header-logo { height: 42px; width: auto; max-width: 136px; background: #fff; padding: 4px 8px; border-radius: 8px; object-fit: contain; flex: 0 0 auto; }
-    .brand-title { font-weight: 800; font-size: clamp(14px, 2vw, 16px); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .pill-gold { background: #f59e0b; color: #111827; font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 6px; }
-    .brand-sub { font-size: 12px; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 65vw; }
-    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .chip { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.24); color: #fff; padding: 8px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; min-height: 38px; }
-    .chip:hover { background: rgba(255,255,255,.24); }
+    .topbar { background: linear-gradient(90deg, #071f3d, #0c3b6e); color: #fff; padding: calc(14px + env(safe-area-inset-top)) 28px 14px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 30; width: 100%; }
+    .brand-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .header-logo { height: 48px; width: auto; max-width: 160px; background: #fff; padding: 5px 10px; border-radius: 9px; object-fit: contain; flex: 0 0 auto; }
+    .brand-title { font-weight: 800; font-size: clamp(15px, 2.2vw, 18px); display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .pill-gold { background: #f59e0b; color: #111827; font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 6px; }
+    .brand-sub { font-size: 12.5px; opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 72vw; }
+    .top-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .chip { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.26); color: #fff; padding: 9px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; min-height: 40px; }
+    .chip:hover { background: rgba(255,255,255,.26); }
     .chip.live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #34d399; }
     .chip.warn::before { background: #fbbf24; }
     .chip.logout { background: var(--red); border-color: var(--red); }
 
     /* LAYOUT */
-    .container { max-width: 1400px; margin: 0 auto; padding: 16px; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-bottom: 14px; }
+    .container { max-width: 1560px; margin: 0 auto; padding: 18px 24px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
     @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 540px) { .kpi-grid { grid-template-columns: 1fr; } }
-    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; border-top: 4px solid var(--blue); }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px 17px; border-top: 4px solid var(--blue); }
     .kpi.green { border-top-color: var(--green); } .kpi.amber { border-top-color: var(--amber); } .kpi.red { border-top-color: var(--red); }
     .kpi-label { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .3px; }
-    .kpi-val { font-size: clamp(21px, 2.5vw, 27px); font-weight: 800; margin: 6px 0 3px; }
+    .kpi-val { font-size: clamp(21px, 2.5vw, 28px); font-weight: 800; margin: 6px 0 3px; }
     .kpi.blue .kpi-val { color: var(--blue); } .kpi.green .kpi-val { color: var(--green); } .kpi.amber .kpi-val { color: var(--amber); } .kpi.red .kpi-val { color: var(--red); }
     .kpi-sub { font-size: 12px; color: var(--muted); }
 
-    .toolbar { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .tabs { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; max-width: 100%; }
-    .tab-btn { flex: 0 0 auto; border: 1px solid var(--border); background: #fff; color: var(--text); padding: 9px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; min-height: 40px; }
-    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .toolbar { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 15px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .tabs { display: flex; flex-wrap: nowrap; gap: 9px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; max-width: 100%; }
+    .tab-btn { flex: 0 0 auto; border: 1px solid var(--border); background: #fff; color: var(--text); padding: 11px 17px; border-radius: 10px; font-size: 13.5px; font-weight: 800; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 4px 12px rgba(9,44,84,.22); }
     .tab-btn.menu-btn { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
     .tab-btn.menu-btn.active { background: #047857; color: #fff; border-color: #047857; }
     .tab-btn.exec-btn { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
     .tab-btn.exec-btn.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
     .toolbar-right { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; flex: 1 1 240px; justify-content: flex-end; }
-    .search-input { padding: 9px 13px; border: 1px solid var(--border); border-radius: 9px; font-size: 14px; min-width: 190px; flex: 1 1 190px; min-height: 40px; }
+    .search-input { padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; min-width: 200px; flex: 1 1 200px; min-height: 44px; }
 
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-    .panel-head { background: linear-gradient(90deg, var(--navy), var(--navy-2)); color: #fff; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
-    .panel-head-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .btn-sm { border: 1px solid rgba(255,255,255,.28); border-radius: 9px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; background: rgba(255,255,255,.15); color: #fff; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-    .btn-sm:hover { background: rgba(255,255,255,.26); }
+    .panel-head { background: linear-gradient(90deg, var(--navy), var(--navy-2)); color: #fff; padding: 15px 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .panel-head-actions { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+    .btn-sm { border: 1px solid rgba(255,255,255,.3); border-radius: 9px; padding: 10px 15px; font-size: 13px; font-weight: 700; cursor: pointer; background: rgba(255,255,255,.16); color: #fff; min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-sm:hover { background: rgba(255,255,255,.28); }
     .btn-sm.cyan { background: #0284c7; border-color: #38bdf8; color: #fff; }
     .btn-sm.gold { background: #f59e0b; color: #111827; border-color: #f59e0b; font-weight: 800; }
-    .subbar { padding: 10px 18px; border-bottom: 1px solid var(--border); background: #f8fafc; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-size: 12.5px; }
-    .legend { display: flex; gap: 14px; flex-wrap: wrap; }
-    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+    .subbar { padding: 11px 22px; border-bottom: 1px solid var(--border); background: #f8fafc; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-size: 12.5px; }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 6px; }
 
     /* FLOOR MAP: LOCKED RATIO ACROSS PC, ANDROID & iOS */
     .floor-wrap { position: relative; background: #0b1424; width: 100%; aspect-ratio: 1024 / 764; overflow: hidden; }
     .floor-wrap img { width: 100%; height: 100%; object-fit: fill; display: block; user-select: none; -webkit-user-drag: none; }
     .floor-fallback { display: none; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 4; padding: 8px 14px; border-radius: 8px; font-size: 12px; color: #fef3c7; background: rgba(15,23,42,.9); border: 1px solid rgba(251,191,36,.45); }
     .table-overlay { position: absolute; inset: 0; }
+
+    /* LARGER PIN BADGES OFFSET ABOVE TABLE LABELS SO ORIGINAL NUMBERS STAY CLEAR */
     .t-pin {
-      position: absolute; transform: translate(-50%, -50%);
-      width: clamp(16px, 2vw, 24px); height: clamp(16px, 2vw, 24px); border-radius: 999px;
-      display: grid; place-items: center; font-size: clamp(7px, 0.8vw, 9.5px); font-weight: 900;
-      color: #fff; background: rgba(9, 44, 84, .88); border: 2px solid rgba(255,255,255,.95);
-      cursor: pointer; user-select: none; z-index: 3; box-shadow: 0 2px 7px rgba(0,0,0,.45);
+      position: absolute; transform: translate(-50%, -125%);
+      min-width: clamp(24px, 3vw, 36px); height: clamp(20px, 2.5vw, 28px); padding: 0 6px; border-radius: 999px;
+      display: grid; place-items: center; font-size: clamp(9px, 1.05vw, 12px); font-weight: 900;
+      color: #fff; background: rgba(9, 44, 84, .92); border: 2px solid rgba(255,255,255,.96);
+      cursor: pointer; user-select: none; z-index: 3; box-shadow: 0 3px 10px rgba(0,0,0,.5);
+      transition: transform .12s ease;
     }
-    .t-pin:hover { transform: translate(-50%, -50%) scale(1.16); z-index: 8; }
+    .t-pin::after {
+      content: ""; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%);
+      border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid rgba(255,255,255,.96);
+    }
+    .t-pin:hover { transform: translate(-50%, -125%) scale(1.14); z-index: 8; }
     .t-pin.booked { background: rgba(225, 29, 72, .96); border-color: #ffe4e6; box-shadow: 0 0 14px rgba(244,63,94,.95); z-index: 5; }
     .t-pin.partial { background: rgba(217, 119, 6, .96); border-color: #fef3c7; z-index: 5; }
-    .disclaimer { padding: 9px 14px; font-size: 12px; color: var(--muted); background: #f8fafc; border-top: 1px solid var(--border); text-align: center; }
 
     @media (max-width: 768px) {
+      .topbar { padding: calc(12px + env(safe-area-inset-top)) 14px 12px; }
       .container { padding: 10px; }
       .panel-head { padding: 12px 14px; }
       .panel-head-actions { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -194,10 +201,10 @@
         <div>
           <span class="login-badge">STAFF ONLY • NYE 2027</span>
           <h2 style="margin:6px 0 2px;font-size:19px;">Platinum Hotel Balikpapan</h2>
-          <div style="font-size:12px;color:var(--muted);">Rooftop Bar &amp; Lounge — Login Staf</div>
+          <div style="font-size:12px;color:var(--muted);">Rooftop Bar &amp; Lounge — Staff Sign In</div>
         </div>
       </div>
-      <div class="field"><label for="email">Email Staf</label><input id="email" type="email" autocomplete="username" placeholder="nyert27@gmail.com" required /></div>
+      <div class="field"><label for="email">Staff Email</label><input id="email" type="email" autocomplete="username" placeholder="nyert27@gmail.com" required /></div>
       <div class="field">
         <label for="password">Password</label>
         <div class="input-wrap">
@@ -205,7 +212,7 @@
           <button type="button" class="eye-btn" id="toggle-eye">Show</button>
         </div>
       </div>
-      <button type="submit" class="btn-primary" id="login-submit">Masuk Dashboard</button>
+      <button type="submit" class="btn-primary" id="login-submit">Sign In to Dashboard</button>
       <div class="login-err" id="login-err"></div>
     </form>
   </section>
@@ -246,7 +253,7 @@
           <button class="tab-btn exec-btn" data-tab="exec">Executive Summary</button>
         </div>
         <div class="toolbar-right">
-          <input class="search-input" id="search-box" type="search" placeholder="Cari tamu / meja / menu..." />
+          <input class="search-input" id="search-box" type="search" placeholder="Search guest / table / menu..." />
           <button class="tab-btn" id="btn-export-csv">Export CSV</button>
         </div>
       </section>
@@ -254,11 +261,10 @@
       <section class="panel">
         <div class="panel-head">
           <div>
-            <div style="font-weight:800;font-size:15px;">Interactive Rooftop Seating Layout (rt_table_bookings)</div>
-            <div style="font-size:12px;opacity:.9;">Posisi terkunci lintas PC, Android &amp; iOS • Klik pin untuk booking &amp; email</div>
+            <div style="font-weight:800;font-size:16px;">Interactive Rooftop Seating Layout (rt_table_bookings)</div>
           </div>
           <div class="panel-head-actions">
-            <label class="btn-sm" style="cursor:pointer;">Ganti Denah<input type="file" id="floor-upload" accept="image/*" style="display:none;" /></label>
+            <label class="btn-sm" style="cursor:pointer;">Change Floor Plan<input type="file" id="floor-upload" accept="image/*" style="display:none;" /></label>
             <button class="btn-sm cyan" id="btn-download-jpg" type="button">Download JPG</button>
             <button class="btn-sm gold" id="btn-reg" type="button">+ Register New Guest</button>
           </div>
@@ -270,20 +276,19 @@
             <span><i class="dot" style="background:#d97706"></i>Partial / DP 0</span>
             <span><i class="dot" style="background:#e11d48"></i>Booked / Full</span>
           </div>
-          <div id="selected-info" style="font-weight:700;color:var(--navy);">Pilih meja (misal C13 atau L25)</div>
+          <div id="selected-info" style="font-weight:700;color:var(--navy);">Select a table (e.g. C13 or L25)</div>
         </div>
 
         <div class="view-box active" id="view-floor">
           <div class="floor-wrap" id="floor-wrap">
             <img id="floor-img" src="./denah.jpg" alt="Rooftop NYE 2027 Floor Plan" crossorigin="anonymous" />
-            <div class="floor-fallback" id="floor-fallback">denah.jpg belum termuat otomatis — klik <b>Ganti Denah</b>.</div>
+            <div class="floor-fallback" id="floor-fallback">denah.jpg could not load automatically — click <b>Change Floor Plan</b>.</div>
             <div class="table-overlay" id="table-overlay"></div>
           </div>
-          <div class="disclaimer">*Pin terkunci presisi di atas meja untuk semua perangkat (PC, Android, iOS).</div>
         </div>
 
         <div class="view-box" id="view-manifest">
-          <table><thead><tr><th>Table</th><th>Guest</th><th>Email</th><th>Phone</th><th>Category</th><th>Pax</th><th>Total Menu</th><th>DP</th><th>Balance</th><th>Arrival</th><th>Aksi</th></tr></thead><tbody id="manifest-tbody"></tbody></table>
+          <table><thead><tr><th>Table</th><th>Guest</th><th>Email</th><th>Phone</th><th>Category</th><th>Pax</th><th>Total Menu</th><th>DP</th><th>Balance</th><th>Arrival</th><th>Action</th></tr></thead><tbody id="manifest-tbody"></tbody></table>
         </div>
 
         <div class="view-box" id="view-fdc">
@@ -293,16 +298,16 @@
         <div class="view-box" id="view-menu">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
             <strong>Master Menu (rt_master_menu)</strong>
-            <button class="btn-primary" id="btn-add-menu" type="button" style="width:auto;padding:8px 16px;font-size:12.5px;">+ Tambah Menu</button>
+            <button class="btn-primary" id="btn-add-menu" type="button" style="width:auto;padding:8px 16px;font-size:12.5px;">+ Add Menu</button>
           </div>
-          <table><thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Aksi</th></tr></thead><tbody id="menu-tbody"></tbody></table>
+          <table><thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Action</th></tr></thead><tbody id="menu-tbody"></tbody></table>
         </div>
 
         <div class="view-box" id="view-exec">
           <div class="exec-grid">
             <div class="exec-card"><div class="lbl">Gross Menu / Consumption</div><div class="val" id="exec-gross">Rp 0</div></div>
             <div class="exec-card"><div class="lbl">Total Collected DP + FDC</div><div class="val" id="exec-dp">Rp 0</div></div>
-            <div class="exec-card"><div class="lbl">Net Kurang (Remaining)</div><div class="val" id="exec-bal">Rp 0</div></div>
+            <div class="exec-card"><div class="lbl">Net Shortfall (Kurang)</div><div class="val" id="exec-bal">Rp 0</div></div>
           </div>
           <div class="charts-grid">
             <div class="chart-box"><h4>Revenue &amp; DP Breakdown</h4><canvas id="chart-rev" height="190"></canvas></div>
@@ -321,14 +326,14 @@
       <div class="modal-grid">
         <div><label class="field" style="margin:0;">Table ID</label><select id="m-table" required></select></div>
         <div><label class="field" style="margin:0;">Pax</label><input id="m-pax" type="number" min="1" value="4" required /></div>
-        <div><label class="field" style="margin:0;">Guest Name</label><input id="m-guest" required placeholder="Nama Tamu" /></div>
-        <div><label class="field" style="margin:0;">Guest Email</label><input id="m-email" type="email" placeholder="tamu@email.com" /></div>
+        <div><label class="field" style="margin:0;">Guest Name</label><input id="m-guest" required placeholder="Guest Name" /></div>
+        <div><label class="field" style="margin:0;">Guest Email</label><input id="m-email" type="email" placeholder="guest@email.com" /></div>
         <div><label class="field" style="margin:0;">Phone</label><input id="m-phone" placeholder="08..." /></div>
         <div><label class="field" style="margin:0;">Category</label><input id="m-cat" placeholder="Cockpit / Lounge" /></div>
         <div class="full">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <label class="field" style="margin:0;">Menu / Package (Staff Pilih Sendiri)</label>
-            <button type="button" class="btn-mini" id="btn-add-order-row">+ Pilih Menu</button>
+            <label class="field" style="margin:0;">Menu / Package (Staff Selection)</label>
+            <button type="button" class="btn-mini" id="btn-add-order-row">+ Select Menu</button>
           </div>
           <div class="menu-picker" id="order-items-box"></div>
         </div>
@@ -338,7 +343,7 @@
 
       <div class="summary-box">
         <div><span>Total Menu</span><strong id="calc-total">Rp 0</strong></div>
-        <div><span>DP Masuk</span><strong id="calc-dp">Rp 0</strong></div>
+        <div><span>DP Received</span><strong id="calc-dp">Rp 0</strong></div>
         <div><span id="calc-bal-label">Balance (Auto)</span><strong id="calc-bal">Rp 0</strong></div>
       </div>
 
@@ -347,8 +352,8 @@
       <div class="modal-actions">
         <button type="button" class="btn-sec" id="btn-open-letter">Confirmation Letter</button>
         <button type="button" class="btn-emerald" id="btn-send-email">Send Email</button>
-        <button type="button" class="btn-sec" id="m-cancel">Batal</button>
-        <button type="submit" class="btn-primary" style="width:auto;padding:9px 16px;">Simpan &amp; Auto Email</button>
+        <button type="button" class="btn-sec" id="m-cancel">Cancel</button>
+        <button type="submit" class="btn-primary" style="width:auto;padding:9px 16px;">Save &amp; Auto Email</button>
       </div>
     </form>
   </div>
@@ -363,7 +368,7 @@
       <div class="letter-sheet" id="letter-content"></div>
       <div class="letter-footer-bar">
         <div class="letter-email-row">
-          <input id="letter-to-email" type="email" placeholder="Kirim ke email tamu (otomatis terisi / opsional)..." />
+          <input id="letter-to-email" type="email" placeholder="Send to guest email (auto-filled / optional)..." />
           <button type="button" class="btn-emerald" id="btn-letter-send-email">Send PDF Email</button>
           <button type="button" class="btn-rose" id="btn-letter-gmail">Open Gmail</button>
           <button type="button" class="btn-sec" id="btn-copy-letter">Copy Email</button>
@@ -382,14 +387,14 @@
   <!-- MODAL MENU -->
   <div class="modal-backdrop" id="menu-modal">
     <form class="modal-card" id="menu-form" style="max-width:420px;">
-      <h3 style="margin:0 0 12px;font-size:17px;">Tambah / Edit Master Menu</h3>
+      <h3 style="margin:0 0 12px;font-size:17px;">Add / Edit Master Menu</h3>
       <input type="hidden" id="menu-id" />
-      <div class="field"><label>Nama Menu / Package</label><input id="menu-name" required /></div>
+      <div class="field"><label>Menu / Package Name</label><input id="menu-name" required /></div>
       <div class="field"><label>Category</label><input id="menu-cat" required value="Package Promo" /></div>
       <div class="field"><label>Price (Rp)</label><input id="menu-price" type="number" min="0" required /></div>
       <div class="modal-actions">
-        <button type="button" class="btn-sec" id="menu-cancel">Batal</button>
-        <button type="submit" class="btn-primary" style="width:auto;padding:8px 16px;">Simpan Menu</button>
+        <button type="button" class="btn-sec" id="menu-cancel">Cancel</button>
+        <button type="submit" class="btn-primary" style="width:auto;padding:8px 16px;">Save Menu</button>
       </div>
     </form>
   </div>
@@ -400,7 +405,7 @@
     const ROOFTOP_EMAIL_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz96cvkVo03EmezWJS7c1MHkiE8EO5FEJa69vu2xZX_whownt0sGdn06Vm337Pb5sL0/exec";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-    // Koordinat terkunci persis sesuai rooftop-nye-2027-denah.jpg (1024x764), termasuk koreksi C9-C13
+    // Locked coordinates aligned to rooftop-nye-2027-denah.jpg (1024x764) with C9-C13 evenly spaced above each table
     const DEFAULT_POS = {
       // Lower Deck
       L5:  { x: 51.6, y: 11.9 }, L6:  { x: 57.7, y: 11.9 }, L7:  { x: 65.0, y: 12.0 },
@@ -416,7 +421,11 @@
       // Cockpit Deck
       C1:  { x: 10.7, y: 53.8 }, C2:  { x: 17.1, y: 54.2 }, C3:  { x: 23.4, y: 53.9 },
       C4:  { x: 8.3,  y: 70.2 }, C5:  { x: 14.2, y: 70.3 }, C6:  { x: 20.2, y: 70.3 }, C7:  { x: 26.0, y: 70.5 }, C8:  { x: 32.0, y: 70.4 },
-      C9:  { x: 7.3,  y: 78.5 }, C10: { x: 14.0, y: 78.5 }, C11: { x: 20.6, y: 78.5 }, C12: { x: 27.2, y: 78.5 }, C13: { x: 33.8, y: 78.5 }
+      C9:  { x: 8.0,  y: 81.5 },
+      C10: { x: 14.6, y: 81.5 },
+      C11: { x: 21.2, y: 81.5 },
+      C12: { x: 27.8, y: 81.5 },
+      C13: { x: 34.4, y: 81.5 }
     };
 
     const FALLBACK_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
@@ -433,7 +442,7 @@
       const diff = d - t;
       if (diff > 0) return { balance: diff, status: "OVER", label: `Over ${fmtRp(diff)}`, badge: `<span class="badge-over">Over ${fmtRp(diff)}</span>` };
       if (diff < 0) return { balance: Math.abs(diff), status: "KURANG", label: `Kurang ${fmtRp(Math.abs(diff))}`, badge: `<span class="badge-kurang">Kurang ${fmtRp(Math.abs(diff))}</span>` };
-      return { balance: 0, status: "LUNAS", label: "Rp 0 (Lunas)", badge: `<span class="badge-lunas">Rp 0 (Lunas)</span>` };
+      return { balance: 0, status: "LUNAS", label: "Rp 0 (Settled)", badge: `<span class="badge-lunas">Rp 0 (Settled)</span>` };
     }
 
     document.querySelectorAll(".js-logo").forEach((img) => {
@@ -450,7 +459,7 @@
       if (f) { floorImg.src = URL.createObjectURL(f); floorImg.style.display = "block"; floorFallback.style.display = "none"; }
     });
 
-    /* DOWNLOAD DENAH JPG */
+    /* DOWNLOAD FLOOR PLAN JPG */
     document.getElementById("btn-download-jpg").addEventListener("click", async () => {
       const src = floorImg.currentSrc || floorImg.src;
       if (!src) return;
@@ -470,17 +479,17 @@
         Object.entries(DEFAULT_POS).forEach(([tableId, pos]) => {
           const b = bookingMap.get(tableId);
           const cx = (pos.x / 100) * canvas.width;
-          const cy = (pos.y / 100) * canvas.height;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+          const cy = (pos.y / 100) * canvas.height - 22;
           ctx.fillStyle = b ? (Number(b.dp || 0) > 0 ? "#e11d48" : "#d97706") : "#092c54";
-          ctx.fill();
-          ctx.lineWidth = 2;
           ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(cx - 18, cy - 11, 36, 22, 11);
+          ctx.fill();
           ctx.stroke();
 
           ctx.fillStyle = "#ffffff";
-          ctx.font = "900 8.5px Arial, sans-serif";
+          ctx.font = "900 10px Arial, sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillText(tableId, cx, cy);
@@ -523,7 +532,7 @@
         if (!resp.ok || !json.access_token) return { error: { message: json.error_description || json.msg || res?.error?.message || "Failed to fetch" } };
         sessionStorage.setItem("sb_nye27_session", JSON.stringify(json));
         return { data: { session: json }, error: null };
-      } catch (_) { return { error: { message: "Failed to fetch — cek HTTPS, AdBlocker, atau Supabase." } }; }
+      } catch (_) { return { error: { message: "Failed to fetch — check HTTPS, AdBlocker, or Supabase." } }; }
     }
 
     function getSavedSession() {
@@ -532,9 +541,9 @@
 
     document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      document.getElementById("login-err").textContent = "Memverifikasi sesi...";
+      document.getElementById("login-err").textContent = "Verifying session...";
       const { error } = await signInWithFallback(document.getElementById("email").value.trim(), document.getElementById("password").value);
-      if (error) { document.getElementById("login-err").textContent = "Login gagal: " + error.message; return; }
+      if (error) { document.getElementById("login-err").textContent = "Sign in failed: " + error.message; return; }
       document.getElementById("login-err").textContent = "";
       await bootApp();
     });
@@ -649,15 +658,15 @@
             </td>
           </tr>
         `;
-      }).join("") || `<tr><td colspan="11">Tidak ada data booking.</td></tr>`;
+      }).join("") || `<tr><td colspan="11">No booking records found.</td></tr>`;
 
       document.getElementById("fdc-tbody").innerHTML = state.fdc.map(r => `
         <tr><td>${r.ticket_code || r.id || ""}</td><td>${r.guest_name || ""}</td><td>${r.pax ?? 0}</td><td>${fmtRp(r.amount || r.dp)}</td><td>${r.status || "-"}</td></tr>
-      `).join("") || `<tr><td colspan="5">Tidak ada data FDC.</td></tr>`;
+      `).join("") || `<tr><td colspan="5">No FDC records found.</td></tr>`;
 
       document.getElementById("menu-tbody").innerHTML = filteredMenu.map(m => `
         <tr><td>${m.id ?? ""}</td><td>${m.name || ""}</td><td>${m.category || ""}</td><td>${fmtRp(m.price)}</td><td><button class="btn-sec" onclick='openMenuModal(${JSON.stringify(m).replace(/'/g, "&#39;")})'>Edit</button></td></tr>
-      `).join("") || `<tr><td colspan="5">Menu kosong.</td></tr>`;
+      `).join("") || `<tr><td colspan="5">No menu items found.</td></tr>`;
 
       const loungePax = loungeBookings.reduce((s, r) => s + Number(r.pax || 0), 0);
       const cockpitPax = cockpitBookings.reduce((s, r) => s + Number(r.pax || 0), 0);
@@ -668,9 +677,9 @@
       document.getElementById("exec-dp").textContent = fmtRp(totalDp);
       document.getElementById("exec-bal").textContent = fmtRp(netKurang);
       document.getElementById("exec-tbody").innerHTML = `
-        <tr><td>Cockpit Deck (C)</td><td>${cockpitCnt} meja / ${cockpitPax} pax</td><td>${fmtRp(cockpitGross)}</td><td>${fmtRp(cockpitBookings.reduce((s, r) => s + Number(r.dp || 0), 0))}</td><td>${fmtRp(cockpitBookings.reduce((s, r) => { const i = getBalanceInfo(r.total_amount ?? r.dp ?? 0, r.dp ?? 0); return s + (i.status === "KURANG" ? i.balance : 0); }, 0))}</td></tr>
-        <tr><td>Lounge Deck (L)</td><td>${loungeCnt} meja / ${loungePax} pax</td><td>${fmtRp(loungeGross)}</td><td>${fmtRp(loungeBookings.reduce((s, r) => s + Number(r.dp || 0), 0))}</td><td>${fmtRp(loungeBookings.reduce((s, r) => { const i = getBalanceInfo(r.total_amount ?? r.dp ?? 0, r.dp ?? 0); return s + (i.status === "KURANG" ? i.balance : 0); }, 0))}</td></tr>
-        <tr><td>FDC Tickets</td><td>${state.fdc.length} tiket / ${fdcPax} pax</td><td>${fmtRp(fdcAmt)}</td><td>${fmtRp(fdcAmt)}</td><td>Rp 0</td></tr>
+        <tr><td>Cockpit Deck (C)</td><td>${cockpitCnt} tables / ${cockpitPax} pax</td><td>${fmtRp(cockpitGross)}</td><td>${fmtRp(cockpitBookings.reduce((s, r) => s + Number(r.dp || 0), 0))}</td><td>${fmtRp(cockpitBookings.reduce((s, r) => { const i = getBalanceInfo(r.total_amount ?? r.dp ?? 0, r.dp ?? 0); return s + (i.status === "KURANG" ? i.balance : 0); }, 0))}</td></tr>
+        <tr><td>Lounge Deck (L)</td><td>${loungeCnt} tables / ${loungePax} pax</td><td>${fmtRp(loungeGross)}</td><td>${fmtRp(loungeBookings.reduce((s, r) => s + Number(r.dp || 0), 0))}</td><td>${fmtRp(loungeBookings.reduce((s, r) => { const i = getBalanceInfo(r.total_amount ?? r.dp ?? 0, r.dp ?? 0); return s + (i.status === "KURANG" ? i.balance : 0); }, 0))}</td></tr>
+        <tr><td>FDC Tickets</td><td>${state.fdc.length} tickets / ${fdcPax} pax</td><td>${fmtRp(fdcAmt)}</td><td>${fmtRp(fdcAmt)}</td><td>Rp 0</td></tr>
       `;
       renderCharts({ bookingDp, fdcAmt, netKurang, cockpitPax, loungePax, fdcPax });
     }
@@ -680,7 +689,7 @@
       if (chartRev) chartRev.destroy();
       if (chartZone) chartZone.destroy();
       chartRev = new Chart(document.getElementById("chart-rev"), {
-        type: "bar", data: { labels: ["Table DP", "FDC Revenue", "Kurang"], datasets: [{ data: [bookingDp, fdcAmt, netKurang], backgroundColor: ["#092c54", "#059669", "#d97706"] }] },
+        type: "bar", data: { labels: ["Table DP", "FDC Revenue", "Shortfall"], datasets: [{ data: [bookingDp, fdcAmt, netKurang], backgroundColor: ["#092c54", "#059669", "#d97706"] }] },
         options: { responsive: true, plugins: { legend: { display: false } } }
       });
       chartZone = new Chart(document.getElementById("chart-zone"), {
@@ -704,7 +713,7 @@
     function addOrderRow(item = {}) {
       const row = document.createElement("div");
       row.className = "menu-row";
-      const opts = `<option value="" data-price="0" data-name="">-- Pilih Menu --</option>` + state.menu.map(m =>
+      const opts = `<option value="" data-price="0" data-name="">-- Select Menu --</option>` + state.menu.map(m =>
         `<option value="${m.id}" data-price="${Number(m.price || 0)}" data-name="${m.name || ""}">${m.name}</option>`
       ).join("");
       row.innerHTML = `<select class="o-menu">${opts}</select><input type="number" min="1" class="o-qty" value="${item.qty || 1}" /><span class="o-sub" style="font-weight:700;text-align:right;">Rp 0</span><button type="button" class="btn-mini o-del">x</button>`;
@@ -734,7 +743,7 @@
       const info = getBalanceInfo(total, dp);
       document.getElementById("calc-total").textContent = fmtRp(total);
       document.getElementById("calc-dp").textContent = fmtRp(dp);
-      document.getElementById("calc-bal-label").textContent = info.status === "OVER" ? "Balance (Over)" : info.status === "KURANG" ? "Balance (Kurang)" : "Balance (Lunas)";
+      document.getElementById("calc-bal-label").textContent = info.status === "OVER" ? "Balance (Over)" : info.status === "KURANG" ? "Balance (Shortfall)" : "Balance (Settled)";
       document.getElementById("calc-bal").textContent = info.label;
       document.getElementById("calc-bal").style.color = info.status === "OVER" ? "#059669" : info.status === "KURANG" ? "#e11d48" : "#092c54";
       return { total, dp, balance: info.balance, status: info.status, label: info.label };
@@ -849,7 +858,7 @@
 
     async function sendConfirmationEmail(payload, overrideEmail = "", targetStatusEl = emailStatus) {
       const toEmail = (overrideEmail || payload.guest_email || "").trim();
-      if (!toEmail) { targetStatusEl.style.color = "#991b1b"; targetStatusEl.textContent = "Isi alamat email tamu terlebih dahulu."; return false; }
+      if (!toEmail) { targetStatusEl.style.color = "#991b1b"; targetStatusEl.textContent = "Please enter the guest email address first."; return false; }
 
       const total = Number(payload.total_amount ?? payload.total_konsumsi ?? payload.dp ?? 0);
       const dp = Number(payload.dp ?? 0);
@@ -858,7 +867,7 @@
       const subject = `Official Reservation Confirmation - Rooftop Bar & Lounge NYE 2027 (${payload.table_id})`;
 
       targetStatusEl.style.color = "#065f46";
-      targetStatusEl.textContent = `Mengirim body email + attachment PDF ke ${toEmail}...`;
+      targetStatusEl.textContent = `Sending email + PDF attachment to ${toEmail}...`;
       try {
         await fetch(ROOFTOP_EMAIL_WEBHOOK_URL, {
           method: "POST",
@@ -886,11 +895,11 @@
             subject
           })
         });
-        targetStatusEl.textContent = `Email & attachment PDF dikirim ke ${toEmail}.`;
+        targetStatusEl.textContent = `Email & PDF attachment sent to ${toEmail}.`;
         return true;
       } catch (err) {
         targetStatusEl.style.color = "#991b1b";
-        targetStatusEl.textContent = `Gagal kirim ke ${toEmail}: ${err.message}.`;
+        targetStatusEl.textContent = `Failed to send to ${toEmail}: ${err.message}.`;
         return false;
       }
     }
@@ -911,7 +920,7 @@
     document.getElementById("btn-copy-letter").addEventListener("click", async () => {
       await navigator.clipboard?.writeText(document.getElementById("letter-content").innerText).catch(() => {});
       document.getElementById("letter-status").style.color = "#065f46";
-      document.getElementById("letter-status").textContent = "Isi Confirmation Letter disalin.";
+      document.getElementById("letter-status").textContent = "Confirmation Letter copied.";
     });
 
     document.getElementById("btn-reg").addEventListener("click", () => openBookingModal());
@@ -953,9 +962,9 @@
       e.preventDefault();
       const payload = buildCurrentPayload();
       const res = await upsertBookingWithFallback(payload);
-      if (!res.ok) { alert("Gagal simpan: " + res.message); return; }
+      if (!res.ok) { alert("Save failed: " + res.message); return; }
       if (res.fallback) {
-        alert("Tersimpan dengan kolom dasar. Jalankan SQL migrasi (guest_email, total_amount, cart_items) agar data menu & email ikut tersimpan penuh.");
+        alert("Saved with core columns. Run the SQL migration (guest_email, total_amount, cart_items) to persist menu & email data.");
       }
       if (payload.guest_email) await sendConfirmationEmail(payload, "", emailStatus);
       await loadAllData(state.token);
@@ -983,7 +992,7 @@
         headers: { "Content-Type": "application/json", "apikey": SUPABASE_PUBLISHABLE_KEY, "Authorization": `Bearer ${state.token || SUPABASE_PUBLISHABLE_KEY}`, "Prefer": "return=representation" },
         body: JSON.stringify(payload)
       });
-      if (!r.ok) { const err = await r.json().catch(() => ({})); alert("Gagal simpan menu: " + (err.message || r.status)); return; }
+      if (!r.ok) { const err = await r.json().catch(() => ({})); alert("Menu save failed: " + (err.message || r.status)); return; }
       menuModal.classList.remove("open"); await loadAllData(state.token);
     });
 
