@@ -86,10 +86,15 @@
     .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 6px; }
 
     /* FLOOR MAP: LOCKED RATIO ACROSS PC, ANDROID & iOS */
-    .floor-wrap { position: relative; background: #0b1424; width: 100%; aspect-ratio: 1024 / 764; overflow: hidden; }
+    .floor-wrap { position: relative; background: #0b1424; width: 100%; aspect-ratio: 1024 / 764; overflow: hidden; border-radius: 8px; }
     .floor-wrap img { width: 100%; height: 100%; object-fit: fill; display: block; user-select: none; -webkit-user-drag: none; }
     .floor-fallback { display: none; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 4; padding: 8px 14px; border-radius: 8px; font-size: 12px; color: #fef3c7; background: rgba(15,23,42,.9); border: 1px solid rgba(251,191,36,.45); }
     .table-overlay { position: absolute; inset: 0; }
+
+    /* INLINE MANIFEST UNDER FLOOR MAP */
+    .inline-manifest-wrap { margin-top: 18px; border-top: 2px solid var(--border); padding-top: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .inline-manifest-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+    .inline-manifest-head h3 { margin: 0; font-size: 15px; color: var(--navy); }
 
     /* CALLOUT PIN BADGES OFFSET ABOVE TABLE LABELS */
     .t-pin {
@@ -143,13 +148,17 @@
     /* MODAL */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.62); display: none; place-items: center; z-index: 50; padding: 12px; overflow-y: auto; }
     .modal-backdrop.open { display: grid; }
-    .modal-card { width: 100%; max-width: 620px; background: #fff; border-radius: 14px; padding: 18px; margin: 12px 0; }
+    .modal-card { width: 100%; max-width: 680px; background: #fff; border-radius: 14px; padding: 18px; margin: 12px 0; }
     .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 560px) { .modal-grid { grid-template-columns: 1fr; } }
     .modal-grid .full { grid-column: 1 / -1; }
     .modal-card input, .modal-card select, .modal-card textarea { width: 100%; padding: 10px 11px; border: 1px solid var(--border); border-radius: 9px; font-size: 14px; background: #fff; min-height: 42px; font-family: inherit; }
-    .menu-picker { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #f8fafc; margin-top: 6px; max-height: 190px; overflow-y: auto; }
-    .menu-row { display: grid; grid-template-columns: 1fr 76px 98px 34px; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 12.5px; }
+    .menu-picker { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #f8fafc; margin-top: 6px; max-height: 220px; overflow-y: auto; }
+    .menu-row { display: grid; grid-template-columns: 1fr 70px 98px 34px; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 12.5px; }
+    .custom-menu-row { display: grid; grid-template-columns: 1.4fr 64px 115px 92px 34px; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px dashed #cbd5e1; font-size: 12.5px; }
+    @media (max-width: 560px) {
+      .custom-menu-row { grid-template-columns: 1fr 60px; }
+    }
     .summary-box { margin-top: 10px; padding: 10px 12px; border-radius: 9px; background: #eff6ff; border: 1px solid #bfdbfe; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 12px; }
     .summary-box strong { display: block; font-size: 13.5px; color: var(--navy); }
     .email-status { margin-top: 8px; font-size: 12px; color: #065f46; min-height: 16px; }
@@ -158,6 +167,7 @@
     .btn-del { padding: 9px 14px; border-radius: 9px; border: 1px solid #fecdd3; background: #fff1f2; color: #e11d48; font-weight: 700; cursor: pointer; font-size: 12.5px; min-height: 40px; }
     .btn-del:hover { background: #ffe4e6; }
     .btn-mini { padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; font-size: 12px; min-height: 34px; }
+    .btn-mini.custom { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
 
     /* CONFIRMATION LETTER */
     .letter-shell { background: #fff; border-radius: 14px; overflow: hidden; max-width: 720px; width: 100%; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
@@ -296,6 +306,16 @@
             <div class="floor-fallback" id="floor-fallback">denah.jpg could not load automatically — click <b>Change Floor Plan</b>.</div>
             <div class="table-overlay" id="table-overlay"></div>
           </div>
+
+          <div class="inline-manifest-wrap">
+            <div class="inline-manifest-head">
+              <h3>Guest Manifest (<span id="cnt-manifest-inline">0</span> Registered)</h3>
+            </div>
+            <table>
+              <thead><tr><th>Table</th><th>Guest</th><th>Email</th><th>Phone</th><th>Category</th><th>Pax</th><th>Total Menu</th><th>DP</th><th>Balance</th><th>Arrival</th><th>Remark</th><th>Staff</th><th>Action</th></tr></thead>
+              <tbody id="floor-manifest-tbody"></tbody>
+            </table>
+          </div>
         </div>
 
         <div class="view-box" id="view-manifest">
@@ -342,13 +362,16 @@
         <div><label class="field" style="margin:0;">Phone</label><input id="m-phone" placeholder="08..." /></div>
         <div><label class="field" style="margin:0;">Category</label><input id="m-cat" placeholder="Cockpit / Lounge" /></div>
         <div class="full">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <label class="field" style="margin:0;">Menu / Package (Staff Selection)</label>
-            <button type="button" class="btn-mini" id="btn-add-order-row">+ Select Menu</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <label class="field" style="margin:0;">Menu / Package (Regular &amp; Custom)</label>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn-mini custom" id="btn-add-custom-row">+ Custom Menu</button>
+              <button type="button" class="btn-mini" id="btn-add-order-row">+ Select Menu</button>
+            </div>
           </div>
           <div class="menu-picker" id="order-items-box"></div>
         </div>
-        <div><label class="field" style="margin:0;">DP (Rp)</label><input id="m-dp" type="number" min="0" value="0" /></div>
+        <div><label class="field" style="margin:0;">DP (Rp)</label><input id="m-dp" type="text" inputmode="numeric" value="0" placeholder="0" /></div>
         <div><label class="field" style="margin:0;">Arrival Time</label><input id="m-arrival" placeholder="20:00 WITA" /></div>
         <div><label class="field" style="margin:0;">Staff / Input By</label><input id="m-staff" placeholder="Staff name" /></div>
         <div><label class="field" style="margin:0;">Remark / Notes</label><input id="m-remark" placeholder="Special request / DP note / etc." /></div>
@@ -451,7 +474,22 @@
     const bookingById = new Map();
     const menuById = new Map();
     let chartRev = null, chartZone = null;
-    const fmtRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+
+    /* NUMBER FORMATTING (100,000) */
+    const fmtRp = (n) => "Rp " + Number(n || 0).toLocaleString("en-US");
+    const fmtComma = (n) => {
+      const num = parseMoney(n);
+      return num ? num.toLocaleString("en-US") : "0";
+    };
+    const parseMoney = (val) => Number(String(val ?? "").replace(/[^0-9]/g, "")) || 0;
+
+    function attachCommaFormatter(inputEl, onAfterFormat) {
+      inputEl.addEventListener("input", () => {
+        const raw = inputEl.value.replace(/[^0-9]/g, "");
+        inputEl.value = raw ? Number(raw).toLocaleString("en-US") : "";
+        if (onAfterFormat) onAfterFormat();
+      });
+    }
 
     function esc(str) {
       return String(str ?? "")
@@ -653,6 +691,55 @@
       }
     }
 
+    function buildManifestRowsHtml(list) {
+      return list.map(r => {
+        const key = String(r.table_id || "").trim().toUpperCase();
+        bookingById.set(key, r);
+        const info = getBalanceInfo(r.total_amount ?? r.dp ?? 0, r.dp ?? 0);
+        return `
+          <tr>
+            <td><strong>${esc(r.table_id || "")}</strong></td>
+            <td>${esc(r.guest_name || "")}</td>
+            <td>${esc(r.guest_email || "-")}</td>
+            <td>${esc(r.guest_phone || "")}</td>
+            <td>${esc(r.category || "")}</td>
+            <td>${esc(r.pax ?? 0)}</td>
+            <td>${esc(fmtRp(r.total_amount ?? r.dp))}</td>
+            <td>${esc(fmtRp(r.dp))}</td>
+            <td>${info.badge}</td>
+            <td>${esc(r.arrival_time || "-")}</td>
+            <td>${esc(r.notes || "-")}</td>
+            <td>${esc(r.staff_name || "-")}</td>
+            <td style="white-space:nowrap;">
+              <button class="btn-sec js-edit-booking" data-key="${esc(key)}" type="button">Edit</button>
+              <button class="btn-mini js-open-cl" data-key="${esc(key)}" type="button">CL</button>
+              <button class="btn-del js-del-booking" data-key="${esc(key)}" type="button">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="13">No booking records found.</td></tr>`;
+    }
+
+    function handleManifestClick(e) {
+      const editBtn = e.target.closest(".js-edit-booking");
+      if (editBtn) {
+        const row = bookingById.get(editBtn.dataset.key);
+        if (row) openBookingModal(row);
+        return;
+      }
+      const clBtn = e.target.closest(".js-open-cl");
+      if (clBtn) {
+        const row = bookingById.get(clBtn.dataset.key);
+        if (row) renderConfirmationLetter(row);
+        return;
+      }
+      const delBtn = e.target.closest(".js-del-booking");
+      if (delBtn) {
+        const row = bookingById.get(delBtn.dataset.key);
+        if (row) deleteBookingByTable(row.table_id, row.guest_name);
+      }
+    }
+
     function renderAll() {
       const q = state.query.toLowerCase();
       const filteredBookings = state.bookings.filter(r =>
@@ -685,6 +772,7 @@
       document.getElementById("kpi-lounge").textContent = loungeCnt + " / 23";
       document.getElementById("kpi-cockpit").textContent = cockpitCnt + " / 13";
       document.getElementById("cnt-manifest").textContent = state.bookings.length;
+      document.getElementById("cnt-manifest-inline").textContent = state.bookings.length;
       document.getElementById("cnt-fdc").textContent = state.fdc.length;
       document.getElementById("cnt-menu").textContent = state.menu.length;
 
@@ -708,32 +796,9 @@
       });
 
       bookingById.clear();
-      document.getElementById("manifest-tbody").innerHTML = filteredBookings.map(r => {
-        const key = String(r.table_id || "").trim().toUpperCase();
-        bookingById.set(key, r);
-        const info = getBalanceInfo(r.total_amount ?? r.dp ?? 0, r.dp ?? 0);
-        return `
-          <tr>
-            <td><strong>${esc(r.table_id || "")}</strong></td>
-            <td>${esc(r.guest_name || "")}</td>
-            <td>${esc(r.guest_email || "-")}</td>
-            <td>${esc(r.guest_phone || "")}</td>
-            <td>${esc(r.category || "")}</td>
-            <td>${esc(r.pax ?? 0)}</td>
-            <td>${esc(fmtRp(r.total_amount ?? r.dp))}</td>
-            <td>${esc(fmtRp(r.dp))}</td>
-            <td>${info.badge}</td>
-            <td>${esc(r.arrival_time || "-")}</td>
-            <td>${esc(r.notes || "-")}</td>
-            <td>${esc(r.staff_name || "-")}</td>
-            <td style="white-space:nowrap;">
-              <button class="btn-sec js-edit-booking" data-key="${esc(key)}" type="button">Edit</button>
-              <button class="btn-mini js-open-cl" data-key="${esc(key)}" type="button">CL</button>
-              <button class="btn-del js-del-booking" data-key="${esc(key)}" type="button">Delete</button>
-            </td>
-          </tr>
-        `;
-      }).join("") || `<tr><td colspan="13">No booking records found.</td></tr>`;
+      const rowsHtml = buildManifestRowsHtml(filteredBookings);
+      document.getElementById("manifest-tbody").innerHTML = rowsHtml;
+      document.getElementById("floor-manifest-tbody").innerHTML = rowsHtml;
 
       document.getElementById("fdc-tbody").innerHTML = state.fdc.map(r => `
         <tr>
@@ -776,25 +841,8 @@
       renderCharts({ bookingDp, fdcAmt, netKurang, cockpitPax, loungePax, fdcPax });
     }
 
-    document.getElementById("manifest-tbody").addEventListener("click", (e) => {
-      const editBtn = e.target.closest(".js-edit-booking");
-      if (editBtn) {
-        const row = bookingById.get(editBtn.dataset.key);
-        if (row) openBookingModal(row);
-        return;
-      }
-      const clBtn = e.target.closest(".js-open-cl");
-      if (clBtn) {
-        const row = bookingById.get(clBtn.dataset.key);
-        if (row) renderConfirmationLetter(row);
-        return;
-      }
-      const delBtn = e.target.closest(".js-del-booking");
-      if (delBtn) {
-        const row = bookingById.get(delBtn.dataset.key);
-        if (row) deleteBookingByTable(row.table_id, row.guest_name);
-      }
-    });
+    document.getElementById("manifest-tbody").addEventListener("click", handleManifestClick);
+    document.getElementById("floor-manifest-tbody").addEventListener("click", handleManifestClick);
 
     document.getElementById("menu-tbody").addEventListener("click", (e) => {
       const btn = e.target.closest(".js-edit-menu");
@@ -823,6 +871,9 @@
     const tableSelect = document.getElementById("m-table");
     const emailStatus = document.getElementById("email-status");
     const btnDeleteBooking = document.getElementById("btn-delete-booking");
+    const dpInput = document.getElementById("m-dp");
+
+    attachCommaFormatter(dpInput, recalcBooking);
 
     function populateTableOptions(selectedId) {
       const ids = Object.keys(DEFAULT_POS);
@@ -833,6 +884,7 @@
     function addOrderRow(item = {}) {
       const row = document.createElement("div");
       row.className = "menu-row";
+      row.dataset.type = "regular";
       const opts = `<option value="" data-price="0" data-name="">-- Select Menu --</option>` + state.menu.map(m =>
         `<option value="${esc(m.id)}" data-price="${Number(m.price || 0)}" data-name="${esc(m.name || "")}">${esc(m.name)}</option>`
       ).join("");
@@ -844,11 +896,43 @@
       orderBox.appendChild(row); recalcBooking();
     }
 
+    function addCustomOrderRow(item = {}) {
+      const row = document.createElement("div");
+      row.className = "custom-menu-row";
+      row.dataset.type = "custom";
+      const priceStr = item.price ? Number(item.price).toLocaleString("en-US") : "";
+      row.innerHTML = `
+        <input type="text" class="o-custom-name" placeholder="Custom menu name..." value="${esc(item.name || "")}" />
+        <input type="number" min="1" class="o-qty" value="${Number(item.qty || 1)}" />
+        <input type="text" inputmode="numeric" class="o-custom-price" placeholder="Price (Rp)" value="${esc(priceStr)}" />
+        <span class="o-sub" style="font-weight:700;text-align:right;">Rp 0</span>
+        <button type="button" class="btn-mini o-del">x</button>
+      `;
+      const priceInp = row.querySelector(".o-custom-price");
+      attachCommaFormatter(priceInp, recalcBooking);
+      row.querySelector(".o-del").onclick = () => { row.remove(); recalcBooking(); };
+      row.querySelector(".o-custom-name").oninput = recalcBooking;
+      row.querySelector(".o-qty").oninput = recalcBooking;
+      orderBox.appendChild(row); recalcBooking();
+    }
+
     function collectOrderItems() {
       const items = []; let total = 0;
-      orderBox.querySelectorAll(".menu-row").forEach(row => {
+      orderBox.querySelectorAll(".menu-row, .custom-menu-row").forEach(row => {
+        if (row.dataset.type === "custom") {
+          const name = row.querySelector(".o-custom-name").value.trim();
+          const qty = Math.max(1, Number(row.querySelector(".o-qty").value || 1));
+          const price = parseMoney(row.querySelector(".o-custom-price").value);
+          const sub = price * qty;
+          row.querySelector(".o-sub").textContent = fmtRp(sub);
+          if (name || price > 0) {
+            total += sub;
+            items.push({ menu_id: "CUSTOM", is_custom: true, name: name || "Custom Item", qty, price, subtotal: sub });
+          }
+          return;
+        }
         const sel = row.querySelector(".o-menu");
-        if (!sel.value) { row.querySelector(".o-sub").textContent = "Rp 0"; return; }
+        if (!sel || !sel.value) { row.querySelector(".o-sub").textContent = "Rp 0"; return; }
         const opt = sel.options[sel.selectedIndex];
         const price = Number(opt?.dataset?.price || 0); const qty = Math.max(1, Number(row.querySelector(".o-qty").value || 1));
         const sub = price * qty; row.querySelector(".o-sub").textContent = fmtRp(sub); total += sub;
@@ -859,7 +943,7 @@
 
     function recalcBooking() {
       const { total } = collectOrderItems();
-      const dp = Number(document.getElementById("m-dp").value || 0);
+      const dp = parseMoney(dpInput.value);
       const info = getBalanceInfo(total, dp);
       document.getElementById("calc-total").textContent = fmtRp(total);
       document.getElementById("calc-dp").textContent = fmtRp(dp);
@@ -870,7 +954,7 @@
     }
 
     document.getElementById("btn-add-order-row").addEventListener("click", () => addOrderRow());
-    document.getElementById("m-dp").addEventListener("input", recalcBooking);
+    document.getElementById("btn-add-custom-row").addEventListener("click", () => addCustomOrderRow());
 
     function openBookingModal(row = {}) {
       populateTableOptions(row.table_id || "C13");
@@ -879,17 +963,22 @@
       document.getElementById("m-phone").value = row.guest_phone || "";
       document.getElementById("m-cat").value = row.category || (String(row.table_id || "").startsWith("L") ? "Lounge" : "Cockpit");
       document.getElementById("m-pax").value = row.pax ?? 4;
-      document.getElementById("m-dp").value = row.dp ?? 0;
+      dpInput.value = fmtComma(row.dp ?? 0);
       document.getElementById("m-arrival").value = row.arrival_time || "";
-      document.getElementById("m-staff").value = row.staff_name || state.staffEmail || "";
+      document.getElementById("m-staff").value = row.staff_name || "";
       document.getElementById("m-remark").value = row.notes || "";
       emailStatus.textContent = "";
       orderBox.innerHTML = "";
       const existing = parseItems(row);
-      if (existing.length) existing.forEach(it => addOrderRow(it));
-      else addOrderRow({ menu_id: "" });
+      if (existing.length) {
+        existing.forEach(it => {
+          if (it.is_custom || String(it.menu_id || "").toUpperCase() === "CUSTOM") addCustomOrderRow(it);
+          else addOrderRow(it);
+        });
+      } else {
+        addOrderRow({ menu_id: "" });
+      }
 
-      // Show Delete button only if editing an existing booking
       if (row && row.guest_name) {
         btnDeleteBooking.style.display = "inline-flex";
         btnDeleteBooking.onclick = () => deleteBookingByTable(row.table_id, row.guest_name);
@@ -914,7 +1003,7 @@
         pax: Number(document.getElementById("m-pax").value || 0),
         total_amount: total, total_konsumsi: total, dp, balance, balance_status: status, balance_label: label, cart_items: items,
         arrival_time: document.getElementById("m-arrival").value.trim(),
-        staff_name: document.getElementById("m-staff").value.trim() || state.staffEmail || "",
+        staff_name: document.getElementById("m-staff").value.trim(),
         notes: document.getElementById("m-remark").value.trim()
       };
     }
