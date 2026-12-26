@@ -33,6 +33,7 @@
     .btn-emerald { background: #059669; color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; font-size: 13px; cursor: pointer; min-height: 42px; }
     .btn-emerald:hover { background: #047857; }
     .btn-rose { background: #e11d48; color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; font-size: 13px; cursor: pointer; min-height: 42px; }
+    .btn-rose:hover { background: #be123c; }
     .login-err { margin-top: 10px; font-size: 12.5px; color: var(--red); min-height: 18px; }
 
     /* TOPBAR (WIDER / FULL-BLEED) */
@@ -154,6 +155,8 @@
     .email-status { margin-top: 8px; font-size: 12px; color: #065f46; min-height: 16px; }
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
     .btn-sec { padding: 9px 14px; border-radius: 9px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; font-size: 12.5px; min-height: 40px; }
+    .btn-del { padding: 9px 14px; border-radius: 9px; border: 1px solid #fecdd3; background: #fff1f2; color: #e11d48; font-weight: 700; cursor: pointer; font-size: 12.5px; min-height: 40px; }
+    .btn-del:hover { background: #ffe4e6; }
     .btn-mini { padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; font-size: 12px; min-height: 34px; }
 
     /* CONFIRMATION LETTER */
@@ -350,10 +353,11 @@
       <div class="email-status" id="email-status"></div>
 
       <div class="modal-actions">
+        <button type="button" class="btn-rose" id="btn-delete-booking" style="margin-right:auto;display:none;">Delete</button>
         <button type="button" class="btn-sec" id="btn-open-letter">Confirmation Letter</button>
         <button type="button" class="btn-emerald" id="btn-send-email">Send Email</button>
         <button type="button" class="btn-sec" id="m-cancel">Cancel</button>
-        <button type="submit" class="btn-primary" style="width:auto;padding:9px 16px;">Save &amp; Auto Email</button>
+        <button type="submit" class="btn-primary" style="width:auto;padding:9px 16px;">Save</button>
       </div>
     </form>
   </div>
@@ -611,6 +615,33 @@
       return [];
     }
 
+    async function deleteBookingByTable(tableId, guestName = "") {
+      const tId = String(tableId || "").trim().toUpperCase();
+      if (!tId) return;
+      const label = guestName ? `Table ${tId} (${guestName})` : `Table ${tId}`;
+      if (!confirm(`Delete booking for ${label}? This cannot be undone.`)) return;
+
+      try {
+        const r = await fetch(`${SUPABASE_URL}/rest/v1/rt_table_bookings?table_id=eq.${encodeURIComponent(tId)}`, {
+          method: "DELETE",
+          headers: {
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
+            "Authorization": `Bearer ${state.token || SUPABASE_PUBLISHABLE_KEY}`
+          }
+        });
+        if (!r.ok) {
+          const err = await r.json().catch(() => ({}));
+          alert("Delete failed: " + (err.message || r.status));
+          return;
+        }
+        bookingModal.classList.remove("open");
+        document.getElementById("selected-info").textContent = `${tId} — Booking deleted (Available)`;
+        await loadAllData(state.token);
+      } catch (err) {
+        alert("Delete failed: " + err.message);
+      }
+    }
+
     function renderAll() {
       const q = state.query.toLowerCase();
       const filteredBookings = state.bookings.filter(r => !q || String(r.table_id || "").toLowerCase().includes(q) || String(r.guest_name || "").toLowerCase().includes(q) || String(r.guest_email || "").toLowerCase().includes(q));
@@ -678,6 +709,7 @@
             <td style="white-space:nowrap;">
               <button class="btn-sec js-edit-booking" data-key="${esc(key)}" type="button">Edit</button>
               <button class="btn-mini js-open-cl" data-key="${esc(key)}" type="button">CL</button>
+              <button class="btn-del js-del-booking" data-key="${esc(key)}" type="button">Delete</button>
             </td>
           </tr>
         `;
@@ -735,6 +767,12 @@
       if (clBtn) {
         const row = bookingById.get(clBtn.dataset.key);
         if (row) renderConfirmationLetter(row);
+        return;
+      }
+      const delBtn = e.target.closest(".js-del-booking");
+      if (delBtn) {
+        const row = bookingById.get(delBtn.dataset.key);
+        if (row) deleteBookingByTable(row.table_id, row.guest_name);
       }
     });
 
@@ -764,6 +802,7 @@
     const orderBox = document.getElementById("order-items-box");
     const tableSelect = document.getElementById("m-table");
     const emailStatus = document.getElementById("email-status");
+    const btnDeleteBooking = document.getElementById("btn-delete-booking");
 
     function populateTableOptions(selectedId) {
       const ids = Object.keys(DEFAULT_POS);
@@ -827,6 +866,16 @@
       const existing = parseItems(row);
       if (existing.length) existing.forEach(it => addOrderRow(it));
       else addOrderRow({ menu_id: "" });
+
+      // Show Delete button only if editing an existing booking
+      if (row && row.guest_name) {
+        btnDeleteBooking.style.display = "inline-flex";
+        btnDeleteBooking.onclick = () => deleteBookingByTable(row.table_id, row.guest_name);
+      } else {
+        btnDeleteBooking.style.display = "none";
+        btnDeleteBooking.onclick = null;
+      }
+
       bookingModal.classList.add("open");
     }
 
@@ -898,8 +947,8 @@
         </table>
 
         <div class="cl-notes">
-          1. Kindly present this Confirmation Letter at Rooftop Bar &amp; Lounge entrance upon arrival.<br/>
-          2. ${info.status === "KURANG" ? `Remaining balance (${esc(fmtRp(info.balance))}) can be settled upon arrival.` : info.status === "OVER" ? `Overpayment (${esc(fmtRp(info.balance))}) is noted as credit/voucher.` : "Reservation payment is settled."}
+1. Kindly present this Confirmation Letter at Rooftop Bar &amp; Lounge entrance upon arrival.<br/>
+2. ${info.status === "KURANG" ? `Remaining balance (${esc(fmtRp(info.balance))}) can be settled upon arrival.` : info.status === "OVER" ? `Overpayment (${esc(fmtRp(info.balance))}) is noted as credit/voucher.` : "Reservation payment is settled."}
         </div>
 
         <div class="cl-sign">
@@ -1028,9 +1077,8 @@
       if (res.fallback) {
         alert("Saved with core columns. Run the SQL migration (guest_email, total_amount, cart_items) to persist menu & email data.");
       }
-      if (payload.guest_email) await sendConfirmationEmail(payload, "", emailStatus);
       await loadAllData(state.token);
-      setTimeout(() => bookingModal.classList.remove("open"), 900);
+      bookingModal.classList.remove("open");
     });
 
     const menuModal = document.getElementById("menu-modal");
