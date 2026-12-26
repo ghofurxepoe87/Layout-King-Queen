@@ -122,7 +122,7 @@
     /* VIEWS */
     .view-box { padding: 14px; display: none; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .view-box.active { display: block; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 680px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 780px; }
     th, td { padding: 10px 10px; border-bottom: 1px solid var(--border); text-align: left; }
     th { background: #f8fafc; font-size: 12px; color: var(--muted); }
     .badge-over { color: #065f46; background: #d1fae5; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
@@ -147,7 +147,7 @@
     .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 560px) { .modal-grid { grid-template-columns: 1fr; } }
     .modal-grid .full { grid-column: 1 / -1; }
-    .modal-card input, .modal-card select { width: 100%; padding: 10px 11px; border: 1px solid var(--border); border-radius: 9px; font-size: 14px; background: #fff; min-height: 42px; }
+    .modal-card input, .modal-card select, .modal-card textarea { width: 100%; padding: 10px 11px; border: 1px solid var(--border); border-radius: 9px; font-size: 14px; background: #fff; min-height: 42px; font-family: inherit; }
     .menu-picker { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #f8fafc; margin-top: 6px; max-height: 190px; overflow-y: auto; }
     .menu-row { display: grid; grid-template-columns: 1fr 76px 98px 34px; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 12.5px; }
     .summary-box { margin-top: 10px; padding: 10px 12px; border-radius: 9px; background: #eff6ff; border: 1px solid #bfdbfe; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 12px; }
@@ -185,13 +185,21 @@
     .letter-email-row input { flex: 1 1 220px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 13.5px; min-height: 42px; }
 
     @media print {
-      @page { size: A4 portrait; margin: 10mm; }
-      body * { visibility: hidden; }
-      #letter-modal.open, #letter-modal.open .letter-shell, #letter-modal.open .letter-sheet, #letter-modal.open .letter-sheet * { visibility: visible; }
-      #letter-modal.open { position: static; background: none; padding: 0; display: block; }
-      .letter-shell { box-shadow: none; max-width: none; }
-      .letter-topbar, .letter-footer-bar { display: none !important; }
-      .letter-sheet { padding: 0; }
+      @page { size: A4 portrait; margin: 8mm; }
+      html, body { width: 100%; height: auto; margin: 0 !important; padding: 0 !important; background: #fff !important; }
+      body > *:not(#letter-modal) { display: none !important; }
+      #letter-modal { position: static !important; inset: auto !important; display: block !important; background: none !important; padding: 0 !important; overflow: visible !important; }
+      #letter-modal .letter-shell { box-shadow: none !important; max-width: none !important; width: 100% !important; border-radius: 0 !important; page-break-inside: avoid; break-inside: avoid; }
+      #letter-modal .letter-topbar, #letter-modal .letter-footer-bar { display: none !important; }
+      #letter-modal .letter-sheet { padding: 4mm 6mm !important; }
+      #letter-modal .letter-header { padding-bottom: 8px !important; margin-bottom: 10px !important; flex-wrap: nowrap !important; }
+      #letter-modal .letter-brand img { height: 42px !important; }
+      #letter-modal .letter-meta-row { margin-bottom: 8px !important; font-size: 11px !important; }
+      #letter-modal .letter-greeting { margin-bottom: 10px !important; font-size: 11px !important; line-height: 1.4 !important; }
+      #letter-modal .cl-grid { margin-bottom: 10px !important; page-break-inside: avoid; break-inside: avoid; }
+      #letter-modal .cl-grid th, #letter-modal .cl-grid td { padding: 5px 8px !important; font-size: 10.5px !important; }
+      #letter-modal .cl-notes { margin-bottom: 10px !important; font-size: 10.5px !important; line-height: 1.4 !important; }
+      #letter-modal .cl-sign { margin-top: 12px !important; font-size: 11px !important; page-break-inside: avoid; break-inside: avoid; }
     }
   </style>
 </head>
@@ -256,7 +264,7 @@
           <button class="tab-btn exec-btn" data-tab="exec" type="button">Executive Summary</button>
         </div>
         <div class="toolbar-right">
-          <input class="search-input" id="search-box" type="search" placeholder="Search guest / table / menu..." />
+          <input class="search-input" id="search-box" type="search" placeholder="Search guest / table / menu / staff..." />
           <button class="tab-btn" id="btn-export-csv" type="button">Export CSV</button>
         </div>
       </section>
@@ -291,7 +299,7 @@
         </div>
 
         <div class="view-box" id="view-manifest">
-          <table><thead><tr><th>Table</th><th>Guest</th><th>Email</th><th>Phone</th><th>Category</th><th>Pax</th><th>Total Menu</th><th>DP</th><th>Balance</th><th>Arrival</th><th>Action</th></tr></thead><tbody id="manifest-tbody"></tbody></table>
+          <table><thead><tr><th>Table</th><th>Guest</th><th>Email</th><th>Phone</th><th>Category</th><th>Pax</th><th>Total Menu</th><th>DP</th><th>Balance</th><th>Arrival</th><th>Remark</th><th>Staff</th><th>Action</th></tr></thead><tbody id="manifest-tbody"></tbody></table>
         </div>
 
         <div class="view-box" id="view-fdc">
@@ -342,6 +350,8 @@
         </div>
         <div><label class="field" style="margin:0;">DP (Rp)</label><input id="m-dp" type="number" min="0" value="0" /></div>
         <div><label class="field" style="margin:0;">Arrival Time</label><input id="m-arrival" placeholder="20:00 WITA" /></div>
+        <div><label class="field" style="margin:0;">Staff / Input By</label><input id="m-staff" placeholder="Staff name" /></div>
+        <div><label class="field" style="margin:0;">Remark / Notes</label><input id="m-remark" placeholder="Special request / DP note / etc." /></div>
       </div>
 
       <div class="summary-box">
@@ -437,7 +447,7 @@
       `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="44"><rect width="96" height="44" rx="8" fill="#092c54"/><text x="48" y="27" text-anchor="middle" fill="#f59e0b" font-family="Arial,sans-serif" font-size="14" font-weight="800">PLATINUM</text></svg>`
     );
 
-    let state = { bookings: [], fdc: [], positions: [], menu: [], query: "", token: null, activeLetterPayload: null };
+    let state = { bookings: [], fdc: [], positions: [], menu: [], query: "", token: null, staffEmail: "", activeLetterPayload: null };
     const bookingById = new Map();
     const menuById = new Map();
     let chartRev = null, chartZone = null;
@@ -577,9 +587,10 @@
       const active = session?.access_token ? session : getSavedSession();
       if (!active?.access_token) { document.getElementById("app-screen").style.display = "none"; document.getElementById("login-screen").style.display = "grid"; return; }
       state.token = active.access_token;
+      state.staffEmail = active.user?.email || document.getElementById("email").value || "Staff";
       document.getElementById("login-screen").style.display = "none";
       document.getElementById("app-screen").style.display = "block";
-      document.getElementById("staff-email").textContent = active.user?.email || document.getElementById("email").value || "Staff";
+      document.getElementById("staff-email").textContent = state.staffEmail;
       await loadAllData(active.access_token);
     }
 
@@ -644,7 +655,14 @@
 
     function renderAll() {
       const q = state.query.toLowerCase();
-      const filteredBookings = state.bookings.filter(r => !q || String(r.table_id || "").toLowerCase().includes(q) || String(r.guest_name || "").toLowerCase().includes(q) || String(r.guest_email || "").toLowerCase().includes(q));
+      const filteredBookings = state.bookings.filter(r =>
+        !q ||
+        String(r.table_id || "").toLowerCase().includes(q) ||
+        String(r.guest_name || "").toLowerCase().includes(q) ||
+        String(r.guest_email || "").toLowerCase().includes(q) ||
+        String(r.notes || "").toLowerCase().includes(q) ||
+        String(r.staff_name || "").toLowerCase().includes(q)
+      );
       const filteredMenu = state.menu.filter(m => !q || String(m.name || "").toLowerCase().includes(q) || String(m.category || "").toLowerCase().includes(q));
 
       const bookingDp = state.bookings.reduce((s, r) => s + Number(r.dp || 0), 0);
@@ -706,6 +724,8 @@
             <td>${esc(fmtRp(r.dp))}</td>
             <td>${info.badge}</td>
             <td>${esc(r.arrival_time || "-")}</td>
+            <td>${esc(r.notes || "-")}</td>
+            <td>${esc(r.staff_name || "-")}</td>
             <td style="white-space:nowrap;">
               <button class="btn-sec js-edit-booking" data-key="${esc(key)}" type="button">Edit</button>
               <button class="btn-mini js-open-cl" data-key="${esc(key)}" type="button">CL</button>
@@ -713,7 +733,7 @@
             </td>
           </tr>
         `;
-      }).join("") || `<tr><td colspan="11">No booking records found.</td></tr>`;
+      }).join("") || `<tr><td colspan="13">No booking records found.</td></tr>`;
 
       document.getElementById("fdc-tbody").innerHTML = state.fdc.map(r => `
         <tr>
@@ -861,6 +881,8 @@
       document.getElementById("m-pax").value = row.pax ?? 4;
       document.getElementById("m-dp").value = row.dp ?? 0;
       document.getElementById("m-arrival").value = row.arrival_time || "";
+      document.getElementById("m-staff").value = row.staff_name || state.staffEmail || "";
+      document.getElementById("m-remark").value = row.notes || "";
       emailStatus.textContent = "";
       orderBox.innerHTML = "";
       const existing = parseItems(row);
@@ -891,7 +913,9 @@
         category: document.getElementById("m-cat").value.trim(),
         pax: Number(document.getElementById("m-pax").value || 0),
         total_amount: total, total_konsumsi: total, dp, balance, balance_status: status, balance_label: label, cart_items: items,
-        arrival_time: document.getElementById("m-arrival").value.trim()
+        arrival_time: document.getElementById("m-arrival").value.trim(),
+        staff_name: document.getElementById("m-staff").value.trim() || state.staffEmail || "",
+        notes: document.getElementById("m-remark").value.trim()
       };
     }
 
@@ -908,6 +932,8 @@
 
       const issuedDate = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Makassar" });
       const menuList = items.length ? items.map(i => `${esc(i.name)} (${Number(i.qty || 1)}x — ${esc(fmtRp(i.subtotal))})`).join(", ") : "Table Reservation / Deposit";
+      const remarkRow = p.notes ? `<tr><th>Remark / Notes</th><td>${esc(p.notes)}</td></tr>` : "";
+      const verifiedBy = p.staff_name ? esc(p.staff_name) : "F&amp;B Reservation Team";
 
       document.getElementById("letter-content").innerHTML = `
         <div class="letter-header">
@@ -943,6 +969,7 @@
           <tr><th>Event Date &amp; Arrival Time</th><td>31 December 2026 • ${esc(p.arrival_time || "20:00 WITA")}</td></tr>
           <tr><th>Selected Menu / Package</th><td>${menuList}</td></tr>
           <tr><th>Total / DP / Balance</th><td>Total: ${esc(fmtRp(total))} | DP: ${esc(fmtRp(dp))} | Balance: <strong>${esc(info.label)}</strong></td></tr>
+          ${remarkRow}
           <tr><th>Event Venue</th><td>Rooftop Bar &amp; Lounge – Platinum Hotel Balikpapan</td></tr>
         </table>
 
@@ -953,7 +980,7 @@
 
         <div class="cl-sign">
           <div>Sincerely yours,<br/><br/><strong style="color:var(--navy);">Management</strong><br/><span style="color:#64748b;font-size:11px;">Platinum Hotel Balikpapan</span></div>
-          <div style="text-align:right;">Prepared &amp; Verified By,<br/><br/><strong>F&amp;B Reservation Team</strong><br/><span style="color:#64748b;font-size:11px;">Banquet &amp; Hospitality Team</span></div>
+          <div style="text-align:right;">Prepared &amp; Verified By,<br/><br/><strong>${verifiedBy}</strong><br/><span style="color:#64748b;font-size:11px;">F&amp;B Reservation / Banquet Team</span></div>
         </div>
       `;
       document.getElementById("letter-to-email").value = p.guest_email || "";
@@ -995,6 +1022,7 @@
             pax: Number(payload.pax || 0),
             arrival_time: payload.arrival_time || "21:00 WITA",
             notes: payload.notes || "-",
+            staff_name: payload.staff_name || "-",
             cart_items: parseItems(payload),
             total_amount: total,
             total_konsumsi: total,
@@ -1048,7 +1076,8 @@
         table_id: payload.table_id, guest_name: payload.guest_name, guest_email: payload.guest_email,
         guest_phone: payload.guest_phone, category: payload.category, pax: payload.pax,
         total_amount: payload.total_amount, dp: payload.dp, balance: payload.balance,
-        cart_items: payload.cart_items, arrival_time: payload.arrival_time
+        cart_items: payload.cart_items, arrival_time: payload.arrival_time,
+        notes: payload.notes, staff_name: payload.staff_name
       };
       let r = await fetch(`${SUPABASE_URL}/rest/v1/rt_table_bookings?on_conflict=table_id`, {
         method: "POST", headers, body: JSON.stringify(dbPayload)
@@ -1075,7 +1104,7 @@
       const res = await upsertBookingWithFallback(payload);
       if (!res.ok) { alert("Save failed: " + res.message); return; }
       if (res.fallback) {
-        alert("Saved with core columns. Run the SQL migration (guest_email, total_amount, cart_items) to persist menu & email data.");
+        alert("Saved with core columns. Run SQL migration to add missing columns (guest_email, total_amount, cart_items, notes, staff_name).");
       }
       await loadAllData(state.token);
       bookingModal.classList.remove("open");
@@ -1107,10 +1136,10 @@
     });
 
     document.getElementById("btn-export-csv").addEventListener("click", () => {
-      const rows = [["table_id", "guest_name", "guest_email", "guest_phone", "category", "pax", "total_amount", "dp", "balance_status", "balance", "arrival_time"]];
+      const rows = [["table_id", "guest_name", "guest_email", "guest_phone", "category", "pax", "total_amount", "dp", "balance_status", "balance", "arrival_time", "remark", "staff"]];
       state.bookings.forEach(r => {
         const info = getBalanceInfo(r.total_amount ?? r.dp ?? 0, r.dp ?? 0);
-        rows.push([r.table_id, r.guest_name, r.guest_email, r.guest_phone, r.category, r.pax, r.total_amount ?? r.dp, r.dp, info.status, info.balance, r.arrival_time]);
+        rows.push([r.table_id, r.guest_name, r.guest_email, r.guest_phone, r.category, r.pax, r.total_amount ?? r.dp, r.dp, info.status, info.balance, r.arrival_time, r.notes || "", r.staff_name || ""]);
       });
       const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = "nye-2027-manifest.csv"; a.click();
